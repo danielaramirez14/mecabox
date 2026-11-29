@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "katex/dist/katex.min.css";
+import "./globals.css";
+import { Encabezado } from "@/components/Encabezado";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: { default: "MecaBox — La caja de herramientas de la mecatrónica", template: "%s · MecaBox" },
+  description:
+    "Asistente con sistema experto, foro de problemas resueltos y estudio guiado para estudiantes de Ingeniería Mecatrónica del CUCSur.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <Encabezado />
+        <main className="flex-1">{children}</main>
+        <footer className="border-t border-borde bg-superficie">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-tinta-suave sm:flex-row sm:justify-between">
+            <span>MecaBox · Ingeniería Mecatrónica · CUCSur, Universidad de Guadalajara</span>
+            <span>Proyecto final de Sistemas Expertos · 2026</span>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

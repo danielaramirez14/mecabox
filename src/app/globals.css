@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   COLORES DE MECABOX — cambia aquí y se actualiza toda la página.
+   Basados en el logo IMECA (naranja y blanco). Tema claro.
+   ===================================================================== */
+:root {
+  --fondo: #f8f7f4;          /* fondo general (blanco hueso) */
+  --superficie: #ffffff;     /* tarjetas y paneles */
+  --superficie-2: #f2f1ed;   /* zonas secundarias */
+  --borde: #e4e2dc;          /* líneas y bordes */
+  --tinta: #23262b;          /* texto principal (gris carbón) */
+  --tinta-suave: #5c6169;    /* texto secundario */
+  --acento: #ee6a1f;         /* naranja IMECA */
+  --acento-fuerte: #c2530f;  /* naranja para texto/enlaces (mejor contraste) */
+  --acento-suave: #fdf0e7;   /* fondo naranja muy tenue */
+  --exito: #2f7d4f;
+  --exito-suave: #eaf5ee;
+  --aviso: #9a6b00;
+  --aviso-suave: #fbf4e2;
+  --error: #b42318;
+  --error-suave: #fdecea;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borde: var(--borde);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-acento: var(--acento);
+  --color-acento-fuerte: var(--acento-fuerte);
+  --color-acento-suave: var(--acento-suave);
+  --color-exito: var(--exito);
+  --color-exito-suave: var(--exito-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-error: var(--error);
+  --color-error-suave: var(--error-suave);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+::selection {
+  background: var(--acento-suave);
+}
+
+/* Componentes reutilizables */
+@layer components {
+  .tarjeta {
+    @apply rounded-xl border border-borde bg-superficie;
+  }
+  .btn-primario,
+  .btn-secundario,
+  .btn-texto {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primario {
+    @apply bg-acento text-white hover:bg-acento-fuerte;
+  }
+  .btn-secundario {
+    @apply border border-borde bg-superficie text-tinta hover:bg-superficie-2;
+  }
+  .btn-texto {
+    @apply px-2 text-acento-fuerte hover:bg-acento-suave;
+  }
+  .campo {
+    @apply w-full rounded-lg border border-borde bg-superficie px-3 py-2 text-sm text-tinta placeholder:text-tinta-suave/70 focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/20;
+  }
+  .etiqueta {
+    @apply inline-flex items-center rounded-md border border-borde bg-superficie-2 px-2 py-0.5 text-xs font-medium text-tinta-suave;
+  }
+  .titulo-seccion {
+    @apply text-xs font-semibold uppercase tracking-wider text-tinta-suave;
+  }
+}
+
+/* Texto en Markdown */
+.prosa { line-height: 1.7; font-size: 0.95rem; }
+.prosa h1, .prosa h2, .prosa h3 { font-weight: 600; margin: 1.25em 0 0.5em; line-height: 1.3; }
+.prosa h1 { font-size: 1.3rem; }
+.prosa h2 { font-size: 1.15rem; }
+.prosa h3 { font-size: 1.02rem; }
+.prosa > :first-child { margin-top: 0; }
+.prosa p { margin: 0.6em 0; }
+.prosa ul, .prosa ol { margin: 0.6em 0; padding-left: 1.4em; }
+.prosa ul { list-style: disc; }
+.prosa ol { list-style: decimal; }
+.prosa li { margin: 0.25em 0; }
+.prosa strong { font-weight: 600; }
+.prosa a { color: var(--acento-fuerte); text-decoration: underline; }
+.prosa code { font-family: var(--font-geist-mono); font-size: 0.85em; background: var(--superficie-2); padding: 0.1em 0.35em; border-radius: 4px; }
+.prosa pre { background: #22252a; color: #e8e6e1; padding: 0.9em 1em; border-radius: 8px; overflow-x: auto; margin: 0.8em 0; }
+.prosa pre code { background: none; padding: 0; color: inherit; }
+.prosa table { border-collapse: collapse; margin: 0.8em 0; font-size: 0.9em; }
+.prosa th, .prosa td { border: 1px solid var(--borde); padding: 0.35em 0.6em; }
+.prosa th { background: var(--superficie-2); }
+.prosa blockquote { border-left: 3px solid var(--acento); padding-left: 0.9em; color: var(--tinta-suave); }
+.prosa .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+
+/* Ficha de estudio con giro */
+.ficha { perspective: 1000px; }
+.ficha-interior { transition: transform 0.45s; transform-style: preserve-3d; position: relative; }
+.ficha.volteada .ficha-interior { transform: rotateY(180deg); }
+.ficha-cara { backface-visibility: hidden; position: absolute; inset: 0; }
+.ficha-cara.reverso { transform: rotateY(180deg); }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.aparecer { animation: aparecer 0.25s ease-out both; }

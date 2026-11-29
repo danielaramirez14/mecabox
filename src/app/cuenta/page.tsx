@@ -1,0 +1,364 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Camera, Eye, EyeOff, Loader2, LogOut } from "lucide-react";
+import { supabase, subirImagenes, type Perfil, type Publicacion } from "@/lib/supabase";
+import { useSesion } from "@/components/useSesion";
+import { Avatar } from "@/components/Avatar";
+import { TarjetaPublicacion, fecha } from "@/components/TarjetaPublicacion";
+
+interface Progreso {
+  id: number;
+  materia: string;
+  tema: string;
+  modo: string;
+  puntaje: number | null;
+  created_at: string;
+}
+
+export default function Cuenta() {
+  const { usuario, perfil, cargando } = useSesion();
+  if (cargando) return null;
+  return usuario ? <MiCuenta id={usuario.id} correo={usuario.email ?? ""} perfil={perfil} /> : <Acceso />;
+}
+
+/* ------------------------------------------------------------------ entrar / registrarse */
+
+function Acceso() {
+  const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [modo, setModo] = useState<"entrar" | "registro">("entrar");
+  const [correo, setCorreo] = useState("");
+  const [clave, setClave] = useState("");
+  const [verClave, setVerClave] = useState(false);
+  const [nombre, setNombre] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [msg, setMsg] = useState<{ tipo: "error" | "ok"; texto: string } | null>(null);
+
+  /** Pide al navegador guardar la contraseña (Chrome/Edge/Android) para autorrellenar después. */
+  async function guardarEnNavegador() {
+    try {
+      const PC = (window as unknown as { PasswordCredential?: new (f: HTMLFormElement) => Credential }).PasswordCredential;
+      if (PC && formRef.current) await navigator.credentials.store(new PC(formRef.current));
+    } catch {
+      /* el navegador no lo soporta: no pasa nada */
+    }
+  }
+
+  function volver() {
+    const v = new URLSearchParams(window.location.search).get("volver");
+    router.push(v && v.startsWith("/") ? v : "/");
+  }
+
+  async function enviar(e: React.FormEvent) {
+    e.preventDefault();
+    setCargando(true);
+    setMsg(null);
+    if (modo === "entrar") {
+      const { error } = await supabase.auth.signInWithPassword({ email: correo, password: clave });
+      setCargando(false);
+      if (error) return setMsg({ tipo: "error", texto: error.message === "Invalid login credentials" ? "Correo o contraseña incorrectos." : error.message });
+      await guardarEnNavegador();
+      volver();
+    } else {
+      const { data, error } = await supabase.auth.signUp({ email: correo, password: clave, options: { data: { nombre } } });
+      setCargando(false);
+      if (error) return setMsg({ tipo: "error", texto: error.message });
+      if (data.session) {
+        await guardarEnNavegador();
+        volver();
+      } else setMsg({ tipo: "ok", texto: "Cuenta creada. Revisa tu correo para confirmarla y luego entra." });
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-md px-4 py-14">
+      <h1 className="text-2xl font-semibold tracking-tight">{modo === "entrar" ? "Entrar" : "Crear cuenta"}</h1>
+      <p className="mt-1 text-sm text-tinta-suave">
+        Sin cuenta puedes buscar, leer y preguntar. Con cuenta puedes publicar (también de forma anónima), responder y guardar tu progreso.
+      </p>
+      <div className="mt-6 grid grid-cols-2 rounded-lg border border-borde bg-superficie-2 p-1 text-sm">
+        {(["entrar", "registro"] as const).map((m) => (
+          <button key={m} onClick={() => setModo(m)} className={`rounded-md py-1.5 ${modo === m ? "bg-superficie font-medium shadow-sm" : "text-tinta-suave"}`}>
+            {m === "entrar" ? "Entrar" : "Crear cuenta"}
+          </button>
+        ))}
+      </div>
+      <form ref={formRef} onSubmit={enviar} method="post" action="#" className="tarjeta mt-4 space-y-3 p-5">
+        {modo === "registro" && (
+          <label className="block text-sm">
+            <span className="mb-1 block text-tinta-suave">Nombre visible</span>
+            <input name="name" value={nombre} onChange={(e) => setNombre(e.target.value)} className="campo" required maxLength={40} autoComplete="name" placeholder="Como quieres aparecer en el foro" />
+          </label>
+        )}
+        <label className="block text-sm">
+          <span className="mb-1 block text-tinta-suave">Correo</span>
+          <input id="email" name="email" type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} className="campo" required autoComplete="username" />
+        </label>
+        <label className="block text-sm">
+          <span className="mb-1 block text-tinta-suave">Contraseña</span>
+          <span className="relative block">
+            <input
+              id="password"
+              name="password"
+              type={verClave ? "text" : "password"}
+              value={clave}
+              onChange={(e) => setClave(e.target.value)}
+              className="campo pr-10"
+              required
+              minLength={6}
+              autoComplete={modo === "entrar" ? "current-password" : "new-password"}
+            />
+            <button
+              type="button"
+              onClick={() => setVerClave(!verClave)}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-tinta-suave hover:text-tinta"
+              aria-label={verClave ? "Ocultar contraseña" : "Mostrar contraseña"}
+              title={verClave ? "Ocultar contraseña" : "Mostrar contraseña"}
+            >
+              {verClave ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </span>
+        </label>
+        {msg && <p className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>{msg.texto}</p>}
+        <button type="submit" className="btn-primario w-full" disabled={cargando}>
+          {cargando && <Loader2 className="h-4 w-4 animate-spin" />}
+          {modo === "entrar" ? "Entrar" : "Crear cuenta"}
+        </button>
+      </form>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ mi cuenta */
+
+const ROLES = ["Estudiante", "Docente", "Egresado/a", "Profesional", "Aficionado/a", "Otro"];
+
+function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: Perfil | null }) {
+  const router = useRouter();
+  const [progreso, setProgreso] = useState<Progreso[]>([]);
+  const [mias, setMias] = useState<Publicacion[]>([]);
+
+  useEffect(() => {
+    supabase.from("progreso").select("*").order("created_at", { ascending: false }).limit(30).then(({ data }) => setProgreso((data as Progreso[]) ?? []));
+    supabase.rpc("mis_publicaciones").then(({ data }) => setMias((data as Publicacion[]) ?? []));
+  }, [id]);
+
+  const examenes = progreso.filter((p) => p.modo === "examen" && p.puntaje !== null);
+  const promedio = examenes.length ? Math.round(examenes.reduce((s, p) => s + Number(p.puntaje), 0) / examenes.length) : null;
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Mi cuenta</h1>
+          <p className="text-sm text-tinta-suave">{correo}</p>
+        </div>
+        <button
+          onClick={async () => {
+            await supabase.auth.signOut();
+            router.push("/");
+          }}
+          className="btn-secundario"
+        >
+          <LogOut className="h-4 w-4" /> Salir
+        </button>
+      </div>
+
+      {perfil && <EditarPerfil perfil={perfil} />}
+
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <section>
+          <div className="mb-3 flex items-baseline justify-between">
+            <h2 className="font-semibold">Mi progreso en MecaStudy</h2>
+            {promedio !== null && <span className="text-sm text-tinta-suave">Promedio en simulacros: <strong className="text-tinta">{promedio}</strong></span>}
+          </div>
+          {progreso.length === 0 ? (
+            <p className="tarjeta p-4 text-sm text-tinta-suave">
+              Aún no hay actividad. <Link href="/estudio" className="text-acento-fuerte hover:underline">Empieza a estudiar</Link>
+            </p>
+          ) : (
+            <ul className="tarjeta divide-y divide-borde">
+              {progreso.map((p) => (
+                <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                  <span>
+                    <span className="block font-medium">{p.tema}</span>
+                    <span className="text-xs text-tinta-suave">{p.materia} · {MODOS[p.modo] ?? p.modo} · {fecha(p.created_at)}</span>
+                  </span>
+                  {p.puntaje !== null && <span className="font-mono text-sm">{Math.round(Number(p.puntaje))}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        <section>
+          <h2 className="mb-1 font-semibold">Mis publicaciones</h2>
+          <p className="mb-3 text-xs text-tinta-suave">Incluye las anónimas; solo tú las ves aquí.</p>
+          <div className="space-y-2">
+            {mias.length === 0 ? (
+              <p className="tarjeta p-4 text-sm text-tinta-suave">Todavía no has publicado.</p>
+            ) : (
+              mias.map((p) => (
+                <div key={p.id} className="relative">
+                  {p.anonimo && <span className="etiqueta absolute right-3 top-3 z-10">Anónima</span>}
+                  <TarjetaPublicacion p={p} compacta />
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function EditarPerfil({ perfil }: { perfil: Perfil }) {
+  const [f, setF] = useState({
+    nombre: perfil.nombre ?? "",
+    rol: perfil.rol ?? "",
+    institucion: perfil.institucion ?? "",
+    carrera: perfil.carrera ?? "",
+    semestre: perfil.semestre ? String(perfil.semestre) : "",
+    bio: perfil.bio ?? "",
+  });
+  const [avatar, setAvatar] = useState(perfil.avatar_url);
+  const [subiendo, setSubiendo] = useState(false);
+  const [estado, setEstado] = useState<"" | "guardando" | "guardado" | string>("");
+  const archivoRef = useRef<HTMLInputElement>(null);
+  const cambiar = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setF({ ...f, [k]: e.target.value });
+
+  async function cambiarFoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setSubiendo(true);
+    try {
+      const blob = await recortarCuadrado(file, 320);
+      const [url] = await subirImagenes(perfil.id, [blob], "avatar-");
+      await supabase.from("perfiles").update({ avatar_url: url }).eq("id", perfil.id);
+      setAvatar(url);
+      window.dispatchEvent(new Event("mecabox:perfil"));
+    } catch (err) {
+      alert((err as Error).message);
+    } finally {
+      setSubiendo(false);
+    }
+  }
+
+  async function quitarFoto() {
+    await supabase.from("perfiles").update({ avatar_url: null }).eq("id", perfil.id);
+    setAvatar(null);
+    window.dispatchEvent(new Event("mecabox:perfil"));
+  }
+
+  async function guardar(e: React.FormEvent) {
+    e.preventDefault();
+    setEstado("guardando");
+    const { error } = await supabase
+      .from("perfiles")
+      .update({
+        nombre: f.nombre.trim() || "Usuario",
+        rol: f.rol || null,
+        institucion: f.institucion.trim() || null,
+        carrera: f.carrera.trim() || null,
+        semestre: f.semestre ? Number(f.semestre) : null,
+        bio: f.bio.trim() || null,
+      })
+      .eq("id", perfil.id);
+    if (error) return setEstado(error.message);
+    setEstado("guardado");
+    window.dispatchEvent(new Event("mecabox:perfil"));
+    setTimeout(() => setEstado(""), 2000);
+  }
+
+  return (
+    <form onSubmit={guardar} className="tarjeta mt-6 p-5">
+      <h2 className="font-semibold">Perfil</h2>
+      <p className="text-sm text-tinta-suave">Solo el nombre es obligatorio. Lo demás es opcional y aparece en tus publicaciones no anónimas.</p>
+
+      <div className="mt-4 flex items-center gap-4">
+        <Avatar url={avatar} nombre={f.nombre || "Usuario"} tam={72} />
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => archivoRef.current?.click()} className="btn-secundario" disabled={subiendo}>
+            {subiendo ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
+            {avatar ? "Cambiar foto" : "Subir foto"}
+          </button>
+          {avatar && (
+            <button type="button" onClick={quitarFoto} className="btn-texto">
+              Quitar
+            </button>
+          )}
+        </div>
+        <input ref={archivoRef} type="file" accept="image/*" hidden onChange={cambiarFoto} />
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <label className="text-sm">
+          <span className="mb-1 block text-tinta-suave">Nombre visible *</span>
+          <input value={f.nombre} onChange={cambiar("nombre")} className="campo" required maxLength={40} />
+        </label>
+        <label className="text-sm">
+          <span className="mb-1 block text-tinta-suave">¿Quién eres? (opcional)</span>
+          <select value={f.rol} onChange={cambiar("rol")} className="campo">
+            <option value="">Prefiero no decir</option>
+            {ROLES.map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm">
+          <span className="mb-1 block text-tinta-suave">Institución o empresa (opcional)</span>
+          <input value={f.institucion} onChange={cambiar("institucion")} className="campo" maxLength={80} placeholder="Ej. CUCSur" />
+        </label>
+        <label className="text-sm">
+          <span className="mb-1 block text-tinta-suave">Carrera o área (opcional)</span>
+          <input value={f.carrera} onChange={cambiar("carrera")} className="campo" maxLength={80} placeholder="Ej. Ingeniería Mecatrónica" />
+        </label>
+        <label className="text-sm">
+          <span className="mb-1 block text-tinta-suave">Semestre (opcional)</span>
+          <select value={f.semestre} onChange={cambiar("semestre")} className="campo">
+            <option value="">No aplica</option>
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((s) => (
+              <option key={s} value={s}>{s}°</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm sm:col-span-2">
+          <span className="mb-1 block text-tinta-suave">Sobre mí (opcional)</span>
+          <textarea value={f.bio} onChange={cambiar("bio")} className="campo" rows={2} maxLength={300} placeholder="Intereses, proyectos, en qué puedes ayudar…" />
+        </label>
+      </div>
+      <div className="mt-4 flex items-center justify-end gap-3">
+        {estado && estado !== "guardando" && (
+          <span className={`text-sm ${estado === "guardado" ? "text-exito" : "text-error"}`}>{estado === "guardado" ? "Guardado" : estado}</span>
+        )}
+        <button className="btn-primario" disabled={estado === "guardando"}>
+          {estado === "guardando" && <Loader2 className="h-4 w-4 animate-spin" />} Guardar perfil
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/** Recorta la imagen al centro en un cuadrado y la reduce (para foto de perfil). */
+async function recortarCuadrado(file: File, lado: number): Promise<Blob> {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise<HTMLImageElement>((ok, mal) => {
+    const i = new Image();
+    i.onload = () => ok(i);
+    i.onerror = mal;
+    i.src = url;
+  });
+  const m = Math.min(img.width, img.height);
+  const c = document.createElement("canvas");
+  c.width = c.height = lado;
+  c.getContext("2d")!.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, lado, lado);
+  URL.revokeObjectURL(url);
+  return new Promise((ok) => c.toBlob((b) => ok(b!), "image/jpeg", 0.85));
+}
+
+const MODOS: Record<string, string> = {
+  teoria: "Teoría", fichas: "Fichas", problemas: "Problemas", experimento: "Experimento", examen: "Simulacro", repaso: "Repaso de apuntes",
+};

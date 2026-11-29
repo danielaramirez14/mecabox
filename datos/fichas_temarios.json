@@ -1,0 +1,3311 @@
+[
+ {
+  "clave": "IB056",
+  "materia": "Álgebra Lineal",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/algebra-lineal.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. SISTEMAS DE ECUACIONES LINEALES",
+    "temas": [
+     "1.1 Introducción a los sistemas de ecuaciones lineales",
+     "1.2 m ecuaciones con n incógnitas: eliminación de Gauss-Jordan y gaussiana",
+     "1.3 Sistemas homogéneos de ecuaciones"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. VECTORES Y MATRICES",
+    "temas": [
+     "2.1 Definiciones generales",
+     "2.2 Productos vectorial y matricial",
+     "2.3 Matrices y sistemas de ecuaciones lineales",
+     "2.4 Inversa de una matriz cuadrada",
+     "2.5 Transpuesta de una matriz",
+     "2.6 Matrices elementales y matrices inversas",
+     "2.7 Teoría de gráficas: una aplicación de matrices"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. DETERMINANTES",
+    "temas": [
+     "3.1 Definiciones",
+     "3.2 Propiedades de los determinantes",
+     "3.3 Determinantes e inversas",
+     "3.4 Regla de Cramer"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV: VECTORES EN R2 Y R3",
+    "temas": [
+     "4.1 Vectores en el plano",
+     "4.2 El producto escalar y las proyecciones en R2",
+     "4.3 Vectores en el espacio",
+     "4.4 El producto cruz de dos vectores",
+     "4.5 Rectas y planos en el espacio"
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD V: ESPACIOS VECTORIALES",
+    "temas": [
+     "5.1 Definición y propiedades básicas",
+     "5.2 Sub-espacios vectoriales",
+     "5.3 Combinación lineal y espacio generado",
+     "5.4 Independencia lineal",
+     "5.5 Bases y dimensión",
+     "5.6 Cambio de bases",
+     "5.7 Rango, nulidad, espacio renglón y espacio columna"
+    ]
+   },
+   {
+    "nombre": "6. UNIDAD VI: ESPACIOS VECTORIALES CON PRODUCTO INTERNO",
+    "temas": [
+     "6.1 Bases ortonormales y proyecciones en Rn",
+     "6.2 Aproximaciones por mínimos cuadrados",
+     "6.3 Espacios con producto interno y proyecciones"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE008",
+  "materia": "Introducción al Diseño de Algoritmos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/introduccion-al-diseno-de-algoritmos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad I: RESUMEN HISTÓRICO DE LA COMPUTACIÓN.",
+    "temas": [
+     "1.1. Antecesores y razón de existencia.",
+     "1.2 Generaciones de Computadoras.",
+     "1.3 Tipos de computadoras",
+     "1.3.1 Dependiendo de su construcción y diseño interno.",
+     "1.3.1.1 Máquina con lógica cableada",
+     "1.3.1.2 Máquina con lógica programable",
+     "1.3.2 Dependiendo de su configuración física.",
+     "1.3.2.1 Computadoras Analógicas",
+     "1.3.2.2 Computadoras Digitales.",
+     "1.3.2.3 Computadoras Híbridas.",
+     "1.3.3 Dependiendo de su potencia de Cálculo",
+     "1.3.3.1 Supercomputadoras.",
+     "1.3.3.2 Mainframes.",
+     "1.3.3.3 Minicomputadoras.",
+     "1.3.3.4 Microcomputadoras.",
+     "1.3.3.4.1 Computadora personal.",
+     "1.3.3.4.2 Estación de Trabajo."
+    ]
+   },
+   {
+    "nombre": "Unidad II: El modelo de Von Neumann          procesos",
+    "temas": [
+     "2.1. Conceptos Básicos",
+     "2.1.1 Computadora, datos, operaciones,",
+     "2.1.2 Acumulador,",
+     "2.2 El modelo de Von Neumann",
+     "2.2.1 Esquema operativo y funcional",
+     "2.3 Codificación",
+     "2.3.1 Lenguajes: Máquina y simbólica.",
+     "2.3.2 Programas: Fuente y Objeto.",
+     "2.4 Representaciones de Datos",
+     "2.4.1 Sistemas de Numeración",
+     "2.4.1.1 Decimal",
+     "2.4.1.2 Binario",
+     "2.4.1.3 Octal",
+     "2.4.1.4 Hexadecimal",
+     "2.4.2 Conversiones numéricas"
+    ]
+   },
+   {
+    "nombre": "Unidad III: Descripción funcional de un sistema de cómputo.",
+    "temas": [
+     "3.1. Tarjeta Madre.",
+     "3.2 Procesador Central.",
+     "3.3 Memorias",
+     "3.3.1 Memoria RAM, ROM, Caché, Virtual.",
+     "3.4 tipos de almacenamiento.",
+     "3.4.1 magnético",
+     "3.4.2 óptico",
+     "3.4.3 electrónico.",
+     "3.5 Unidades de entrada/ salida",
+     "3.5.1 Periféricos de entrada",
+     "3.5.2 Periféricos de salida"
+    ]
+   },
+   {
+    "nombre": "Unidad IV: Programas de sistemas y de aplicación",
+    "temas": [
+     "4.1 Programas de Sistemas",
+     "4.1.1 Ensambladores.",
+     "4.1.2 Macroprocesadores.",
+     "4.1.3 Cargadores",
+     "4.1.4 Compiladores e Intérpretes.",
+     "4.1.5 Sistemas Operativos",
+     "4.1.6 Bases de Datos.",
+     "4.2 Inteligencia Artificial",
+     "4.2.1 Sistemas Expertos",
+     "4.2.2 Robótica",
+     "4.2.3 Redes Neuronales"
+    ]
+   },
+   {
+    "nombre": "Unidad V: Redes",
+    "temas": [
+     "5.1. Definición de red y su clasificación",
+     "5.2 Topologías de una red.",
+     "5.2.1 Lógica.",
+     "5.2.2 Física",
+     "5.3 Dispositivos para una red.",
+     "5.4 Medios de transmisión en una red."
+    ]
+   },
+   {
+    "nombre": "Unidad VI: Lógica de programación",
+    "temas": [
+     "6.1. Algoritmo",
+     "6.2 Programa",
+     "6.3 Seudocódigo",
+     "6.4 Diagramas de Flujo",
+     "6.5 KAREL"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE009",
+  "materia": "Química",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/quimica.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. INTRODUCCIÓN A LA QUÍMICA.",
+    "temas": [
+     "a. Conceptos de química",
+     "i. Materia, sustancia, mezclas y compuestos",
+     "b. Nomenclatura química",
+     "i. Óxidos",
+     "ii. Hidróxidos",
+     "iii. Anhídridos",
+     "iv. Ácidos Hidrácidos y Oxiácidos.",
+     "v. Sales Haloideas y Oxisales.",
+     "c. Densidad y peso específico",
+     "d. Escalas de Temperatura (Grados Celsius, Kelvin, Fahrenheit, Rankine)"
+    ]
+   },
+   {
+    "nombre": "2. UNIDADES QUÍMICAS DE MASA.",
+    "temas": [
+     "a. El mol",
+     "b. El peso molecular",
+     "c. Conversión gramo-mol",
+     "d. Fórmula empírica y fórmula molecular",
+     "i. Obtención de fórmulas empíricas a partir del peso y porcentaje de cada elemento."
+    ]
+   },
+   {
+    "nombre": "3. ESTEQUIOMETRÍA.",
+    "temas": [
+     "a. Balanceo de ecuaciones (método de prueba y error)",
+     "b. Problemas de relación de masa",
+     "c. Reactivo limitante y en exceso"
+    ]
+   },
+   {
+    "nombre": "4. SOLUCIONES.",
+    "temas": [
+     "a. Conceptos y tipos de soluciones",
+     "b. Las mediciones de concentración de las soluciones",
+     "i. Molaridad",
+     "ii. Molalidad",
+     "iii. % Masa",
+     "iv. ppm",
+     "v. Fracción mol",
+     "c. Conceptos de acides y alcalinidad (pH)"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE010",
+  "materia": "Introducción a la Mecatrónica",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/introduccion-a-la-mecatronica.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. ANTECEDENTES DE LA INGENIERÍA MECATRÓNICA.",
+    "temas": [
+     "1.1 Orígenes y precursores de la Mecatrónica.",
+     "1.2 ¿Qué es la Mecatrónica?",
+     "1.3 Aplicaciones de la Mecatrónica.",
+     "1.4 Elementos de la Mecatrónica."
+    ]
+   },
+   {
+    "nombre": "2. INTRODUCCIÓN A LOS SISTEMAS MECATRÓNICOS.",
+    "temas": [
+     "2.1 Desarrollo de la Mecatrónica.",
+     "2.2 Elementos claves de la Mecatrónica.",
+     "2.3 Definición y clasificación de Sistemas Mecatrónicos.",
+     "2.4 Definición y clasificación de los procesos Mecatrónicos.",
+     "2.5 Sensores.",
+     "2.6 Sistemas de control."
+    ]
+   },
+   {
+    "nombre": "3. ÁREAS DE APLICACIÓN DE LA INGENIERÍA MECATRÓNICA.",
+    "temas": [
+     "3.1 Industria automotriz.",
+     "3.2 Vida diaria.",
+     "3.3 En la manufactura y la medicina."
+    ]
+   },
+   {
+    "nombre": "4. TECNOLOGÍAS DE LA CUARTA REVOLUCIÓN INDUSTRIAL.",
+    "temas": [
+     "4.1 Tecnologías que cambian el mundo físico.",
+     "4.2 Biotecnología.",
+     "4.3 Robótica.",
+     "4.4 Impresión 3-D y nuevos materiales.",
+     "4.5 Inteligencia artificial.",
+     "4.6 Realidad virtual y aumentada."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE013",
+  "materia": "Cálculo de Varias Variables",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/calculo-de-varias-variables.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Vectores y geometría del espacio",
+    "temas": [
+     "1.1. Vectores en el espacio bidimensional",
+     "1.2. Vectores en el espacio tridimensional",
+     "1.3. Sistemas tridimensionales de coordenadas",
+     "1.4. El producto punto",
+     "1.5. El producto cruz",
+     "1.6. Ecuaciones de rectas y planos"
+    ]
+   },
+   {
+    "nombre": "2. Curvas Planas, Ecuaciones Paramétricas y Coordenadas Polares",
+    "temas": [
+     "2.1. Curvas definidas por medio de ecuaciones paramétricas",
+     "2.2. Cálculo con curvas paramétricas",
+     "2.3. Coordenadas polares",
+     "2.4. Ecuaciones paramétricas",
+     "2.5. Cálculo y ecuaciones paramétricas",
+     "2.6. Gráficas de ecuaciones polares",
+     "2.7. Áreas y longitudes en coordenadas polares",
+     "2.8. Secciones cónicas",
+     "2.9. Secciones cónicas en coordenadas polares"
+    ]
+   },
+   {
+    "nombre": "3. Funciones vectoriales",
+    "temas": [
+     "3.1. Funciones vectoriales y curvas en el espacio",
+     "3.2. Derivadas e integrales de funciones vectoriales",
+     "3.3. Longitud de arco y curvatura",
+     "3.4. Movimiento en el espacio: velocidad y aceleración"
+    ]
+   },
+   {
+    "nombre": "4. Derivadas Parciales",
+    "temas": [
+     "4.1. Funciones de varias variables"
+    ]
+   },
+   {
+    "nombre": "5. Integrales Múltiples.",
+    "temas": []
+   }
+  ]
+ },
+ {
+  "clave": "IE014",
+  "materia": "Cálculo Diferencial",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/calculo-diferencial.pdf",
+  "fuente": "CUCSur (cédula CACEI, solo unidades temáticas sin subtemas)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad I. Límites y continuidad",
+    "temas": []
+   },
+   {
+    "nombre": "Unidad II. Derivación",
+    "temas": []
+   },
+   {
+    "nombre": "Unidad III. Aplicaciones de la derivada",
+    "temas": []
+   }
+  ]
+ },
+ {
+  "clave": "IE015",
+  "materia": "Cálculo Integral",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/calculo-integral.pdf",
+  "fuente": "CUCSur (cédula CACEI, solo unidades temáticas sin subtemas)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Integral indefinida",
+    "temas": []
+   },
+   {
+    "nombre": "Integral definida",
+    "temas": []
+   }
+  ]
+ },
+ {
+  "clave": "IE016",
+  "materia": "Circuitos Electrónicos de CA",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/circuitos-electronicos-de-ca.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. CIRCUITOS TRIFÁSICOS",
+    "temas": [
+     "1.1. Generación de CA trifásica.",
+     "1.2. Circuitos trifásicos con cargas balanceadas en estrella y delta.",
+     "1.3. Circuitos trifásicos con cargas desbalanceadas en estrella y delta."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. POTENCIA ELÉCTRICA",
+    "temas": [
+     "2.1. Triángulo de potencias.",
+     "2.2. Corrección del factor de potencia.",
+     "2.3. Método de los dos wáttmetros."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD: ANÁLISIS EN EL DOMINIO DE LA FRECUENCIA",
+    "temas": [
+     "3.1. Introducción al problema de respuesta en frecuencia.",
+     "3.2. Respuesta en frecuencia de circuitos RL, RC y RLC.",
+     "3.3. Circuitos resonantes serie y paralelo.",
+     "3.4. Gráficas de polos y ceros en el plano s."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD: ANÁLISIS DE CIRCUITOS DE SEGUNDO ORDEN",
+    "temas": [
+     "4.1. Análisis de circuitos de segundo orden sin fuentes.",
+     "4.2. Análisis de circuito de segundo orden con fuentes."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE017",
+  "materia": "Circuitos Eléctricos de CD",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/circuitos-electricos-de-cd.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD: CONCEPTOS Y LEYES FUNDAMENTALES.",
+    "temas": [
+     "1.1. Introducción a los circuitos eléctricos.",
+     "1.3. Carga, corriente, tensión y potencia.",
+     "1.4. Elementos de un circuito y tipos de circuitos.",
+     "1.5. Ley de Ohm y Leyes de Kirchhoff.",
+     "1.6. Análisis de circuitos de una sola trayectoria y de un par de nodos.",
+     "1.8. Divisores de tensión y corriente.",
+     "1.9. Transformación de fuentes"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD: TÉCNICAS PARA EL ANÁLISIS DE CIRCUITOS.",
+    "temas": [
+     "2.1. Topología de redes.",
+     "2.2. Método de nodos.",
+     "2.3. Método de mallas."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD: TEOREMAS DE CIRCUITOS.",
+    "temas": [
+     "3.1. Linealidad y superposición.",
+     "3.2. Teoremas: de Thévenin y Norton.",
+     "3.3. Teorema de la máxima transferencia de potencia."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD: CIRCUITOS DE PRIMER ORDEN.",
+    "temas": [
+     "4.1. La inductancia y la capacitancia",
+     "4.2. Circuito RL y RC sin fuente.",
+     "4.5. Análisis de circuitos RL y RC con fuente constante.",
+     "4.6. La respuesta natural y la respuesta forzada."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE018",
+  "materia": "Dibujo Asistido por Computadora para Ingeniería",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/dibujo-asistido-por-computadora-para-ingenieria.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. PRINCIPOS GENERALES",
+    "temas": [
+     "1.1. Introducción y breve historia del dibujo técnico en Mecatrónica",
+     "1.2. Normas específicas de la carrera",
+     "1.3. Comparación de simbologías",
+     "1.4. Normalización para la elaboración e interpretación de dibujos",
+     "1.5. Equipos disponibles en la actualidad"
+    ]
+   },
+   {
+    "nombre": "2. CONCEPTOS BÁSICOS DE DIBUJO",
+    "temas": [
+     "2.1 Mediciones",
+     "2.2 Escalas",
+     "2.3 Vistas Ortogonales",
+     "2.4 Isométricos",
+     "2.5 Levantamiento de croquis"
+    ]
+   },
+   {
+    "nombre": "3. GENERALIDADES DE DIBUJO ASISTIDO POR COMPUTADORA",
+    "temas": [
+     "3.1 Introducción y breve historia del dibujo en computadora",
+     "3.2 Introducción al ambiente de dibujo en computadora",
+     "3.3 Conceptos básicos"
+    ]
+   },
+   {
+    "nombre": "4.- ELEMENTOS DE DIBUJO ASISTIDO POR COMPUTADORA",
+    "temas": [
+     "4.1 Formato de dibujo",
+     "4.2 Formatos auxiliares (Rejillas)",
+     "4.3 Sistema de visión.",
+     "4.4 Manejo de Coordenadas.",
+     "4.5 Manejo de Coordenadas en el dibujo por computadora",
+     "4.6 Coordenadas polares, relativas, absolutas"
+    ]
+   },
+   {
+    "nombre": "5.- GEOMETRÍA DE DIBUJO ASISTIDO POR COMPUTADORA",
+    "temas": [
+     "5.1 Dibujo de entidades básicas",
+     "5.2 Líneas",
+     "5.3 Círculos",
+     "5.4 Elipses",
+     "5.5 Rectángulos",
+     "5.6 Polígonos",
+     "5.7 Puntos",
+     "5.8 Arcos"
+    ]
+   },
+   {
+    "nombre": "6.- EDICIÓN",
+    "temas": [
+     "6.1 Movimiento de entidades",
+     "6.2 Copia de entidades",
+     "6.3 Cambio de escala",
+     "6.4 Rotación de entidades",
+     "6.5 Perfiles y chaflanes",
+     "6.6 Corte y extensión de entidades"
+    ]
+   },
+   {
+    "nombre": "7. ACOTACIONES",
+    "temas": [
+     "7.1 Acotación estándar",
+     "7.2 Acotación lineal y alineada",
+     "7.3 Acotación de diámetro, radio",
+     "7.4 Acotación angular",
+     "7.5 Edición de texto"
+    ]
+   },
+   {
+    "nombre": "8.- CAPAS",
+    "temas": [
+     "8.1 Creación de capa",
+     "8.2 Manejo de capas",
+     "8.3 Creación de bloques"
+    ]
+   },
+   {
+    "nombre": "9.- SÓLIDOS",
+    "temas": [
+     "9.1 Sólidos básicos",
+     "9.2 Edición de sólidos"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE019",
+  "materia": "Dinámica",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/dinamica.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Unidad I. Cinemática",
+    "temas": [
+     "1.1 Introducción y definiciones (Posición, desplazamiento, velocidad y aceleración).",
+     "1.2 Movimiento rectilíneo uniforme y movimiento rectilíneo uniformemente acelerado.",
+     "1.3 Movimiento de varias partículas, movimientos relativos y dependientes.",
+     "1.4 Componentes rectangulares de la velocidad y la aceleración.",
+     "1.5 Componentes tangencial y normal de la aceleración.",
+     "1.6 Movimiento parabólico",
+     "1.7 Movimiento circular.",
+     "1.8 Movimiento relativo."
+    ]
+   },
+   {
+    "nombre": "2. Unidad II. Dinámica de partículas.",
+    "temas": [
+     "2.1 Segunda ley del movimiento de newton.",
+     "2.2 Cantidad de movimiento lineal y su conservación.",
+     "2.3 Ecuaciones del movimiento.",
+     "2.4 Equilibrio dinámico.",
+     "2.5 Cantidad de movimiento angular y su conservación.",
+     "2.6 Ecuaciones del movimiento angular."
+    ]
+   },
+   {
+    "nombre": "3. Unidad III. Trabajo y Energía.",
+    "temas": [
+     "3.1 Conceptos de trabajo y energía.",
+     "3.2 Trabajo de una fuerza.",
+     "3.3 Potencia y eficiencia.",
+     "3.4 Energía cinética de una partícula.",
+     "3.5 Energía potencial.",
+     "3.6 Principio de conservación de la energía.",
+     "3.7 Fuerzas conservativas y no conservativas.",
+     "3.8 Aplicaciones."
+    ]
+   },
+   {
+    "nombre": "4. Unidad IV. Dinámica de colisiones.",
+    "temas": [
+     "4.1 Principio del impulso y cantidad de movimiento.",
+     "4.2 Colisiones elásticas.",
+     "4.3 Colisiones inelásticas."
+    ]
+   },
+   {
+    "nombre": "5. Unidad V. Dinámica de cuerpo rígido.",
+    "temas": [
+     "5.1 Rotación alrededor de un eje fijo.",
+     "5.2 Sistemas de referencia en rotación.",
+     "5.3 Ecuaciones de movimiento de un cuerpo rígido.",
+     "5.4 Trabajo y energía para un cuerpo rígido."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE020",
+  "materia": "Diseño Electrónico Analógico",
+  "url": "archivo de Daniela",
+  "fuente": "CUCSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Física de semiconductores",
+    "temas": [
+     "1.1. Conductores y aislantes",
+     "1.2. Semiconductores",
+     "1.3. Materiales intrínsecos y extrínsecos",
+     "1.4. Materiales tipo P y tipo N",
+     "1.5. La unión PN y su polarización",
+     "1.6. Efecto de la temperatura"
+    ]
+   },
+   {
+    "nombre": "2. Diodos",
+    "temas": [
+     "2.1. Diodo emisor de luz (LED)",
+     "2.2. Diodo zener",
+     "2.3. Diodo rectificador"
+    ]
+   },
+   {
+    "nombre": "3. Fuentes de voltaje",
+    "temas": [
+     "3.1. Función, tipos y etapas funcionales",
+     "3.2. Reducción",
+     "3.3. Rectificación",
+     "3.4. Filtrado",
+     "3.5. Regulación",
+     "3.6. Aplicación"
+    ]
+   },
+   {
+    "nombre": "4. Transistores",
+    "temas": [
+     "4.1. Clasificación, simbología y estructura",
+     "4.2. Funcionamiento",
+     "4.3. Amplificador",
+     "4.4. Interruptor"
+    ]
+   },
+   {
+    "nombre": "5. Amplificadores operacionales",
+    "temas": [
+     "5.1. Generalidades (simbología, identificación de los CI, tecnologías, alimentación)",
+     "5.2. Parámetros reales e ideales",
+     "5.3. Configuraciones básicas",
+     "5.4. Aplicación"
+    ]
+   },
+   {
+    "nombre": "6. CI 555",
+    "temas": [
+     "6.1. Generalidades (Funcionamiento, descripción de terminales)",
+     "6.2. Multivibrador astable",
+     "6.3. Multivibrador monoestable"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE021",
+  "materia": "Diseño Electrónico Digital",
+  "url": "archivo de Daniela",
+  "fuente": "CUCSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. ÁLGEBRA BOOLEANA",
+    "temas": [
+     "1.1 Introducción",
+     "1.2 Teoremas",
+     "1.3 Postulados",
+     "1.4 Aplicaciones del algebra booleana",
+     "1.5 Funciones lógicas",
+     "1.6 Sumas y restas binarias"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. TECNOLOGÍAS Y ARQUITECTURA DE CIRCUITOS DIGITALES",
+    "temas": [
+     "2.1 RTL",
+     "2.2 DTL",
+     "2.3 TTL",
+     "2.4 CMOS",
+     "2.5 ASIC",
+     "2.6 PLD",
+     "2.7 FPGA"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. LÓGICA COMBINACIONAL",
+    "temas": [
+     "3.1 Codificadores",
+     "3.2 Decodificadores",
+     "3.3 Multiplexores",
+     "3.4 Demultiplexores"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. LÓGICA SECUENCIAL",
+    "temas": [
+     "4.1 Multivibrador Monoestable-Astable",
+     "4.2 Flip-Flops",
+     "4.3 Contadores",
+     "4.4 Registros"
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD V. LENGUAJES DESCRIPTIVOS DE HARDWARE",
+    "temas": [
+     "5.1 Introducción a HDL",
+     "5.2 VHDL",
+     "5.3 Verilog"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE024",
+  "materia": "Ecuaciones Diferenciales",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/ecuaciones-diferenciales.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. INTRODUCCION A LAS ECUACIONES DIFERENCIALES",
+    "temas": [
+     "1.1 Conceptos de matemáticas",
+     "1.2 Definición",
+     "1.3 Modelado matemático",
+     "1.4 Clasificación de las ecuaciones diferenciales"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. ECUACIONES DIFERENCIALES DE PRIMER ORDEN",
+    "temas": [
+     "2.1 Solución de una ecuación diferencial",
+     "2.2 Método de variables separables",
+     "2.3 Ecuaciones Exactas",
+     "2.4 Ecuaciones Homogéneas",
+     "2.5 Factor integrante",
+     "2.6 Ecuaciones Lineales",
+     "2.7 Ecuación de Bernoulli"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. TRANSFORMADA DE LAPLACE",
+    "temas": [
+     "3.1 Definición de la Transformada de Laplace",
+     "3.2 Propiedades de la Transformada de Laplace",
+     "3.3 Aplicación a la solución de ecuaciones diferenciales",
+     "3.4 Convolución",
+     "3.5 Solución de sistemas de ecuaciones lineales con Transformada de Laplace"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. SISTEMAS DE ECUACIONES DIFERENCIALES",
+    "temas": [
+     "4.1 Definición",
+     "4.2 Solución de sistemas de ecuaciones lineales con Transformada de Laplace",
+     "4.3 Método de operadores"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE025",
+  "materia": "Electricidad y Magnetismo",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/electricidad-y-magnetismo.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Unidad I. Electrostática",
+    "temas": [
+     "1.1. La carga eléctrica y sus propiedades.",
+     "1.2. Aislantes, conductores y semiconductores.",
+     "1.3. Ley Coulomb.",
+     "1.4. Campo eléctrico.",
+     "1.5. Ley de Gauss para el campo eléctrico.",
+     "1.6. Potencial eléctrico.",
+     "1.7. Capacitancia."
+    ]
+   },
+   {
+    "nombre": "2. Unidad II. Electrodinámica",
+    "temas": [
+     "2.1. Carga, Corriente, voltaje y potencia.",
+     "2.2. Resistencia.",
+     "2.3. Ley de Ohm.",
+     "2.4. Leyes de Kirchhoff y aplicaciones.",
+     "2.5. Energía Eléctrica y Potencia."
+    ]
+   },
+   {
+    "nombre": "3. Unidad III. Campo Magnético",
+    "temas": [
+     "3.1. Magnetismo y campo magnético.",
+     "3.2. Ley Biot – Savart.",
+     "3.3. Fuerza magnética sobre una carga.",
+     "3.4. Líneas de campo y flujo magnético.",
+     "3.5. Ley de Gauss para campo magnético.",
+     "3.6. Ley de Ampere."
+    ]
+   },
+   {
+    "nombre": "4. Unidad IV. Electromagnetismo",
+    "temas": [
+     "4.1. Fuerza electromotriz inducida.",
+     "4.2. Ley de Faraday.",
+     "4.3. Ley de Lenz.",
+     "4.4. Ecuaciones de Maxwell."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE026",
+  "materia": "Electrónica de Potencia",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/electronica-de-potencia.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD. RECTIFICADORES DE POTENCIA",
+    "temas": [
+     "1.1 Introducción a la electrónica de potencia",
+     "1.2 Rectificadores no controlados",
+     "1.3 Rectificadores controlados"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD. TRANSISTORES DE POTENCIA Y OPTOACOPLADORES",
+    "temas": [
+     "2.1 Transistores de unión bipolar BJT.",
+     "2.2 Transistores de efecto de campo FET.",
+     "2.3 Transistores de efecto de campo metal-óxido MOSFET.",
+     "2.4 Optoacopladores con salida Transistor",
+     "2.5 Optoacopladores con salida TRIAC"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD. AMPLIFICADOR OPERACIONAL",
+    "temas": [
+     "3.1 Introducción al Amp. Op.",
+     "3.2 Amp. Op. seguidor de voltaje",
+     "3.3 Amp. Op. lineal inversor y no inversor.",
+     "3.4 Amp. Op. lineal sumador inversor",
+     "3.5 Amp. Op. lineal restador",
+     "3.6 Amp. Op. lineal integrador",
+     "3.7 Amp. Op. lineal derivador",
+     "3.8 Comparador detector de cruce por cero inversor y no inversor.",
+     "3.9 Comparador detector de nivel inversor",
+     "3.10 Comparador detector de nivel no inversor",
+     "3.11 Comparador con histéresis.",
+     "3.12 Amplificador de Instrumentación."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD. FILTROS ACTIVOS",
+    "temas": [
+     "4.1 Filtro pasa bajas y pasa altas",
+     "4.2 Filtro pasa banda",
+     "4.3 Filtro rechaza banda (de muesca)"
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD. CONVERTIDORES DAC Y ADC",
+    "temas": [
+     "5.1 Convertidor digital-analógico",
+     "5.2 Convertidor analógico-digital"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE027",
+  "materia": "Estática",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/estatica.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "I. Conceptos básicos de la estática.",
+    "temas": [
+     "1.1 Conceptos y principios fundamentales.",
+     "1.2 Sistemas de unidades y conversiones.",
+     "1.3 Fuerzas en un plano y en el espacio sobre una partícula.",
+     "1.4 Diagrama de cuerpo libre."
+    ]
+   },
+   {
+    "nombre": "II. Cuerpos rígidos: sistemas equivalentes y equilibrio.",
+    "temas": [
+     "2.1 Fuerzas externas e internas.",
+     "2.2 Principio de transmisibilidad. Teorema de Varignon.",
+     "2.3 Momento de un par de fuerzas.",
+     "2.4 Reducción de un sistema de fuerzas a una fuerza y un par.",
+     "2.5 Acción de fuerzas sobre un cuerpo rígido.",
+     "2.6 Reacciones en los puntos de apoyo y conexiones.",
+     "2.7 Equilibrio de un cuerpo rígido.",
+     "2.8 Reacciones estáticamente indeterminadas.",
+     "2.9 Equilibrio de un cuerpo sometido a la acción de varias fuerzas."
+    ]
+   },
+   {
+    "nombre": "III. Centroides, centros de gravedad y momentos de inercia.",
+    "temas": [
+     "3.1 Centroides de áreas compuestas.",
+     "3.2 Centroides de áreas compuestas.",
+     "3.3 Centroide de cuerpos compuestos.",
+     "3.4 Centroides de volúmenes por integración.",
+     "3.5 Segundo momento o momento de inercia de un área",
+     "3.6 Momento polar de inercia.",
+     "3.7 Radio de giro de un área.",
+     "3.8 Teorema de los ejes paralelos.",
+     "3.9 Momento de inercia de áreas compuestas."
+    ]
+   },
+   {
+    "nombre": "IV. Fuerzas de rozamiento.",
+    "temas": [
+     "4.1 Introducción.",
+     "4.2 Leyes del rozamiento.",
+     "4.3 Problemas relativos a rozamientos seco.",
+     "4.4 Aplicaciones.",
+     "4.5 Rozamiento de rodadura."
+    ]
+   },
+   {
+    "nombre": "V. Fuerzas en vigas, cables y estructuras.",
+    "temas": [
+     "5.1 Definición de armadura.",
+     "5.2 Análisis de armaduras. método de nodos y método de secciones.",
+     "5.3 Diferentes tipos de cargas y apoyos en vigas.",
+     "5.4 Fuerza cortante y momento flexionante en una viga.",
+     "5.5 Análisis de fuerzas en bastidores o armaduras de máquinas.",
+     "5.6 Fuerzas en cables.",
+     "5.7 Cables con cargas concentradas y cables con cargas distribuidas."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE028",
+  "materia": "Variable compleja",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/variable-compleja.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. NÚMEROS COMPLEJOS",
+    "temas": [
+     "1.1 Números complejos",
+     "1.2 Algebra de números complejos",
+     "1.3 Representación polar"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. LIMITES, DERIVADAS, FUNCIONES ANALITICAS",
+    "temas": [
+     "2.1 Limites, funciones continuas",
+     "2.2 Funciones diferenciables, funciones analíticas",
+     "2.3 Condiciones necesarias y suficientes para la analiticidad",
+     "2.4 Exponencial compleja",
+     "2.5 Funciones trigonométricas e hiperbólicas complejas",
+     "2.6 Logaritmo y potencia compleja"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD II. INTEGRACION COMPLEJA, TEOREMA DE LA INTEGRAL DE CAUCHY",
+    "temas": [
+     "3.1 Integrales de línea",
+     "3.2 Teorema de Green",
+     "3.3 La formula integral de Cauchy",
+     "3.4 Teorema de Liouville"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. SERIES DE POTENCIAS",
+    "temas": [
+     "4.1 Serie de Taylor",
+     "4.2 Convergencia",
+     "4.3 Series de Laurent",
+     "4.4 Singularidades aisladas"
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD V. RESIDUOS",
+    "temas": [
+     "5.1 Teorema del residuo",
+     "5.2 Evaluación de integrales reales",
+     "5.3 Integrales con polos sobre el eje real"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE029",
+  "materia": "Análisis de Sistemas y Señales",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/analisis-de-sistemas-y-senales.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Unidad I. Introducción a los sistemas y señales",
+    "temas": [
+     "1.1. Definiciones.",
+     "1.2. Clasificación y tipos de señales.",
+     "1.3. Objetivos y descripción matemática.",
+     "1.4. Funciones en TC y TD.",
+     "1.5. Operaciones y transformaciones sobre señales.",
+     "1.6. Diferenciación e integración.",
+     "1.7. Funciones par e impar.",
+     "1.8. Funciones periódicas en TC y TD.",
+     "1.9. Energía y potencial de señal."
+    ]
+   },
+   {
+    "nombre": "2. Unidad II. Análisis de sistemas en TC y TD",
+    "temas": [
+     "2.1. Diagramas de bloques y clasificación.",
+     "2.2. Sistemas LIT.",
+     "2.3. Sistemas causales y anti-causales.",
+     "2.4. Funciones propias de los sistemas LIT."
+    ]
+   },
+   {
+    "nombre": "3. Unidad III. Convolución",
+    "temas": [
+     "3.1. Introducción respuesta al impulso.",
+     "3.2. Convolución.",
+     "3.3. Propiedades de la convolución.",
+     "3.4. Estabilidad y respuesta al impulso.",
+     "3.5. Interconexiones de sistemas.",
+     "3.6. Respuestas a entradas periódicas en TC y TD.",
+     "3.7. Convolución su integral.",
+     "3.8. Integración de funciones racionales."
+    ]
+   },
+   {
+    "nombre": "4. Unidad IV. Transformada de Fourier",
+    "temas": [
+     "4.1. Introducción y objetivos.",
+     "4.2. La transición.",
+     "4.3. Propiedades.",
+     "4.4. Análisis de sistemas.",
+     "4.5. Convergencia",
+     "4.6. Respuesta en frecuencia.",
+     "4.7. Filtros ideales.",
+     "4.8. Filtros pasivos y activos.",
+     "4.9. Análisis espectral."
+    ]
+   },
+   {
+    "nombre": "5. Unidad V. Transformada de la Place",
+    "temas": [
+     "5.1. Introducción y objetivos.",
+     "5.2. Definición.",
+     "5.3. Propiedades.",
+     "5.4. Polos y ceros de la función de transferencia.",
+     "5.5. Estabilidad.",
+     "5.6. Sistemas retroalimentados.",
+     "5.7. Conexiones.",
+     "5.8. Respuesta en frecuencia.",
+     "5.9. Transformaciones en frecuencia."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE030",
+  "materia": "Análisis y Diseño de Mecanismos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/analisis-y-diseno-de-mecanismos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad I Fundamentos teóricos para mecanismos.",
+    "temas": [
+     "Definición de mecanismos.",
+     "Elementos esenciales de los mecanismos.",
+     "Movimientos fundamentales de los mecanismos.",
+     "Posición, velocidad y aceleración de mecanismos.",
+     "Mecanismos básicos.",
+     "Fundamentos matemáticos."
+    ]
+   },
+   {
+    "nombre": "Unidad 2 Modelado matemático de los mecanismos",
+    "temas": [
+     "Mecanismos con palanca.",
+     "Mecanismos con poleas y ruedas.",
+     "Mecanismos con leva.",
+     "Mecanismos cuatro barras.",
+     "Mecanismos con manivela.",
+     "Mecanismos con biela.",
+     "Mecanismos tipo cigüeñal.",
+     "Mecanismos mixtos."
+    ]
+   },
+   {
+    "nombre": "Unidad 3 Mecanismos tipo engranaje.",
+    "temas": [
+     "Tipos de engranajes.",
+     "Cálculo de velocidad y/o transmisión de un par de engranajes.",
+     "Mecanismos tornillo-tuerca.",
+     "Mecanismos piñón cadena.",
+     "Mecanismos de engranaje.",
+     "Tren de engranes.",
+     "Mecanismos de engranajes mixtos."
+    ]
+   },
+   {
+    "nombre": "Unidad 4 Elaboración de Mecanismos.",
+    "temas": [
+     "Diseño de mecanismos con palanca.",
+     "Diseño de mecanismos con rueda.",
+     "Diseño de mecanismos con poleas.",
+     "Diseño de mecanismos de manivela-corredera.",
+     "Diseño de mecanismos con manivela, biela y embolo.",
+     "Diseño de mecanismos con engranajes."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE031",
+  "materia": "Control Avanzado",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/control-avanzado.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. ESPACIO DE ESTADOS.",
+    "temas": [
+     "1.1. Definiciones básicas.",
+     "1.2. Controlabilidad y Observavilidad.",
+     "1.3. Diseño de Controladores.",
+     "1.4. Control Multivariable."
+    ]
+   },
+   {
+    "nombre": "2. CONTROL ADAPTATIVO.",
+    "temas": [
+     "2.1. Principios básicos.",
+     "2.2. Diseño e Implementación."
+    ]
+   },
+   {
+    "nombre": "3. CONTROL ROBUSTO.",
+    "temas": [
+     "3.1. Principios básicos.",
+     "3.2. Diseño e Implementación."
+    ]
+   },
+   {
+    "nombre": "4. CONTROL FUZZY.",
+    "temas": [
+     "4.1. Principios básicos.",
+     "4.2. Diseño e Implementación."
+    ]
+   },
+   {
+    "nombre": "5. CONTROL PREDICTIVO.",
+    "temas": [
+     "5.1. Principios básicos.",
+     "5.2. Diseño e Implementación."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE032",
+  "materia": "Controladores Lógicos Programables",
+  "url": "archivo de Daniela",
+  "fuente": "CUCSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "UNIDAD I. PRINCIPIOS FUNDAMENTALES",
+    "temas": [
+     "1.1. Introducción a LOGO 8 de SIEMENS",
+     "1.2. Programación básica de LOGO",
+     "1.3. Simulación de programas y carga al PLC",
+     "1.4. Pantallas y conexión de pantallas con el LOGO por ethernet"
+    ]
+   },
+   {
+    "nombre": "UNIDAD II. PROGRAMACION A BLOQUES",
+    "temas": [
+     "2.1. Principios de programación en TIA PORTAL",
+     "2.2. Desarrollo de lógica de bloques.",
+     "2.3. Ejemplificación de sistemas a bloques"
+    ]
+   },
+   {
+    "nombre": "UNIDAD III. SISTEMAS DE CONTROL POR PLC",
+    "temas": [
+     "3.1. Introducción a PLC SIEMENS S7 1200",
+     "3.2. Desarrollo de un programa base.",
+     "3.3. Importancia de los bloques como Inputs Control, Motor Control y FC",
+     "3.4. Diferencias y uso de FC, FB y DB",
+     "3.5. Elaboración d las etiquetas de entradas y salidas",
+     "3.6. Unión de los bloques en un sistema.",
+     "3.7. Desarrollo de prácticas"
+    ]
+   },
+   {
+    "nombre": "UNIDAD IV. ACTUADORES",
+    "temas": [
+     "4.1. Motor ON / OFF",
+     "4.2. Accionamiento de bandas",
+     "4.3. Pistones simple y doble efecto sin sensor",
+     "4.4 Pistones simple y doble efecto con sensor de fin de carrera",
+     "4.5 Pistones simples y doble efecto con sensor de inicio y fin de carrera",
+     "4.6 Temporización, conteo y secuenciamiento de procesos"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE033",
+  "materia": "Metrología",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/metrologia.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD. FUNDAMENTOS DE LA METROLOGÍA                          Inglés,  notación",
+    "temas": [
+     "1.1Introducción",
+     "1.2 La metrología como ciencia.",
+     "1.3Necesidad e importancia de las mediciones.",
+     "1.4Fundamentos metrológicos.",
+     "1.5Sistemas de unidades de medida y patrones (SI, Sistema científica).",
+     "1.5.1 Múltiplos y submúltiplos.",
+     "1.5.2 Análisis dimensional y conversión de unidades.",
+     "1.5.3 Cifras significativas.",
+     "1.6. Lenguaje de las mediciones.",
+     "1.7. Laboratorios primarios y secundarios"
+    ]
+   },
+   {
+    "nombre": "2 UNIDAD. ERRORES EN LA MEDICIÓN Y SU REDUCCIÓN",
+    "temas": [
+     "2.1. Errores en la medición.",
+     "2.2. Causas de error en un proceso de medición.",
+     "2.3 Medidas preventivas de errores de medición",
+     "2.4 Instrumentos de medida y verificación de magnitudes lineales y angulares.",
+     "2.5 Instrumentos básicos.",
+     "2.6. Clasificación, tipo, características y aplicación de:",
+     "2.6.1 Vernier.",
+     "2.6.2 Micrómetros.",
+     "2.6.3 Instrumentos de comparación angular (Instrumentos analógicos)",
+     "2.7. Medición de tiempo",
+     "2.8. Medición de temperatura (Escalas)"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD. INSTRUMENTACIÓN ELECTRÓNICA",
+    "temas": [
+     "3.1 Ventajas y desventajas de instrumentos de medición Analógico y digital.",
+     "3.2 Magnitudes eléctricas (Corriente directa; corriente alterna, impedancia)",
+     "3.3 Voltímetro, amperímetro, óhmetro (Multímetro).",
+     "3.4 El osciloscopio.",
+     "3.5 El generador de funciones."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD. METROLOGÍA ÓPTICA Y OTROS INSTRUMENTOS.",
+    "temas": [
+     "4.1 Instrumentos ópticos.",
+     "4.1.1 Introducción a la óptica",
+     "4.1.2 Óptica geométrica",
+     "4.1.3 Luxómetro.",
+     "4.2 Instrumentos mecánicos",
+     "4.2.1 Medidores de torsión, de esfuerzos mecánicos, de dureza, de intensidad de sonido."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE034",
+  "materia": "Electroneumática",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/electroneumatica.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Introducción a la neumática",
+    "temas": [
+     "1.1.   Evolución histórica del aire comprimido.",
+     "1.2.   Ventajas de la tecnología neumática.",
+     "1.3.   Aplicaciones de la neumática.",
+     "1.4.   Sistema neumático básico.",
+     "1.5.   Propiedades del aire comprimido.",
+     "1.6.   Propiedades de los gases.",
+     "1.7.   Compresores.",
+     "1.8.   Accesorios del compresor.",
+     "1.9.   Deshidratación del aire.",
+     "1.10. Secado del aire.",
+     "1.11.  Distribución del aire.",
+     "1.12.  Filtrado.",
+     "1.13.  Regulación de presión.",
+     "1.14. Lubricación del aire comprimido.",
+     "1.15. Simbología."
+    ]
+   },
+   {
+    "nombre": "2. Actuadores neumáticos.",
+    "temas": [
+     "2.1.   Cilindros neumáticos.",
+     "2.2.   Tipos de cilindro.",
+     "2.3.   Partes integrantes del cilindro.",
+     "2.4.   Actuadores de giro.",
+     "2.5.   Pinzas neumáticas.",
+     "2.6.  Simbología."
+    ]
+   },
+   {
+    "nombre": "3. Válvulas de control direccional.",
+    "temas": [
+     "3.1.  Funcionamiento.",
+     "3.2.  Clasificación según su función.",
+     "3.3.  Clasificación según la naturaleza del accionamiento.",
+     "3.4.  Clasificación de las electroválvulas según la acción.",
+     "3.5.  Clasificación según la construcción.",
+     "3.6.  Simbología"
+    ]
+   },
+   {
+    "nombre": "4. Electroneumática y automatización.",
+    "temas": [
+     "4.1.  Sensores e instrumentación.",
+     "4.2.  Relevadores inteligentes.",
+     "4.3.  Controladores lógicos programables gama baja.",
+     "4.4.  Control de elementos electroneumáticos con PLC gama baja.",
+     "4.5.  Controladores lógicos programables gama media.",
+     "4.6.  Control de elementos electroneumáticos con PLC gama baja."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE035",
+  "materia": "Diseño de Elementos de Máquinas",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/diseno-de-elementos-de-maquinas.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad I. Especificación general en mecanismos.",
+    "temas": [
+     "Cadenas cinemáticas.",
+     "Mecanismos y su representación.",
+     "Clasificación de mecanismos",
+     "Grados de libertad.",
+     "Teorema de grashof."
+    ]
+   },
+   {
+    "nombre": "Unidad 2. análisis cinemático mecánico con movimiento en el plano",
+    "temas": [
+     "Análisis de la velocidad.",
+     "Teorema de Kennedy."
+    ]
+   },
+   {
+    "nombre": "Unidad 3. levas.",
+    "temas": [
+     "Tipos",
+     "Análisis de movimiento.",
+     "Diseño"
+    ]
+   },
+   {
+    "nombre": "Unidad 4. condiciones necesarias para resistencias en elementos de máquinas.",
+    "temas": [
+     "Deformación bajo carga axial.",
+     "Deformación unitaria normal.",
+     "Clasificación de los materiales.",
+     "Diagrama de esfuerzo deformaciones."
+    ]
+   },
+   {
+    "nombre": "Unidad 5. tornillos.",
+    "temas": [
+     "Terminología.",
+     "Clasificación.",
+     "Tipo de cierres."
+    ]
+   },
+   {
+    "nombre": "Unidad 6. Resortes.",
+    "temas": [
+     "Definición.",
+     "Tipos.",
+     "Materiales de construcción."
+    ]
+   },
+   {
+    "nombre": "Unidad 7. rodamientos.",
+    "temas": [
+     "Teoría básica tipos, características y usos.",
+     "Materiales para la construcción.",
+     "Selección de aplicaciones."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE036",
+  "materia": "Microcontroladores",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/microcontroladores.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD. INTRODUCCIÓN A LOS MICROCONTROLADORES",
+    "temas": [
+     "1.1 ¿Qué es un microcontrolador?",
+     "1.2 Historia de los microprocesadores.",
+     "1.3 Tipos de procesadores.",
+     "1.4 Arquitecturas de microprocesadores."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD. PROGRAMACIÓN EN LENGUAJE ENSAMBLADOR",
+    "temas": [
+     "2.1 Tipos de lenguajes de programación.",
+     "2.2 Estructura interna de microcontrolador PIC.",
+     "2.3 Programación de un PIC en ensamblador."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD. PROGRAMACIÓN EN LENGUAJE C",
+    "temas": [
+     "3.1 Estructura interna de microcontrolador AVR.",
+     "3.2 Programación de un AVR en lenguaje C.",
+     "3.3 Creación de librerías en C.",
+     "3.4 Periféricos."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD. MICROCONTROLADORES 8BITS VS 32BITS",
+    "temas": [
+     "4.1 Arquitecturas de diferentes fabricantes (PIC32, AVR32, C2000, ARM)",
+     "4.2 Plataformas de desarrollo.",
+     "4.3 Proyecto Final (robot móvil inalámbrico)."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE037",
+  "materia": "Motores eléctricos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/motores-electricos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. GENERADORES DE CORRIENTE DIRECTA",
+    "temas": [
+     "1.1 Fundamentos de generadores eléctricos",
+     "1.2 Acción generador",
+     "1.3 Tipos de generadores",
+     "1.4 Construcción y tipos de devanados en el generador de CD"
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. MOTORES DE CORRIENTE DIRECTA",
+    "temas": [
+     "2.1 Generalidades en motores de corriente directa",
+     "2.2 Descripción de la relación entre par y fuerza",
+     "2.3 Análisis de la fuerza contra electromotriz en el motor",
+     "2.4 Estudio de la relación entre par y velocidad",
+     "2.5 Análisis de las características operativas del motor",
+     "2.6 Regulación de la velocidad del motor",
+     "2.7 Efecto de la reacción de armadura sobre el flujo del campo",
+     "2.8 Análisis para la compensación de la reacción de armadura",
+     "2.9 Estudio del efecto de la reacción de inducido sobre la regulación de velocidad"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. MOTORES DE CORRIENTE ALTERNA",
+    "temas": [
+     "3.1 Estudio de las partes constitutivas de los motores de corriente alterna asíncronos",
+     "3.2 Generación del campo magnético giratorio en un estator trifásico",
+     "3.3 Análisis de las características de funcionamiento del motor de inducción",
+     "3.4 Estudio de la corriente del rotor para la obtención de la reactancia de magnetización y de dispersión",
+     "3.5 Obtención de las Pérdidas en el cobre y deslizamiento del rotor",
+     "3.6 Obtención del circuito equivalente del motor de inducción",
+     "3.7 Conexiones normalizadas en los motores de inducción",
+     "3.8 Características de arranque del motor de inducción de rotor devanado al modificarle la resistencia óhmica en el circuito del rotor",
+     "3.9 Aplicaciones de los motores de inducción polifásicos",
+     "3.10 Principios de los motores monofásicos",
+     "3.11 Tipos de motores monofásicos"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. MÁQUINAS SÍNCRONAS",
+    "temas": [
+     "4.1 Generalidades y construcción del motor síncrono",
+     "4.2 Análisis de las formas de arranque del motor trifásico",
+     "4.3 Estudio del efecto de carga en condiciones de excitación normal, subexcitación y sobreexcitación",
+     "4.4 Operación de las curvas V en el motor síncrono",
+     "4.5 Corrección y ajuste del factor de potencia con carga constante mediante un motor síncrono",
+     "4.6 Principio de funcionamiento y construcción del generador sincrónico",
+     "4.7 Obtención del circuito equivalente del generador síncrono monofásico trifásico",
+     "4.8 Regulación de voltaje en el generador con factor de potencia",
+     "4.9 Análisis de la relación de potencia y par",
+     "4.10 Paralelaje de alternadores síncronos"
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD. MOTORES A PASOS",
+    "temas": [
+     "5.1 Tipos de motores a pasos",
+     "5.2 Motores a pasos unipolares",
+     "5.3 Motores a pasos bipolares",
+     "5.4 Control de bobinas. (puente H)",
+     "5.5 Velocidad de rotación"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE038",
+  "materia": "Procesos de Manufactura",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/procesos-de-manufactura.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD. INTRODUCCIÓN A LA MANUFACTURA",
+    "temas": [
+     "1.1 Introducción a los procesos de manufactura.",
+     "1.2 Tipos de producción.",
+     "1.3 Ingeniería Inversa.",
+     "1.4 Análisis de fabricación."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD. PROCESOS DE MAQUINADO",
+    "temas": [
+     "2.1 Teoría de corte (Velocidades, herramientas, esfuerzos, etc.)",
+     "2.2 Torneado.",
+     "2.3 Cepillado.",
+     "2.4 Fresado.",
+     "2.5 Taladrado.",
+     "2.6 Esmerilado y abrasivos."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD. MOLDEO DE PLÁSTICOS",
+    "temas": [
+     "3.1 Tipos y propiedades de polímeros de ingeniería.",
+     "3.2 Extrusión.",
+     "3.3 Termo prensado.",
+     "3.4 Inyección.",
+     "3.5 Impresión 3D."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD. SISTEMA DE CONTROL: DISPOSITIVOS DE CONTROL",
+    "temas": [
+     "4.1 Definición de un sistema de control.",
+     "4.2 Clasificación de los dispositivos de control."
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD. PLC",
+    "temas": [
+     "5.1 Definición.",
+     "5.2 Historia.",
+     "5.3 Componentes.",
+     "5.4 Tipos."
+    ]
+   },
+   {
+    "nombre": "6. UNIDAD. DISEÑO DE UNA LÍNEA DE PRODUCCIÓN DE UN PRODUCTO",
+    "temas": [
+     "6.1 Definición de producto.",
+     "6.2 Características del producto.",
+     "6.3 Normas de calidad."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE039",
+  "materia": "Sensores e Instrumentación",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/sensores-e-iinstrumentacion.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD. INTRODUCCIÓN A LA INSTRUMENTACIÓN",
+    "temas": [
+     "1.1 Estándares industriales en los sistemas de medición.",
+     "1.2 Características estáticas y dinámicas.",
+     "1.3 Terminología de funcionamiento."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD. ELEMENTOS PRIMARIOS",
+    "temas": [
+     "2.1 Transductores.",
+     "2.2 Acondicionadores de señal.",
+     "2.2.1 Analógicos.",
+     "2.2.2 Digitales.",
+     "2.3 Sensores.",
+     "2.3.1 Resistivos",
+     "2.3.2 Capacitivos.",
+     "2.3.3 Inductivos.",
+     "2.3.4 Magnéticos.",
+     "2.3.5 Ultrasónicos.",
+     "2.3.6 Piezoeléctricos.",
+     "2.3.7 Laser",
+     "2.3.8 Infrarrojos",
+     "2.3.9 De presión",
+     "2.3.10 De flujo.",
+     "2.3.11 De nivel.",
+     "2.3.12 De Temperatura",
+     "2.3.13 Para Gases",
+     "2.4 Actuadores."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD. SENSORES REMOTOS",
+    "temas": [
+     "3.1 Un instrumento de sensado remoto: sus funciones y desempeño deseado.",
+     "3.2 Sub -sistemas principales de un instrumento de sensado remo.",
+     "3.3 El Espectro electromagnético y sus intervalos para el sensado remoto."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE040",
+  "materia": "Sistemas Robóticos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/sistemas-roboticos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. INTRODUCCIÓN A LA ROBÓTICA.",
+    "temas": [
+     "1.1 Historia de los robots.",
+     "1.2 Origen y desarrollo de la robótica.",
+     "1.3 Definición y clasificación del robot.",
+     "1.4 Aplicaciones industriales.",
+     "1.5 Robots autónomos.",
+     "1.6 Robots Móviles.",
+     "1.7 Robots industriales.",
+     "1.8 Características principales de los robots industriales.",
+     "1.9 Robots especializados.",
+     "1.10 Tipos de elementos terminales.",
+     "1.11 Grados de libertad, configuraciones básicas y estructura mecánica.",
+     "1.12 Transmisiones y reductores.",
+     "1.13 Tipos de pinzas o efectores."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. CINEMÁTICA.",
+    "temas": [
+     "2.1 Pose de un robot.",
+     "2.2 Orientación de un robot.",
+     "2.3 Transformaciones homogéneas.",
+     "2.4 Cinemática directa.",
+     "2.5 Cinemática."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. CINEMÁTICA DIFERENCIAL.",
+    "temas": [
+     "3.1 Jacobiano geométrico.",
+     "3.2 Singularidades cinemáticas.",
+     "3.3 Cinemáticas diferencial inversa.",
+     "3.4 Algoritmo de cinemática inversa."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. PROGRAMACIÓN DE ROBOTS.",
+    "temas": [
+     "4.1 Métodos de programación de robots.",
+     "4.2 Requerimientos de un sistema de programación de robots.",
+     "4.3 Ejemplo de programación de un robot industrial."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE041",
+  "materia": "Técnicas de Programación",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/tecnicas-de-programacion.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Unidad I. Conceptos generales.",
+    "temas": [
+     "1.1 Definición de Programa y Lenguaje de Programación",
+     "1.2 Tipos de lenguajes de programación",
+     "1.2.1 Bajo nivel: lenguaje máquina, lenguaje ensamblador",
+     "1.2.2 Medio nivel: lenguajes Interpretados, lenguajes Compilados",
+     "1.2.3 Alto nivel: lenguaje natural",
+     "1.3 Características de un programa",
+     "1.3.1 Operatividad, Legibilidad, Transportabilidad, Claridad, Modularidad",
+     "1.4 Proceso de programación",
+     "1.4.1 Definición del problema (Captura de requerimientos)",
+     "1.4.2 Análisis: Datos, Partes del problema",
+     "1.4.3 Diseño: Algoritmos",
+     "1.4.4 Implementación: Codificación",
+     "1.4.5 Prueba y depuración",
+     "1.4.6 Mantenimiento",
+     "1.5 Tipos de programación",
+     "1.5.1 Imperativa: BASIC, C, PASCAL",
+     "1.5.2 Funcional: LISP, PROLOG",
+     "1.5.3 Orientada a objetos: C++, JAVA",
+     "1.5.4 Paralela: APL, Clean",
+     "1.6 Bloques de un programa estructurado",
+     "1.6.1 Encabezados, Constantes, Tipos, Variables: globales y locales,",
+     "Procedimientos, Funciones, Cuerpo principal"
+    ]
+   },
+   {
+    "nombre": "2. Unidad II. Tipos de datos y operaciones elementales",
+    "temas": [
+     "2.1 Tipos de datos",
+     "2.2 Variables y constantes                                     exponenciación",
+     "2.3 Datos simples",
+     "2.3.1 Numéricos: Enteros, Reales",
+     "2.3.2 Alfanuméricos: Carácter, Cadena",
+     "2.4 Datos complejos",
+     "2.4.1 Arreglos",
+     "2.4.2 Tipos definidos por el usuario",
+     "2.5 Conversión entre tipos",
+     "2.6 Operaciones elementales",
+     "2.6.1 Declaración de variables",
+     "2.6.2 Lectura de datos",
+     "2.6.3 Despliegue de datos",
+     "2.7 Operaciones aritméticas",
+     "2.7.1 Operaciones: Asignación, resta suma, multiplicación,",
+     "2.7.2 Operadores de incremento y decremento",
+     "2.8 Precedencia de operadores"
+    ]
+   },
+   {
+    "nombre": "3. Unidad III. Estructuras de decisión",
+    "temas": [
+     "3.1 Expresiones lógicas",
+     "3.1.1 SI-ENTONCES",
+     "3.1.2 SI-ENTONCES-SINO",
+     "3.1.3 Selección anidada",
+     "3.1.4 Selección múltiple"
+    ]
+   },
+   {
+    "nombre": "4. Unidad IV. Estructuras de repetición",
+    "temas": [
+     "4.1 Contadores y acumuladores",
+     "4.1.1 REPETIR-HASTA",
+     "4.1.2 PARA",
+     "4.1.2.1 Ciclos simples",
+     "4.1.2.2 Ciclos anidados",
+     "4.1.3 MIENTRAS"
+    ]
+   },
+   {
+    "nombre": "5. Unidad V. Subrutinas y funciones en C",
+    "temas": [
+     "5.1 Subrutinas",
+     "5.1.1 Definición",
+     "5.1.2 Parámetros por valor y por referencia",
+     "5.2 Funciones",
+     "5.2.1 Definición",
+     "5.2.1.1 Retorno de una función",
+     "5.3 Funciones predefinidas en un lenguaje",
+     "5.3.1 Matemáticas, Lógicas, Gráficas, Entrada/Salida de datos"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE042",
+  "materia": "Teoría de Control",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/teoria-de-control.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Introducción al análisis de sistemas de control.",
+    "temas": [
+     "1.1. Definiciones básicas.",
+     "1.1.1. Sistema, sistema de medición, sistema de control.",
+     "1.1.2. Sistema de lazo abierto y sus componentes.",
+     "1.1.3. Sistema de lazo cerrado y sus componentes.",
+     "1.2. Clasificación de los sistemas de control.",
+     "1.2.1. Sistemas de control lineales y no lineales.",
+     "1.2.2. Sistemas de control variantes e invariantes en el tiempo."
+    ]
+   },
+   {
+    "nombre": "2. Modelado matemático.",
+    "temas": [
+     "2.1. Función de transferencia.",
+     "2.1.1. Definición.",
+     "2.1.2. Importancia y aplicación.",
+     "2.1.3. Aplicación de la transformada de Laplace.",
+     "2.2. Modelado matemático de sistemas.",
+     "2.2.1. Métodos gráficos.",
+     "2.2.2. Diagrama de bloques.",
+     "2.2.3. Diagrama de flujo de señales.",
+     "2.2.4. Método computacional.",
+     "2.2.5. Analogía de sistemas (variables y parámetros)."
+    ]
+   },
+   {
+    "nombre": "3. Sistemas de control automáticos.",
+    "temas": [
+     "3.1. Control analógico y control digital.",
+     "3.2. Sistemas de control on-off.",
+     "3.3. Sistemas de control P, I, D, y sus combinaciones."
+    ]
+   },
+   {
+    "nombre": "4. Estabilidad de los sistemas",
+    "temas": [
+     "Criterio de estabilidad de Nyquist"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE043",
+  "materia": "Inteligencia Artificial",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/inteligencia-artificial.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Introducción a la Inteligencia Artificial.",
+    "temas": [
+     "1.1 Historia de la Inteligencia Artificial.",
+     "1.2 Las habilidades cognoscitivas según la psicología.",
+     "1.3 El proceso de razonamiento según la lógica.",
+     "1.4 El modelo de adquisición del conocimiento.",
+     "1.5 El modelo cognoscitivo.",
+     "1.6 El modelo del agente inteligente.",
+     "1.7 El papel de la heurística."
+    ]
+   },
+   {
+    "nombre": "2. Representación del conocimiento, razonamiento y los aspectos",
+    "temas": [
+     "Metodológicos en Inteligencia Artificial.",
+     "2.1 Principios y metodología de la Inteligencia Artificial.",
+     "2.2 Paradigmas de la Inteligencia Artificial.",
+     "2.3 Mapas conceptuales.",
+     "2.4 Redes semánticas.",
+     "2.5 Razonamiento monótono.",
+     "2.6 Conocimiento no- monótono y otras lógicas.",
+     "2.7 Razonamiento probabilístico.",
+     "2.8 Teorema de Bayes."
+    ]
+   },
+   {
+    "nombre": "3. Procesamiento de datos.",
+    "temas": [
+     "3.1 Representación de conocimiento mediante reglas.",
+     "3.2 Métodos de inferencia en reglas.",
+     "3.3 Reglas de producción.",
+     "3.4 Sintaxis de las reglas de producción.",
+     "3.5 Semántica de las reglas de producción."
+    ]
+   },
+   {
+    "nombre": "4. Aplicaciones con técnicas de IA.",
+    "temas": [
+     "4.1 Robótica.",
+     "4.2 Redes Neuronales (RN).",
+     "4.3 Visión Artificial.",
+     "4.4 Lógica Difusa.",
+     "4.5 Procesamiento de Lenguaje Natural.",
+     "4.6 Sistemas Expertos (SE)."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE044",
+  "materia": "Análisis de Fourier",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/analisis-de-fourier.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD. INTRODUCCIÓN",
+    "temas": [
+     "1.1. Breve introducción a variable compleja.",
+     "1.2. Antecedentes Históricos.",
+     "1.3. Definición de Función (de una variable real).",
+     "1.4. Gráfica de una Función.",
+     "1.5. Clasificación de Funciones.",
+     "1.6. Funciones Continuas y Discretas.",
+     "1.7. Energía en una Función (Señal).",
+     "1.8. Potencia en una Función (Señal).",
+     "1.9. Operaciones sobre Funciones.",
+     "1.9.1. Escalamiento.",
+     "1.9.2. Desplazamiento",
+     "1.9.3. Reflexión.",
+     "1.9.4. Inversión.",
+     "1.10.  Simetría de una función.",
+     "1.11.  Funciones Pares e Impares."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD. FUNCIONES ELEMENTALES.",
+    "temas": [
+     "2.1. Tipos de Funciones.",
+     "2.2. Funciones Polinomiales.",
+     "2.3. Función Exponencial Compleja.",
+     "2.4. Funciones Armónicas.",
+     "2.5. Funciones Generalizadas.",
+     "2.6. Definición de función generalizada.",
+     "2.7. Función Escalón Unitario (de Heaviside).",
+     "2.8. Función Impulso Unitario (Delta de Dirac)",
+     "2.9. Función Rampa.",
+     "2.10.  Función Signo.",
+     "2.11.  Propiedades de las Funciones generalizadas.",
+     "2.12.  Derivada de una función generalizada."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD. SERIES DE FOURIER.",
+    "temas": [
+     "3.1. Definición de una Serie de Fourier.",
+     "3.2. Serie de Fourier de una función periódica.",
+     "3.3. Forma trigonométrica de una serie de Fourier.",
+     "3.4. Coeficientes de Fourier.",
+     "3.5. Serie de Fourier de una función con simetría par (Serie de Fourier en Coseno),",
+     "Serie de Fourier de una función impar (Serie de Fourier en Seno).",
+     "3.6. Serie de Fourier para una función con cualquier periodo.",
+     "3.7. Forma exponencial de la Serie de Fourier.",
+     "3.8. Amplitud de Espectro de la Serie de Fourier.",
+     "3.9. Fase Espectral de la Serie de Fourier.",
+     "3.10.  Peine de Dirac.",
+     "3.11."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD. PROPIEDADES DE LAS SERIES DE FOURIER",
+    "temas": [
+     "4.1. Condiciones de Dirichlet para la existencia de la Serie de Fourier.",
+     "4.2. Teorema fundamental de las series de Fourier.",
+     "4.3. Propiedades de las Series de Fourier.",
+     "4.4. Integración sobre un intervalo de longitud.",
+     "4.5. Principio de superposición.",
+     "4.6. Teorema de Parseval.",
+     "4.7. Diferenciación de las Series de Fourier.",
+     "4.8. Integración de las Series de Fourier.",
+     "4.9. Las Series de Fourier y el fenómeno de Resonancia.",
+     "4.10.  Rectificadores de la corriente alterna",
+     "4.11.  Series Fourier de las derivadas de funciones con discontinuidades."
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD. TRANSFORMADA DE FOURIER",
+    "temas": [
+     "5.1. Definición de Transformada de Fourier.",
+     "5.2. Amplitud Espectral de la Transformada de Fourier.",
+     "5.3. Fase Espectral de la Transformada de Fourier.",
+     "5.4. Propiedades de la transformada de Fourier.",
+     "5.4.1. Inversión de tiempo.",
+     "5.4.2. Dualidad.",
+     "5.4.3. Linealidad.",
+     "5.4.4. Conjugación.",
+     "5.4.5. Escalamiento.",
+     "5.4.6. Corrimiento en tiempo y frecuencia.",
+     "5.4.7. Multiplicación por funciones seno y coseno.",
+     "5.4.8. Transformada de Fourier de la derivada.",
+     "5.5. Teorema de Parseval y espectro de energía.",
+     "5.6. Transformada Fourier de funciones básicas.",
+     "5.6.1. Transformada de Fourier de la Función de Escalón Unitario.",
+     "5.6.2. Transformada de Fourier de la Función Pulso unitario.",
+     "5.6.3. Transformada de Fourier de la Función Pulso Rectangular.",
+     "5.6.4. Transformada de Fourier de la Función Función Signo.",
+     "5.6.5. Transformada de Fourier de la Función Rampa.",
+     "5.6.6. Transformada de Fourier de la Función constante.",
+     "5.7. Convolución de funciones.",
+     "5.8. Definición de Convolución de Funciones.",
+     "5.9. Propiedades de convolución.",
+     "5.10.  Teorema de convolución.",
+     "5.11.  Transformada de Fourier de una Convolución.",
+     "5.12.  Correlación de funciones.",
+     "5.13.  Propiedades de correlación.",
+     "5.14.  Algunas aplicaciones de la transformada de Fourier",
+     "5.15.  Sistemas LTI.",
+     "5.16.  Filtros."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE045",
+  "materia": "Bases de Datos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/bases-de-datos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad 1: Modelo Entidad Relación.",
+    "temas": [
+     "1.1. Conceptos básicos.",
+     "1.1.1. Entidad.",
+     "1.1.2. Atributos simples y compuestos.",
+     "1.1.3. Relación.",
+     "1.2. Restricciones.",
+     "1.3. Claves.",
+     "1.4. Diseño.",
+     "1.5. Diagrama entidad relación.",
+     "1.6. Modelo entidad relación extendido.",
+     "1.7. Diseño de un esquema de base de datos.",
+     "1.8. Reducción de un esquema entidad relación a tablas."
+    ]
+   },
+   {
+    "nombre": "Unidad 2: Modelo Relacional",
+    "temas": [
+     "2.1 La estructura de las bases de datos relacionales.",
+     "2.2 El álgebra relacional.",
+     "2.3 Operaciones del álgebra relacional.",
+     "2.4 Modificación de la base de datos.",
+     "2.5 Vistas.",
+     "2.6 El cálculo relacional de tuplas.",
+     "2.7 Calculo relacional de Dominio."
+    ]
+   },
+   {
+    "nombre": "Unidad 3: El lenguaje SQL.",
+    "temas": [
+     "3.1 Introducción.",
+     "3.2 Estructura Básica.",
+     "3.3 Operaciones sobre conjuntos.",
+     "3.4 Funciones de agregación.",
+     "3.5 Valores nulos.",
+     "3.6 SQL. Lenguaje de Definición de Vistas.",
+     "3.7 Expresiones de Consulta SQL.",
+     "3.8 Lenguaje de manipulación de datos (DML).",
+     "3.9 Control de transacciones.",
+     "3.10 Ejemplos de Expresiones de Consultas SQL.",
+     "3.11 Ejemplos de Consultas SQL."
+    ]
+   },
+   {
+    "nombre": "Unidad 4: Bases de datos.",
+    "temas": [
+     "4.1. Definiciones básicas.",
+     "4.2. Transparencia y autonomía.",
+     "4.3. Arquitectura de referencia y arquitectura funcional para bases de datos.",
+     "4.4. Etapas y estrategias en el diseño de una base de datos."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE046",
+  "materia": "Control Difuso",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/control-difuso.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD: LÓGICA DIFUSA",
+    "temas": [
+     "1.1. Conjuntos difusos.",
+     "1.2. Variables lingüísticas y reglas difusas.",
+     "1.3. Fuzificación.",
+     "1.4. Defuzificación.",
+     "1.5. Modelado matemático difuso."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD: MODELACIONES DIFUSAS",
+    "temas": [
+     "2.1. Modelaciones clasicas",
+     "2.2. Modelaciones de relaciones difusas",
+     "2.3. Modelaciones Z.",
+     "2.4. Modelaciones difusas",
+     "2.5. Reguladores difusos."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD: CONTROLADORES DIFUSOS",
+    "temas": [
+     "3.1. Introducción a controladores.",
+     "3.2. Control Mamdani.",
+     "3.3. Introducción a Sugeno",
+     "3.4. Control Sugeno"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD: SISTEMAS ADAPTATIVOS",
+    "temas": [
+     "4.1. Sistemas de segundo orden.",
+     "4.2. Controladores robustos inteligentes.",
+     "4.3. Control industrial.",
+     "4.4. Modelaciones de sistemas industriales."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE047",
+  "materia": "Control Digital",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/control-digital.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD: FUNDAMENTOS MATEMÁTICOS DE SISTEMAS DISCRETOS",
+    "temas": [
+     "1.1. Introducción a sistemas de control digital.",
+     "1.2. Ecuaciones en diferencias causales.",
+     "1.3. Transformada Z.",
+     "1.4. Muestreo y reconstrucción de señales.",
+     "1.5. Transformada Z inversa."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD: ANÁLISIS DE SISTEMAS DISCRETOS",
+    "temas": [
+     "2.1. Función de transferencia.",
+     "2.2. Expansión en funciones de transferencia.",
+     "2.3. Respuesta transitoria y permanente.",
+     "2.4. Representación de espacio de estados.",
+     "2.5. Identificación paramétrica de funciones de transferencia."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD: FILTROS DIGITALES",
+    "temas": [
+     "3.1. Introducción a los filtros digitales.",
+     "3.2. Filtro FIR.",
+     "3.3. Filtro IIR.",
+     "3.4. Filtro Bi-Cuadrático.",
+     "3.5. Filtros de Fourier."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD: CONTROLADORES DIGITALES",
+    "temas": [
+     "4.1. Función de transferencia pulso.",
+     "4.2. Controlador PID digital.",
+     "4.3. Variables de estado.",
+     "4.4. Controlabilidad y observabilidad.",
+     "4.5. Retroalimentación de estados."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE049",
+  "materia": "Diseño Electrónico Asistido por Computadora",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/diseno-electronico-asistido-por-computadora.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. Introducción al CAD y la simulación electrónica.",
+    "temas": [
+     "1.1. Introducción al diseño asistido por computadora.",
+     "1.2. Simuladores de circuitos analógicos.",
+     "1.3. El programa de simulación SPICE.",
+     "1.4. Técnicas de simulación de circuitos con SPICE."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. Software de diseño de circuitos impresos.",
+    "temas": [
+     "2.1. Tecnología de circuitos impresos.",
+     "2.2. Elementos gráficos de un circuito impreso.",
+     "2.3. Reglas de diseño.",
+     "2.4. MULTISIM.",
+     "2.5. EAGLE."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. Técnicas de transferencia para PCB.",
+    "temas": [
+     "3.1. Método fotográfico.",
+     "3.2. Método serigráfico.",
+     "3.3. Método del marcador.",
+     "3.4. Método de planchado.",
+     "3.5 Técnicas de taladro.",
+     "3.6 Técnicas para soldar y desoldar."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE050",
+  "materia": "Estructura de Datos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/estructura-de-datos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "UNIDAD 1. Conceptos básicos",
+    "temas": [
+     "Datos: variables y constantes",
+     "Datos simples",
+     "Datos compuestos",
+     "Estructuras lineales",
+     "Estructuras no lineales"
+    ]
+   },
+   {
+    "nombre": "UNIDAD 2. Arreglos",
+    "temas": [
+     "Arreglos unidimensionales",
+     "Arreglos bidimensionales",
+     "Arreglos multidimensionales"
+    ]
+   },
+   {
+    "nombre": "UNIDAD 3. Listas",
+    "temas": [
+     "Definición",
+     "Operaciones: crear, insertar, eliminar, recorrer, fusionar",
+     "Casos particulares de las listas:",
+     "Pilas: definición, operaciones y aplicaciones",
+     "Colas: definición, operaciones y aplicaciones",
+     "Colas de prioridad: definición, operaciones y aplicaciones."
+    ]
+   },
+   {
+    "nombre": "UNIDAD 4. Grafos",
+    "temas": [
+     "Definición y propiedades",
+     "Operaciones",
+     "Aplicaciones"
+    ]
+   },
+   {
+    "nombre": "UNIDAD 5. Métodos de ordenamiento",
+    "temas": [
+     "Secuencial",
+     "Selección",
+     "Burbuja",
+     "Profundidad",
+     "Quicksort",
+     "Merge"
+    ]
+   },
+   {
+    "nombre": "UNIDAD 6. Métodos de búsqueda",
+    "temas": [
+     "Secuencial",
+     "Binaria",
+     "Por transformación de claves (hash)"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE052",
+  "materia": "Interfaces Hombre-Máquina",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/interfaces-hombre-maquina.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Descripción de las características de una interfaz",
+    "temas": [
+     "1.1 Definición del concepto de interfaz.",
+     "1.2 Conocer la importancia de la interfaz.",
+     "1.3 Conocer los elementos básicos que componen a una interfaz."
+    ]
+   },
+   {
+    "nombre": "2. Programación de interfaces",
+    "temas": [
+     "2.1 Programación gráfica LabVIEW.",
+     "2.2 Organización del sistema LabVIEW.",
+     "2.3 Comandos Principales de LabVIEW"
+    ]
+   },
+   {
+    "nombre": "3. Creación de instrumentos virtuales",
+    "temas": [
+     "3.1 Qué es un instrumento virtual.",
+     "3.2 Cómo construir un VI.",
+     "3.3 Jerarquía de los elementos virtuales.",
+     "3.4 Controles, indicadores y constantes.",
+     "3.5 Terminales y conexiones.",
+     "3.6 Que es un sub- VI.",
+     "3.8 Panel frontal.",
+     "3.9 Diagrama a bloque."
+    ]
+   },
+   {
+    "nombre": "4. Ciclos y gráficos",
+    "temas": [
+     "4.1 ¿Que es una estructura?",
+     "4.2 Gráficos.",
+     "4.3 Ciclo While.",
+     "4.4 Ciclo For.",
+     "4.5 Estructuras de caso.",
+     "4.6 Clusters.",
+     "4.7 Manejo de pantallas de interfaz con LabVIEW."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE053",
+  "materia": "Manufactura Asistida por Computadora",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/manufactura-asistida-por-computadora.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. MANUFACTURA FLEXIBLE",
+    "temas": [
+     "1.1. Manufactura computarizada integral.",
+     "1.2. Aspectos de manufactura y producción.",
+     "1.3. Diseño de producción.",
+     "1.4. Manufactura física.",
+     "1.5. Planeación y control del proceso de manufactura."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. MANUFACTURA COMPUTARIZADA (CIM)",
+    "temas": [
+     "2.1. Sistemas CIM de mesa.",
+     "2.2. Implementación de una CNC",
+     "2.3. Sistemas completos.",
+     "2.4. Sistemas de torneado y fresado."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. SISTEMAS CAD/CAM",
+    "temas": [
+     "3.1. Troquelado delineado.",
+     "3.2. Troquelado de relleno.",
+     "3.3. Teoría de implementación laser.",
+     "3.4. Métodos de implementación y uso."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. MANUFACTURA FLEXIBLE APLICADA",
+    "temas": [
+     "4.1. Introducción a los sistemas robóticos.",
+     "4.2. Vectorización cartesiana.",
+     "4.3. Almacén lógico.",
+     "4.4. Desarrollo de una CNC."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE056",
+  "materia": "Programación avanzada de PLC",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/programacion-avanza-de-plc.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. PROGRAMACIÓN AVANZA DE LOS PLC´S.",
+    "temas": [
+     "1. Instrucciones de movimientos de datos.",
+     "2. Instrucciones de control de programa: saltos y subrutinas.",
+     "3. Instrucciones de corrimiento y secuenciadores.",
+     "4. Configuración y manejo de funciones.",
+     "5. Introducción de redes industriales."
+    ]
+   },
+   {
+    "nombre": "2. E/S ANALÓGIAS DE PLC´S.",
+    "temas": [
+     "1. Módulos de ampliación o tarjetas de E/S analógicas.",
+     "2. Instrucciones de comparación, cálculos aritméticos y algoritmos de regulación.",
+     "3. Variables analógicas codificadas en binario o BCD.",
+     "4. Un conversor A/D con entradas multiplexadas.",
+     "5. Señales normalizadas 4 a 20 mA o de 0 a 10 V."
+    ]
+   },
+   {
+    "nombre": "3. PANELES DE VISUALIZACIÓN.",
+    "temas": [
+     "1. Generalidades para paneles de visualización.",
+     "2. Ventanas.",
+     "3. Objetos simples: líneas, figuras, texto y botones.",
+     "4. Objetos complejos: bitmaps, gráficas.",
+     "5. Creación, definición y tipos de Tags.",
+     "6. Campos.",
+     "7. Archivos de parámetros.",
+     "8. Configuración de driver de comunicación con PLC.",
+     "9. Controles de animación.",
+     "10. Alarmas y mensajes.",
+     "11. Gráficas.",
+     "12. Macros y seguridad."
+    ]
+   },
+   {
+    "nombre": "4. CAD/ CAM.",
+    "temas": [
+     "1. Introducción al CAD/CAM.",
+     "2. Diseño en 3D.",
+     "3. Simulación de maquinado.",
+     "4. Simulación completa del comportamiento del CNC.",
+     "5. Códigos para CNC.",
+     "6. Maquinado en dos ejes.",
+     "7. Maquinado en 3 ejes."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE060",
+  "materia": "Protocolos de comunicación industrial",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/protocolos-de-comunicacion-industrial.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. INTRODUCCIÓN A LOS CONTROLADORES.                                         IEEE,",
+    "temas": [
+     "1.1 Concepto CIM (Computer Integrated Manufacturing)",
+     "1.2 Sistemas industriales de control",
+     "1.2.1Sistemas de control centralizado (CCS).",
+     "1.2.2 Sistemas de Control Híbrido (HCS)",
+     "1.3 Posibilidades de intercomunicación: buses.",
+     "1.4 Jerarquía de comunicación: pirámide de automatización.",
+     "1.4.1 Nivel de cédula (nivel de acción).",
+     "1.4.2 Nivel de Campo (nivel de control).",
+     "1.4.3 Nivel de planta (nivel de supervisión).",
+     "1.4.4 Nivel de fábrica (nivel de gestión).",
+     "1.5 Sistemas normalizados. Recomendaciones de órganos consultivos",
+     "ISO/EIC (ITTF), ITU-T (sector de estándares de la ITU), ANSI."
+    ]
+   },
+   {
+    "nombre": "2. TOPOLOGIA DE REDES, ENLACES Y ESTRUCTURA LÓGICA.",
+    "temas": [
+     "2.1 Redes locales industriales. Descripción y aplicación de los niveles OSI.",
+     "2.2 Interconexión de elementos: topologías.",
+     "2.3 Integración de sistemas",
+     "2.3.1 Conformidad",
+     "2.3.2 Interconectividad",
+     "2.3.3 Interoperabilidad",
+     "2.3.4 Intercambiabilidad",
+     "2.4 Medios de transmisión",
+     "2.5 Protocolos de comunicación (control de acceso al medio)."
+    ]
+   },
+   {
+    "nombre": "3. REDES DE COMUNICACIONES INDUSTRIALES.",
+    "temas": [
+     "3.1 Redes locales industriales: restricciones y tipos según el nivel de automatización.",
+     "3.2 Buses sensor- actuador: ASI",
+     "3.3 Buses orientados a dispositivos: CAN y LONwork.",
+     "3.4 Buses de campo: MODBUS, PROFIBUS, DEVICE NET, COMPOBUS.",
+     "3.5 Buses de supervisión y gestión: Ethernet",
+     "3.6 Buses de altas prestaciones: Firewire (IEEE 1394)",
+     "3.7 Redes industriales inalámbricas:",
+     "3.7.1 Comunicaciones serie vía radio.",
+     "3.7.2 LAN inalámbricas: Ethernet (IEEE 802.11b) y Bluetooth."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE061",
+  "materia": "Redes de Cómputo I",
+  "url": "http://www.pregrado.udg.mx/sites/default/files/unidadesAprendizaje/ie061_redes_de_computo_i.pdf",
+  "fuente": "otro centro UdeG: pregrado.udg.mx (ficha de Ingeniería Mecatrónica, misma clave)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad I. Introducción a las Redes de Cómputo.",
+    "temas": [
+     "1. Antecedentes",
+     "1.1 Tipos De Redes.",
+     "1.2 Topología de redes.",
+     "1.3 Dispositivos de Red.",
+     "1.4 Dispositivos de Comunicación.",
+     "1.5 Descripción De Los Dispositivos (Router, Hub, Switch, Puente, Tarjetas De Red).",
+     "1.6 Medios De Transmisión."
+    ]
+   },
+   {
+    "nombre": "Unidad II. 2. Modelo de Referencia OSI",
+    "temas": [
+     "2.1. Capa Física. Características de los canales de comunicación.",
+     "2.2. Capa de Enlace. Direccionamiento Físico a través de la MAC Address.",
+     "2.3. Capa de Red. Direccionamiento Lógico a través de la IP.",
+     "2.4. Capa de Transporte. Conexiones punto a punto sin errores para el envío de mensajes.",
+     "2.5. Capa de Sesión. Establecimiento de sesiones entre procesos que se ejecutan en diferentes estaciones.",
+     "2.6. Capa de Presentación. Formato a los datos que deberán presentarse en la capa de aplicación.",
+     "2.7. Capa de Aplicación. comunicación entre dos procesos de aplicación."
+    ]
+   },
+   {
+    "nombre": "Unidad III 3. Cableado Estructurado",
+    "temas": [
+     "3.1. ¿Qué es un cableado estructurado?",
+     "3.2. ¿Elementos que integran un cableado estructurado?",
+     "3.3. Aspectos Relevantes a la hora de Iniciar un proyecto.",
+     "3.4. Normatividades.",
+     "3.5. Instalación y canalización.",
+     "3.5 Pruebas.",
+     "3.6. Certificación.",
+     "3.6 Administración."
+    ]
+   },
+   {
+    "nombre": "Unidad IV. 4 Protocolos",
+    "temas": [
+     "4.1 Protocolos De Transporte.",
+     "4.2 Protocolos De Soporte A Las Aplicaciones.",
+     "4.3 Protocolos De Aplicación Especifico.",
+     "4.4 Protocolo ModBus.",
+     "4.5 Protocolo ProfiNet.",
+     "4.6 Protocolo ProfiBus."
+    ]
+   },
+   {
+    "nombre": "Unidad V. 5 Redes Inalámbricas",
+    "temas": [
+     "5.1 Términos Usuales y Estándares WIFI.",
+     "5.2 Tipos de Redes Inalámbricas.",
+     "5.3 Medios de Transmisión.",
+     "5.4 Seguridad en Redes Wireless.",
+     "5.5 Ventajas y Desventajas de las Redes Inalámbricas."
+    ]
+   },
+   {
+    "nombre": "Unidad VI 6 Antenas",
+    "temas": [
+     "6.1 ¿Qué es una antena?",
+     "6.2 Tipos de antenas.",
+     "6.3 Aplicaciones.",
+     "6.4 Características de radiación.",
+     "6.5 Antenas y la Salud."
+    ]
+   },
+   {
+    "nombre": "Unidad VII. 7 Redes Industriales",
+    "temas": [
+     "7.1 Red de Factoría.",
+     "7.2 Red de Planta.",
+     "7.3 Red de Célula.",
+     "7.4 Bus de Campo.",
+     "7.5 Redes sensor-actuador.",
+     "7.6 Buses orientados a dispositivos: CAN Bus y LONworks.",
+     "7.7 Buses de campo: PROFIBUS, DEVICENet, COMPOBUS."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE063",
+  "materia": "Sistemas Dinámicos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/sistemas-dinamicos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "I. Sistemas Ordinarios de Primer Orden",
+    "temas": [
+     "1.1 Repaso de Álgebra Lineal",
+     "1.2 Exponenciación de Matrices",
+     "1.3 Solución matricial fundamental",
+     "1.4 El problema no homogéneo",
+     "1.5 Geometría de los Sistemas",
+     "1.6 Análisis Cualitativo",
+     "1.7 Modelo presa depredador"
+    ]
+   },
+   {
+    "nombre": "II. sistemas lineales",
+    "temas": [
+     "2.1 Reducción de Orden",
+     "2.2 Ecuaciones lineales con coeficientes constantes",
+     "2.3 Ecuaciones no homogéneas",
+     "2.4 Variación de parámetros",
+     "2.5 Coeficientes indeterminados",
+     "2.6 Sistemas lineales desacoplados",
+     "2.7 Diagonalización (sistemas acoplados)",
+     "2.8 El teorema fundamental para sistemas lineales",
+     "2.9 Sistemas lineales en el plano R2",
+     "2.10 Eigenvalores complejos",
+     "2.10 Eigenvalores and eigenvectores",
+     "2.10 Estabilidad",
+     "2.11 Sistema lineal no homogéneo"
+    ]
+   },
+   {
+    "nombre": "III. Sistemas no lineales",
+    "temas": [
+     "3.1 Análisis cualitativo",
+     "3.2 Flujo definido por una ecuación diferencial",
+     "3.3 Linealización",
+     "3.4 Nodos, focos, silla y centros",
+     "3.5 Puntos críticos no hiperbólicos en el plano",
+     "3.6 sistemas gradientes y Hamiltoniano"
+    ]
+   },
+   {
+    "nombre": "IV. Sistemas discretos",
+    "temas": [
+     "4.1 modelo logístico",
+     "4.2 puntos fijos",
+     "4.3 bifurcaciones",
+     "4.4 caos"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE065",
+  "materia": "Sistemas Embebidos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/sistemas-embebidos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Introducción a los sistemas embebidos",
+    "temas": [
+     "1.1 Componentes principales",
+     "1.1.1 ¿Que es un sistema embebido?",
+     "1.1.2 Características de los sistemas embebidos",
+     "1.1.3 Características de las plataformas de los sistemas embebidos",
+     "1.2 Microcontroladores y microprocesadores",
+     "1.2.1 Conceptos y características",
+     "1.3 Sensores",
+     "1.3.1 Conceptos y tipos de sensores (analógicos y digitales)",
+     "1.3.2 Características de los sensores",
+     "1.3.1.1 Resolución",
+     "1.3.1.2 Frecuencia de sensado",
+     "1.3.1.3 Conversión analógico-digital y digital-analógico",
+     "1.3.1.4 Rangos de mediciones",
+     "1.4 Telemetría y sistemas en tiempo real",
+     "1.4.1 Conceptos de conectividad, telemetría y sistemas en tiempo real",
+     "1.5 Transmisión de datos",
+     "1.5.1 Proceso de la transmisión de datos en los sistemas embebidos",
+     "1.5.2 Características de los protocolos de comunicación de datos",
+     "1.6 Manejo remoto de datos",
+     "1.6.1 Concepto de gestión de datos sensados remotamente."
+    ]
+   },
+   {
+    "nombre": "2. Internet de las cosas",
+    "temas": [
+     "2.1 Protocolos de comunicación y seguridad                                 dispositivos",
+     "2.2 Características de los protocolos de comunicación de los electrónicos",
+     "2.2.1 Wi-fi",
+     "2.2.2 NFC",
+     "2.2.3 Bluetooth",
+     "2.2.4 Niveles de seguridad de datos",
+     "2.3 Conexiones de dispositivos con los servicios de datos",
+     "2.3.1 Conceptos de cómputo en la nube y servicios de datos",
+     "2.3.2 Características de los sistemas cliente-servidor",
+     "2.3.3 Modelo cliente servidor",
+     "2.3.4 Conexión directa",
+     "2.3.5 Creación de servicios web"
+    ]
+   },
+   {
+    "nombre": "3. Aplicaciones para los sistemas embebidos",
+    "temas": [
+     "3.1 Ciclo de desarrollo de sistemas embebidos",
+     "3.1.1 Características de las fases del ciclo de desarrollo de aplicaciones",
+     "3.1.2 Análisis y diseño",
+     "3.1.3 Desarrollo de hardware",
+     "3.1.4 Desarrollo de software",
+     "3.1.5 Integración y pruebas",
+     "3.2 Aplicaciones de los sistemas embebidos",
+     "3.2.1 Tipos de aplicaciones",
+     "3.2.2 Monitoreo de sensores",
+     "3.2.3 Análisis de datos",
+     "3.2.4 Creación de tableros de datos",
+     "3.2.5 Domótica",
+     "3.2.6 Manipulación de objetos cotidianos"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE066",
+  "materia": "Sistemas Expertos",
+  "url": "http://www.pregrado.udg.mx/sites/default/files/unidadesAprendizaje/ie066_sistemas_expertos.pdf",
+  "fuente": "otro centro UdeG: pregrado.udg.mx (ficha de Ingeniería Mecatrónica, misma clave)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Unidad I. INTRODUCCIÓN A LOS SISTEMAS EXPERTOS (SE).",
+    "temas": [
+     "1.1 Qué es la Inteligencia Artificial (IA).",
+     "1.2 Nociones y antecedentes históricos de la IA.",
+     "1.3 Ventajas y desventajas de la IA.",
+     "1.4 Aplicación de la IA."
+    ]
+   },
+   {
+    "nombre": "2. Unidad II. SISTEMAS EXPERTOS.",
+    "temas": [
+     "2.1 Qué son los Sistemas Expertos (SE).",
+     "2.2 Justificación de los SE.",
+     "2.3 Historia de los SE.",
+     "2.4 Sistemas Expertos más conocidos."
+    ]
+   },
+   {
+    "nombre": "3. Unidad III. CARACTERÍSTICAS Y COMPONENTES DE UN SE.",
+    "temas": [
+     "3.1 Características de los SE.",
+     "3.2 Componentes de los SE.",
+     "3.3 Ventajas y desventajas de los SE.",
+     "3.4 Aplicaciones de los SE."
+    ]
+   },
+   {
+    "nombre": "4. Unidad 4. DESARROLLO DE SISTEMAS EXPERTOS.",
+    "temas": [
+     "4.1 Lenguajes de programación.",
+     "4.2 Ingeniería del conocimiento.",
+     "4.3 Algoritmos de sistemas expertos.",
+     "4.4 Fases de desarrollo de un sistema experto."
+    ]
+   },
+   {
+    "nombre": "5. Unidad 5. JAVA Y LOS SISTEMAS EXPERTOS.",
+    "temas": [
+     "5.1 Alcance del lenguaje JAVA.",
+     "5.2 Sistemas expertos desarrollados en JAVA.",
+     "5.3 Desarrollando un SE en JAVA."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE067",
+  "materia": "Supervisión, Control y Adquisición de Datos (SCADA)",
+  "url": "http://www.pregrado.udg.mx/sites/default/files/unidadesAprendizaje/ie067_supervision_control_y_adquisicion_de_datos_-_programa_ua_-_formato_unico_2024.pdf",
+  "fuente": "UdeG - CU de los Lagos, Ingeniería en Mecatrónica (IMEC), programa de UA formato único 2024 (no es la ficha de Mecatrónica CUCSur)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Módulo 1. INTRODUCCIÓN (16 horas)",
+    "temas": [
+     "1. Introducción a los Sistemas de Control y Adquisición de Datos (SCADA)",
+     "1.1. Conceptos de adquisición de datos",
+     "1.2. Sensores y actuadores",
+     "1.3. Definición de un sistema SCADA",
+     "1.4. Arquitectura de un sistema SCADA: unidad terminal maestra, unidad terminal remota y sistemas de comunicación",
+     "1.5. Criterios para la generación de un sistema SCADA",
+     "1.6. Sistema HMI"
+    ]
+   },
+   {
+    "nombre": "Módulo 2. DESARROLLO DE SISTEMAS SCADA (25 horas)",
+    "temas": [
+     "2. Fundamentos de programación y configuración",
+     "2.1. Programación y configuración de la MTU",
+     "2.2. Configuración de las unidades terminales remotas",
+     "2.3. Configuración de las comunicaciones",
+     "2.4. Aplicación del SCADA en la supervisión de procesos"
+    ]
+   },
+   {
+    "nombre": "Módulo 3. COMUNICACIONES INDUSTRIALES (25 horas)",
+    "temas": [
+     "3.1. Conceptos",
+     "3.2. Transporte de señal",
+     "3.3. Sistemas de transmisión de la señal",
+     "3.4. Acceso a la red",
+     "3.5. Comunicaciones mediante buses de campo"
+    ]
+   },
+   {
+    "nombre": "Módulo 4. SOLUCIÓN DE PROBLEMAS Y MANTENIMIENTO (14 horas)",
+    "temas": [
+     "4.1. Solución de problemas en el sistema de telemetría",
+     "4.2. Tareas de mantenimiento",
+     "4.3. Mantenimiento del sistema"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE070",
+  "materia": "Visión Artificial",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/vision-artificial.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Introducción a la Visión Artificial",
+    "temas": [
+     "1.1 Antecedentes e importancia de la visión artificial",
+     "1.2 Fundamentos sobre la adquisición de imágenes",
+     "1.3 Open CV",
+     "1.3.1 Instalación",
+     "1.3.2 Compilación de scripts",
+     "1.3.3 Adquisición de imágenes y video",
+     "1.3.4 Operadores"
+    ]
+   },
+   {
+    "nombre": "2. Filtros y transformaciones",
+    "temas": [
+     "2.1 Umbralización",
+     "2.2 Suavizado",
+     "2.3 Gradiantes",
+     "2.4 Transformaciones morfológicas",
+     "2.5 Transformaciones",
+     "2.5.1 Estirar",
+     "2.5.2 Encoger",
+     "2.5.3 Rotar",
+     "2.5.4 Espacios de colores"
+    ]
+   },
+   {
+    "nombre": "3. Análisis de imágenes",
+    "temas": [
+     "3.1 Transformada discreta de Fourier",
+     "3.2 Segmentación",
+     "3.3 Histograma"
+    ]
+   },
+   {
+    "nombre": "4. Operaciones avanzadas",
+    "temas": [
+     "4.1 Contornos",
+     "4.2 Substracción de fondo",
+     "4.3 Descriptores",
+     "4.4 Seguimiento (tracking)",
+     "4.5 Dibujo y anotaciones"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE081",
+  "materia": "Mecánica de Materiales",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/mecanica-de-materiales.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidades temáticas (contenido sintético, la ficha no numera subtemas)",
+    "temas": [
+     "Equilibrio estático (repaso)",
+     "Sistemas de fuerzas. Momentos, reacciones. Introducción a los conceptos de Fuerzas axiales (tensión y compresión), fuerzas cortantes, torsiones.",
+     "Clasificación de estructuras isostáticas, estructuras hiperestáticas",
+     "Esfuerzo-Deformación normal. Esfuerzo-deformación cortante.",
+     "Ley de Hooke.",
+     "Propiedades geométricas de las secciones.",
+     "Equilibrio de vigas"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE084",
+  "materia": "Probabilidad y estadística",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/probabilidad-y-estadistica.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "I. INTRODUCCIÓN",
+    "temas": [
+     "1. Idea general de la estadística.",
+     "2. Importancia de la estadística en el manejo de datos.",
+     "3. Estadística e incertidumbre.",
+     "4. La estadística y el método científico.",
+     "5. Una definición de la Estadística."
+    ]
+   },
+   {
+    "nombre": "II. MÉTODOS TABULARES Y GRÁFICOS",
+    "temas": [
+     "1. Tablas de distribución de frecuencias para uno y dos grupos de datos.",
+     "2. Diagrama de puntos.",
+     "3. Histogramas.",
+     "4. Polígonos de frecuencias.",
+     "5. Pastel, Pictogramas, Tallo y hoja, Caja-bigotes.",
+     "6. Representación gráfica de dos conjuntos de datos.",
+     "7. Gráficos especiales (Series de Tiempo, Gráfico de Ishikawa, Gráfico de Deming, y",
+     "Gráfico de Control)."
+    ]
+   },
+   {
+    "nombre": "III. MEDIDAS TENDENCIA CENTRAL Y DISPERSIÓN",
+    "temas": [
+     "1. Noción de sumas y reglas para su uso.",
+     "2. Medidas descriptivas para uno y dos conjuntos de datos agrupadas y sin agrupar (Media, Media geométrica Media ponderada, Mediana, Moda, Covarianza).",
+     "3. Medidas de dispersión (Amplitud, Desviación media, Varianza, Desviación estándar, Coeficiente de variación).",
+     "4. Selección de medidas descriptivas."
+    ]
+   },
+   {
+    "nombre": "IV. MODELOS PROBABILISTICOS",
+    "temas": [
+     "1. Introducción.",
+     "2. Escalas de variables.",
+     "3. Tipos de Variables (Discretas y Continuas).",
+     "4. Experimentos aleatorios, espacios muestrales y eventos.",
+     "5. Población y muestra.",
+     "6. Distribución Binomial.",
+     "7. Distribución Normal."
+    ]
+   },
+   {
+    "nombre": "V. INFERENCIA ESTADÍSTICA PARA UNA MUESTRA",
+    "temas": [
+     "1. Introducción.",
+     "2. Prueba de hipótesis y nivel de significancia.",
+     "3. Ideas básicas en una prueba de hipótesis Estadística.",
+     "4. Diferentes tipos de hipótesis.",
+     "5. Hipótesis nula e hipótesis alterna.",
+     "6. Tipos de errores que se cometen en una prueba de hipótesis.",
+     "7. Procedimientos de pruebas para hipótesis Estadística.",
+     "8. Prueba de hipótesis sobre la media de la distribución Normal.",
+     "9. Prueba de hipótesis sobre el parámetro p de una distribución Binomial.",
+     "10. Tipos de errores y tamaño de muestra."
+    ]
+   },
+   {
+    "nombre": "VI. ESTIMACIÓN",
+    "temas": [
+     "1. Conceptos básicos (estimación puntual).",
+     "2. Estimación puntual de los parámetros de una distribución normal.",
+     "3. Estimación puntual de p en una distribución Binomial.",
+     "4. Ideas básicas (estimación por intervalos).",
+     "5. Intervalos de Confianza (IC) para p en una distribución Binomial.",
+     "6. Correspondencia entre pruebas de hipótesis e IC.",
+     "7. Importancia de las suposiciones en las inferencias."
+    ]
+   },
+   {
+    "nombre": "VII. INFERENCIA CON DOS MUESTRAS INDEPENDIENTES",
+    "temas": [
+     "1. Distribución muestral de la diferencia entre medias.",
+     "2. Estimación de S.",
+     "3. Comparaciones medias de 2 poblaciones mediante 2 muestras aleatorias indepen.",
+     "4. Prueba de hipótesis Estadística (t de Student).",
+     "5. El cociente t y la homogeneidad de varianzas."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE089",
+  "materia": "Redes de Cómputo II",
+  "url": "archivo de Daniela",
+  "fuente": "CUCSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "UNIDAD I. Introducción: El suministro eléctrico en México.",
+    "temas": [
+     "1.1.1 Características del suministro monofásico",
+     "1.1.2 Características del suministro bifásico",
+     "1.2 Fallas y problemas en el suministro eléctrico.",
+     "1.2.1 Ruido eléctrico.",
+     "1.2.2 Variaciones de voltaje",
+     "1.2.3 Picos (Transitorios).",
+     "1.2.4 Falla en el suministro (cortes y apagones).",
+     "1.2.5 Características de instalación de energía eléctrica en los site de redes.",
+     "1.2.5.1 Estándar",
+     "1.2.5.2 UPS.",
+     "1.2.5.3 Altura entre niveles.",
+     "1.2.5.4 Pararrayos y tierras físicas.",
+     "1.2.5.5 Tecnología POE y POE+"
+    ]
+   },
+   {
+    "nombre": "UNIDAD II. Protocolos de capas inferiores.",
+    "temas": [
+     "2.1 Los tipos de conexión física.",
+     "2.1.1 Características de la conexión punto a punto.",
+     "2.1.2 Características de la conexión punto multipunto.",
+     "2.1.3 Ventajas y desventajas comparativamente entre las topologías más utilizadas en redes de área local.",
+     "2.1.4 Conceptos de topología física y topología lógica, y diferencia entre ambos.",
+     "2.2 Señalización.",
+     "2.2.1 Alteraciones en la transmisión.",
+     "2.2.2 Importancia de la señalización.",
+     "2.2.3 Tipos de señalización.",
+     "2.2.4 Protocolos para codificación de señales digitales en redes de cómputo.",
+     "2.3 El control de acceso al medio.",
+     "2.3.1 Los métodos de acceso al medio.",
+     "2.3.2 El direccionamiento."
+    ]
+   },
+   {
+    "nombre": "UNIDAD III. Arquitecturas de red propietarias.",
+    "temas": [
+     "3.1 La red Local Talk",
+     "3.1.1 Características de la señal Local Apple Talk.",
+     "3.2 La red Arcnet",
+     "3.2.1 Método de acceso al medio empleado por red Arcnet.",
+     "3.3 La red Token Ring.",
+     "3.3.1 Método de acceso al medio empleado por red Token Ring.",
+     "3.4 La red Estrella",
+     "3.4.1 Método de acceso al medio empleado por red Estrella.",
+     "3.5 La red Árbol",
+     "3.5.1 Método de acceso al medio empleado por red Árbol.",
+     "3.6 La red de Malla",
+     "3.6.1 Método de acceso al medio empleado por red de Malla."
+    ]
+   },
+   {
+    "nombre": "UNIDAD IV. La Tecnología Ethernet.",
+    "temas": [
+     "4.1 La Tecnología Ethernet.",
+     "4.1.1 Historia de Ethernet.",
+     "4.1.2 El Estándar IEEE 802.3",
+     "4.1.3 Método de acceso al medio empleado por Ethernet.",
+     "4.2. Versiones de Fast Ethernet"
+    ]
+   },
+   {
+    "nombre": "UNIDAD V. Sistemas de cableado estructurado.",
+    "temas": [
+     "5.1 Concepto y ventajas de un sistema de cableado estructurado.",
+     "5.1.1 Los subsistemas del cableado estructurado.",
+     "5.1.1.1 Estándares de instalación NOM 770",
+     "5.1.2 La Estación de Trabajo",
+     "5.1.3 Los Closet de Telecomunicaciones",
+     "5.1.3.1 Pach Panel",
+     "5.1.3.2 Puenteo",
+     "5.1.4 El Cableado Estructurado",
+     "5.2 Medios y conectores aprobados en un sistema de cableado estructurado.",
+     "5.2.1 Configuración de los conectores.",
+     "5.3 Las categorías del cableado.",
+     "5.3.1 Futuro de la próxima categoría de cableado.",
+     "5.4. Parámetros de desempeño en un sistema de cableado estructurado.",
+     "5.4.1 Definición y requerimientos de Impedancia.",
+     "5.4.2 Definición y requerimientos de Pérdida de Retorno.",
+     "5.4.3 Definición y requerimientos de Atenuación.",
+     "5.4.4 Definición y requerimientos de Retardo de propagación.",
+     "5.4.5 Definición y requerimientos de Paradiafonía.",
+     "5.4.6 Definición y requerimientos de Power Sum NEXT.",
+     "5.4.7 Definición y requerimientos de FEXT."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE124",
+  "materia": "Seguridad Industrial",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/seguridad-industrial.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. CONCEPTOS GENERALES DE LA SEGURIDAD E HIGIENE EN EL",
+    "temas": [
+     "TRABAJO.",
+     "1.1 Análisis de las condiciones de seguridad en México.",
+     "1.2 Importancia de la seguridad industrial.",
+     "1.3 Objetivos de la seguridad industrial en el trabajo."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. RIESGOS Y ACCIDENTES DE TRABAJO.",
+    "temas": [
+     "2.1 Conceptos de riesgos y accidentes de trabajo.",
+     "2.2 Implicaciones de los riesgos de trabajo.",
+     "2.3 Causas y factores que ocasionan un accidente de trabajo.",
+     "2.4 Costos de los accidentes de trabajo."
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. AUTORIDADES EN MÉXICO SOBRE LA SEGURIDAD E HIGIENE.",
+    "temas": [
+     "3.1 Secretaría del Trabajo y Prevención Social.",
+     "3.2 Secretaría del Medio Ambiente y Recursos Naturales.",
+     "3.3 Secretaría de Salud.",
+     "3.4 Instituto Mexicano del Seguro Social."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV: ESTRUCTURA NORMATIVA DE LA SEGURIDAD INDUSTRIAL.",
+    "temas": [
+     "4.1 Constitución Política de los Estados Unidos Mexicanos.",
+     "4.2 Ley Federal del Trabajo.",
+     "4.3 Reglamento Federal de Seguridad e Higiene y Medio Ambiente.",
+     "4.4. Ley del Seguro Social.",
+     "4.5 Normas Oficiales Mexicanas."
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD V: ADMINSITRACIÓN DE LA SEGURIDAD INDUSTRIAL.",
+    "temas": [
+     "5.1 La administración de la seguridad e higiene en el trabajo.",
+     "5.2 Modelos administrativos de la seguridad e higiene.",
+     "5.3 El modelo de la organización mundial de la salud."
+    ]
+   },
+   {
+    "nombre": "6. UNIDAD VI: DIAGNOSTICO Y EVALUACIÓN DE LA SEGURIDAD E HIGIENE.",
+    "temas": [
+     "6.1 Mapa de riesgos.",
+     "6.2 Diagnostico de seguridad e higiene en el trabajo.",
+     "6.3 Ejercicio de evaluación de las condiciones de seguridad e higiene en el trabajo.",
+     "6.4 Guía integral de evaluación del sistema de administración de la seguridad.",
+     "6.5 Programa correctivo y preventivo de seguridad e higiene en el trabajo."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE126",
+  "materia": "Métodos Numéricos",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/metodos-numericos.pdf",
+  "fuente": "CUCSur",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. INTRODUCCIÓN A LOS MÉTODOS NUMÉRICOS",
+    "temas": [
+     "1.1. Necesidad de los métodos numéricos.",
+     "1.2. Estabilidad y Error.",
+     "1.2.1 Errores en el manejo de números.",
+     "1.2.2 Errores absoluto y relativo.",
+     "1.3. Exactitud y Precisión.",
+     "1.4. Convergencia."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. SOLUCIÓN DE ECUACIONES NO LINEALES DE UNA VARIABLE",
+    "temas": [
+     "2.1 Método de Bisección",
+     "2.2. Método de la Regla Falsa.",
+     "2.3. Método del Punto Fijo.",
+     "2.4. Método de Newton Raphson.",
+     "2.5. Método de la Secante.",
+     "2.6 Método de Müller.",
+     "2.7 Aplicaciones"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. SISTEMA DE ECUACIONES LINEALES",
+    "temas": [
+     "3.1 Sistema de ecuaciones y su solución.",
+     "3.2 Métodos directos.",
+     "3.2.1 Método de Gauss.",
+     "3.2.2 Método de Gauss-Jordan.",
+     "3.3 Sistema de ecuaciones mal condicionadas.",
+     "3.4 Métodos de Factorización.",
+     "3.5 Métodos Iterativos.",
+     "3.5.1 Método de Jacobi.",
+     "3.5.2 Método de Gauss-Seidel.",
+     "3.6 Aplicaciones"
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. SISTEMA DE ECUACIONES NO LINEALES",
+    "temas": [
+     "4.1 Solución de sistema de ecuaciones no lineales.",
+     "4.1.1 Interpretación geométrica de su solución.",
+     "4.2 Método de punto fijo multivariable.",
+     "4.3 Método de Newton Raphson multivariable.",
+     "4.4 Aplicaciones"
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD IV. INTERPOLACIÓN Y AJUSTE DE CURVAS",
+    "temas": [
+     "5.1 Aproximación polinomial simple",
+     "5.2 Polinomio de Interpolación de Lagrange.",
+     "5.3 Diferencias Divididas.",
+     "5.4 Aproximación Polinomial de Newton en diferencias divididas y finitas.",
+     "5.5 Mínimos Cuadrados.",
+     "5.6 Aplicaciones"
+    ]
+   },
+   {
+    "nombre": "6. UNIDAD VI. SOLUCIÓN DE ECUACIONES DIFERENCIALES ORDINARIAS",
+    "temas": [
+     "6.1 Formulas cerradas de Newton-Cotes.",
+     "6.1.1 Formula de trapecio.",
+     "6.1.2 Aplicaciones"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "MT101",
+  "materia": "Precálculo",
+  "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/precalculo.pdf",
+  "fuente": "CUCSur (cédula CACEI, solo unidades temáticas sin subtemas)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Los números reales y su importancia en el álgebra",
+    "temas": []
+   },
+   {
+    "nombre": "Ecuaciones y desigualdades",
+    "temas": []
+   },
+   {
+    "nombre": "Matrices y determinantes",
+    "temas": []
+   },
+   {
+    "nombre": "Funciones",
+    "temas": []
+   }
+  ]
+ },
+ {
+  "clave": "IE062",
+  "materia": "Robótica Industrial",
+  "url": "http://www.pregrado.udg.mx/sites/default/files/unidadesAprendizaje/ie062_robotica_industrial.pdf",
+  "fuente": "otro centro UdeG: pregrado.udg.mx (ficha de Ingeniería Mecatrónica, misma clave)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. UNIDAD I. INTRODUCCIÓN A LA ROBÓTICA",
+    "temas": [
+     "1.1 Historia de los robots.",
+     "1.2 Definiciones de robot.",
+     "1.3 Aplicaciones industriales.",
+     "1.4 Características principales de los robots industriales.",
+     "1.5 Robots autónomos.",
+     "1.6 Robots Móviles.",
+     "1.7 Tipos de elementos terminales.",
+     "1.8 Grados de libertad. Configuraciones básicas. Estructura mecánica.",
+     "1.9 Transmisiones y reductores.",
+     "1.10 Tipos de pinzas o efectores."
+    ]
+   },
+   {
+    "nombre": "2. UNIDAD II. ESTRUCTURA Y FUNCIÓN DE UN ROBOT KUKA",
+    "temas": [
+     "2.1 Vista general.",
+     "2.2 Nociones básicas del robot.",
+     "2.3 Mecánica de un robot KUKA.",
+     "2.4 Unidad de control y del robot.",
+     "2.5 Kuka Smart Pad y programación del robot.",
+     "2.6 Seguridad del robot (práctica)"
+    ]
+   },
+   {
+    "nombre": "3. UNIDAD III. MOVER UN ROBOT",
+    "temas": [
+     "3.1 Leer e interpretar los mensajes de control del robot.",
+     "3.2 Seleccionar y ajustar el modo de servicio.",
+     "3.3 Mover el robot de manera individual.",
+     "3.4 Sistemas de coordenadas en relación con los robots.",
+     "3.5 Mover el robot en sistema de coordenadas Universales (Práctica)."
+    ]
+   },
+   {
+    "nombre": "4. UNIDAD IV. PUESTA EN SEVICIO DEL ROBOT",
+    "temas": [
+     "4.1 Modo de puesta en servicio, principio de ajuste.",
+     "4.2 Ajuste del robot (Práctica).",
+     "4.3 Cargas sobre el robot.",
+     "4.4 Datos de carga de la herramienta.",
+     "4.5 Datos de carga adicional en el robot.",
+     "4.6 Mover el robot en el sistema de coordenadas de la herramienta (práctica).",
+     "4.7 Medición de herramienta.",
+     "4.7.1 Práctica: Medición de herramienta clavija.",
+     "4.7.2 Práctica: Medición de garra método 2 puntos.",
+     "4.8 Mover el robot en el sistema de coordenadas de la herramienta (práctica).",
+     "4.8.1 Procesos manuales en el sistema de coordenadas base.",
+     "4.9 Medición de una base.",
+     "4.9.1 Práctica: medición de la base mesa. Método 3 puntos."
+    ]
+   },
+   {
+    "nombre": "5. UNIDAD V. EJECUTAR LOS PROGRAMAS DEL ROBOT",
+    "temas": [
+     "5.1 Uso de archivos de programas.",
+     "5.2 Crear y modificar movimientos programados."
+    ]
+   }
+  ]
+ }
+]
