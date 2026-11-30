@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
-import { supabase, subirImagenes, mensajeError } from "@/lib/supabase";
+import { supabase, subirImagenes, mensajeError, revisarContenido } from "@/lib/supabase";
 import { useSesion } from "@/components/useSesion";
 import { SubirFotos, type Foto } from "@/components/SubirFotos";
 
@@ -25,6 +25,9 @@ export default function Sugerencias() {
     e.preventDefault();
     setEstado("enviando");
     try {
+      const imgs = fotos.map((f) => ({ mimeType: f.mimeType, data: f.data }));
+      const motivo = await revisarContenido(mensaje, usuario ? imgs : []);
+      if (motivo) return setEstado(motivo);
       const [foto] = usuario && fotos.length ? await subirImagenes(usuario.id, fotos.map((f) => f.archivo), "comentario-") : [];
       const pagina = new URLSearchParams(window.location.search).get("desde");
       const { error } = await supabase.from("sugerencias").insert({
@@ -38,7 +41,7 @@ export default function Sugerencias() {
       setEstado("ok");
     } catch (err) {
       const m = mensajeError(err);
-      setEstado(m.includes("MECABOX_LIMITE") ? "Ya enviaste varios mensajes en la última hora. Intenta más tarde." : m);
+      setEstado(m.includes("MECABOX_LIMITE") ? "Ya enviaste 5 mensajes en las últimas 8 horas. Intenta más tarde." : m);
     }
   }
 
