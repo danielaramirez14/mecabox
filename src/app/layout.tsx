@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { Encabezado } from "@/components/Encabezado";
+import { Recorrido } from "@/components/Recorrido";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Encabezado />
+        <Recorrido />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-borde bg-superficie">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-tinta-suave sm:flex-row sm:justify-between">

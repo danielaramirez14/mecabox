@@ -4,10 +4,11 @@ import Link from "next/link";
 import { Bell } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Avatar } from "./Avatar";
+import { LogoIcono } from "./Logo";
 
 interface Notificacion {
   id: number;
-  tipo: "respuesta" | "solucion" | "voto_publicacion" | "voto_respuesta" | "seguidor";
+  tipo: "respuesta" | "solucion" | "voto_publicacion" | "voto_respuesta" | "seguidor" | "bienvenida";
   publicacion_id: number | null;
   leida: boolean;
   created_at: string;
@@ -31,11 +32,14 @@ function texto(n: Notificacion) {
       return `A alguien le sirvió tu respuesta en ${pub}`;
     case "seguidor":
       return `${quien} comenzó a seguirte`;
+    case "bienvenida":
+      return "Te damos la bienvenida a MecaBox. Toca aquí para ver un recorrido rápido.";
   }
 }
 
 function enlace(n: Notificacion) {
   if (n.tipo === "seguidor" && n.actor_id) return `/perfil/${n.actor_id}`;
+  if (n.tipo === "bienvenida") return "/?recorrido=1";
   return n.publicacion_id ? `/foro/${n.publicacion_id}` : "/foro";
 }
 
@@ -90,6 +94,7 @@ export function Notificaciones() {
 
   async function abrir(n: Notificacion) {
     setAbierto(false);
+    if (n.tipo === "bienvenida") window.dispatchEvent(new Event("mecabox:recorrido"));
     if (!n.leida) {
       setLista((l) => l.map((x) => (x.id === n.id ? { ...x, leida: true } : x)));
       await supabase.from("notificaciones").update({ leida: true }).eq("id", n.id);
@@ -129,7 +134,7 @@ export function Notificaciones() {
                   onClick={() => abrir(n)}
                   className={`flex gap-3 border-b border-borde px-4 py-3 text-sm last:border-0 hover:bg-superficie-2 ${n.leida ? "" : "bg-acento-suave/60"}`}
                 >
-                  <Avatar url={n.actor_avatar} nombre={n.actor_nombre} tam={28} />
+                  {n.tipo === "bienvenida" ? <LogoIcono tam={28} /> : <Avatar url={n.actor_avatar} nombre={n.actor_nombre} tam={28} />}
                   <span className="flex-1">
                     <span className="block leading-snug">{texto(n)}</span>
                     <span className="text-xs text-tinta-suave">{hace(n.created_at)}</span>
