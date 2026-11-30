@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronDown, ClipboardCheck, FlaskConical, Layers, Loader2, NotebookPen, Plus, Sigma, ExternalLink } from "lucide-react";
-import { api, supabase, mensajeError } from "@/lib/supabase";
+import { api, supabase } from "@/lib/supabase";
 import { MATERIAS, type Materia } from "@/lib/plan";
 import { useSesion } from "@/components/useSesion";
 import { Markdown } from "@/components/Markdown";
@@ -26,6 +26,23 @@ interface PreguntaOM {
   explicacion: string;
 }
 type Resultado = Record<string, unknown>;
+type RespuestasExamen = { resp: Record<number, number>; calificado: boolean };
+interface Sesion {
+  id: number;
+  materia_clave: string;
+  materia: string;
+  etiqueta: string;
+  seleccion: { marcados: string[]; propios?: string[] };
+  modo: string;
+  completado: boolean;
+  puntaje: number | null;
+  updated_at: string;
+}
+const UNIDAD_PROPIA = "Otros temas (solo para ti)";
+const NOMBRE_MODO: Record<string, string> = {
+  teoria: "Teoría", fichas: "Fichas", problemas: "Problemas", experimento: "Experimento", examen: "Simulacro", repaso: "Repaso de apuntes",
+};
+const llaveCache = (clave: string, marcados: string[], modo: string) => `${clave}|${[...marcados].sort().join(";")}|${modo}`;
 
 /** Cada elemento seleccionable es un tema de una unidad; si la unidad no tiene temas, la unidad misma. */
 const llaveDe = (unidad: string, tema: string) => `${unidad}||${tema}`;
@@ -42,29 +59,36 @@ export default function Estudio() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fotos, setFotos] = useState<Foto[]>([]);
-  const [aportados, setAportados] = useState<{ unidad: string; tema: string }[]>([]);
+  const [temasPropios, setTemasPropios] = useState<string[]>([]);
   const [nuevoTema, setNuevoTema] = useState("");
+  const [sesiones, setSesiones] = useState<Sesion[]>([]);
+  const [sesionId, setSesionId] = useState<number | null>(null);
+  const [respIni, setRespIni] = useState<RespuestasExamen | null>(null);
 
   const materias = MATERIAS.filter((m) => m.semestre === semestre);
   const materia = clave ? MATERIAS.find((m) => m.clave === clave)! : null;
 
+  const cargarSesiones = useCallback(async () => {
+    if (!usuario) return setSesiones([]);
+    const { data } = await supabase
+      .from("sesiones_estudio")
+      .select("id, materia_clave, materia, etiqueta, seleccion, modo, completado, puntaje, updated_at")
+      .order("updated_at", { ascending: false })
+      .limit(8);
+    setSesiones((data as Sesion[]) ?? []);
+  }, [usuario]);
+
   useEffect(() => {
-    if (!clave) return;
-    supabase
-      .from("temas_aportados")
-      .select("unidad, tema")
-      .eq("materia_clave", clave)
-      .then(({ data }) => setAportados(data ?? []));
-  }, [clave]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    cargarSesiones();
+  }, [cargarSesiones]);
 
   const unidades = useMemo(() => {
     if (!materia) return [];
     const us = materia.unidades.map((u) => ({ ...u, temas: [...u.temas] }));
-    const extra = aportados.filter((a) => !us.some((u) => u.nombre === a.unidad));
-    for (const a of aportados) us.find((u) => u.nombre === a.unidad)?.temas.push(a.tema);
-    if (extra.length) us.push({ nombre: "Temas aportados por estudiantes", temas: extra.map((e) => e.tema) });
+    if (temasPropios.length) us.push({ nombre: UNIDAD_PROPIA, temas: temasPropios });
     return us;
-  }, [materia, aportados]);
+  }, [materia, temasPropios]);
 
   // Resumen de la selección: por unidad, si está completa o qué temas
   const seleccion = useMemo(() => {
@@ -83,7 +107,9 @@ export default function Estudio() {
     ? ""
     : todo
       ? "Todo el contenido de la materia"
-      : seleccion.length === 1 && seleccion[0].completa
+      : seleccion.length === 1 && seleccion[0].unidad === UNIDAD_PROPIA
+        ? seleccion[0].temas.join(", ")
+        : seleccion.length === 1 && seleccion[0].completa
         ? `${seleccion[0].unidad}`
         : seleccion.length === 1 && seleccion[0].temas.length === 1
           ? seleccion[0].temas[0]
@@ -94,7 +120,7 @@ export default function Estudio() {
               return `Selección: ${partes.join(" y ")}`;
             })();
 
-  const llave = materia && seleccion.length ? `${materia.clave}|${[...marcados].sort().join(";")}|${modo}` : "";
+  const llave = materia && seleccion.length ? llaveCache(materia.clave, marcados, modo) : "";
   const resultado = cache[llave];
 
   function alternar(keys: string[], encender: boolean) {
@@ -120,8 +146,18 @@ export default function Estudio() {
         imagenes: modo === "repaso" ? fotos.map((f) => ({ mimeType: f.mimeType, data: f.data })) : undefined,
       });
       setCache((c) => ({ ...c, [llave]: r }));
-      if (usuario && modo !== "examen" && modo !== "repaso")
-        await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiqueta, modo });
+      setRespIni(null);
+      setSesionId(null);
+      if (usuario) {
+        const { data } = await supabase
+          .from("sesiones_estudio")
+          .insert({ materia_clave: materia.clave, materia: materia.nombre, etiqueta, seleccion: { marcados, propios: temasPropios }, modo, resultado: r })
+          .select("id")
+          .single();
+        if (data) setSesionId(data.id);
+        if (modo !== "examen" && modo !== "repaso") await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiqueta, modo });
+        cargarSesiones();
+      }
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -129,17 +165,48 @@ export default function Estudio() {
     }
   }
 
-  async function guardarPuntaje(p: number) {
-    if (usuario && materia && seleccion.length) await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiqueta, modo, puntaje: p });
+  async function guardarPuntaje(p: number, resp: RespuestasExamen) {
+    if (!usuario || !materia || !seleccion.length) return;
+    await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiqueta, modo, puntaje: p });
+    if (sesionId) await supabase.from("sesiones_estudio").update({ respuestas: resp, puntaje: p, completado: true, updated_at: new Date().toISOString() }).eq("id", sesionId);
+    cargarSesiones();
   }
 
-  async function aportarTema(e: React.FormEvent) {
+  async function guardarAvance(resp: RespuestasExamen) {
+    if (usuario && sesionId) await supabase.from("sesiones_estudio").update({ respuestas: resp, updated_at: new Date().toISOString() }).eq("id", sesionId);
+  }
+
+  async function marcarTerminada() {
+    if (!sesionId) return;
+    await supabase.from("sesiones_estudio").update({ completado: true, updated_at: new Date().toISOString() }).eq("id", sesionId);
+    cargarSesiones();
+  }
+
+  async function retomar(s: Sesion) {
+    const m = MATERIAS.find((x) => x.clave === s.materia_clave);
+    if (!m) return;
+    const { data } = await supabase.from("sesiones_estudio").select("resultado, respuestas").eq("id", s.id).single();
+    if (!data) return;
+    const marc = s.seleccion?.marcados ?? [];
+    setSemestre(m.semestre);
+    setClave(m.clave);
+    setTemasPropios(s.seleccion?.propios ?? []);
+    setMarcados(marc);
+    setAbiertas([...new Set(marc.map((k) => k.split("||")[0]))]);
+    setModo(s.modo as Modo);
+    setCache((c) => ({ ...c, [llaveCache(m.clave, marc, s.modo)]: data.resultado as Resultado }));
+    setRespIni((data.respuestas as RespuestasExamen) ?? null);
+    setSesionId(s.id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function agregarTemaPropio(e: React.FormEvent) {
     e.preventDefault();
-    if (!materia || !nuevoTema.trim()) return;
-    const unidad = materia.unidades.length ? "Temas aportados por estudiantes" : "General";
-    const { error } = await supabase.from("temas_aportados").insert({ materia_clave: materia.clave, unidad, tema: nuevoTema.trim() });
-    if (error) return alert(mensajeError(error));
-    setAportados((a) => [...a, { unidad, tema: nuevoTema.trim() }]);
+    const t = nuevoTema.trim();
+    if (!t || temasPropios.includes(t)) return;
+    setTemasPropios((x) => [...x, t]);
+    alternar([llaveDe(UNIDAD_PROPIA, t)], true);
+    setAbiertas((a) => [...new Set([...a, UNIDAD_PROPIA])]);
     setNuevoTema("");
   }
 
@@ -147,7 +214,9 @@ export default function Estudio() {
     setClave(clave === m.clave ? null : m.clave);
     setMarcados([]);
     setAbiertas(m.unidades[0] ? [m.unidades[0].nombre] : []);
-    setAportados([]);
+    setTemasPropios([]);
+    setSesionId(null);
+    setRespIni(null);
   }
 
   const todosLosElementos = unidades.flatMap(elementosDe);
@@ -170,6 +239,28 @@ export default function Estudio() {
           </button>
         ))}
       </div>
+
+      {sesiones.length > 0 && (
+        <section className="mt-6">
+          <h2 className="titulo-seccion mb-2">Continuar estudiando</h2>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {sesiones.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => retomar(s)}
+                className={`tarjeta p-3 text-left transition-colors hover:border-acento/50 ${sesionId === s.id ? "border-acento" : ""}`}
+              >
+                <span className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="text-tinta-suave">{NOMBRE_MODO[s.modo] ?? s.modo}</span>
+                  <span className={s.completado ? "text-exito" : "text-aviso"}>{s.completado ? "Terminado" : "En curso"}</span>
+                </span>
+                <span className="mt-1 block line-clamp-2 text-sm font-medium">{s.etiqueta}</span>
+                <span className="mt-0.5 block truncate text-xs text-tinta-suave">{s.materia}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         {/* Selector */}
@@ -254,14 +345,16 @@ export default function Estudio() {
                       </div>
                     );
                   })}
-                  {usuario ? (
-                    <form onSubmit={aportarTema} className="mt-2 flex gap-1">
-                      <input value={nuevoTema} onChange={(e) => setNuevoTema(e.target.value)} className="campo py-1 text-xs" placeholder="Agregar un tema que se vea" maxLength={200} />
-                      <button className="btn-secundario px-2 py-1" aria-label="Agregar tema"><Plus className="h-3.5 w-3.5" /></button>
-                    </form>
-                  ) : (
+                  <form onSubmit={agregarTemaPropio} className="mt-3">
+                    <span className="mb-1 block px-1 text-[11px] text-tinta-suave">¿Buscas un tema que no aparece? Agrégalo solo para tu sesión:</span>
+                    <span className="flex gap-1">
+                      <input value={nuevoTema} onChange={(e) => setNuevoTema(e.target.value)} className="campo py-1 text-xs" placeholder="Estudiar otro tema" maxLength={200} />
+                      <button className="btn-secundario px-2 py-1" aria-label="Agregar tema propio"><Plus className="h-3.5 w-3.5" /></button>
+                    </span>
+                  </form>
+                  {!usuario && (
                     <p className="mt-2 px-1 text-[11px] text-tinta-suave">
-                      <Link href="/cuenta?volver=/estudio" className="text-acento-fuerte hover:underline">Entra</Link> para aportar temas y guardar tu progreso.
+                      <Link href="/cuenta?volver=/estudio" className="text-acento-fuerte hover:underline">Inicia sesión</Link> para guardar tu avance y continuar después.
                     </p>
                   )}
                   {m.url && (
@@ -326,7 +419,20 @@ export default function Estudio() {
                 {error && <p className="mt-3 rounded-lg bg-error-suave p-3 text-sm text-error">{error}</p>}
               </div>
 
-              {resultado && !cargando && <Vista modo={modo} r={resultado} onPuntaje={guardarPuntaje} />}
+              {resultado && !cargando && (
+                <>
+                  <Vista key={`${llave}|${sesionId}`} modo={modo} r={resultado} onPuntaje={guardarPuntaje} onAvance={guardarAvance} inicial={respIni} />
+                  {usuario && sesionId && modo !== "examen" && modo !== "repaso" && (
+                    <div className="flex items-center justify-end gap-3 text-sm">
+                      {sesiones.find((x) => x.id === sesionId)?.completado ? (
+                        <span className="text-exito">Marcado como terminado</span>
+                      ) : (
+                        <button onClick={marcarTerminada} className="btn-secundario">Marcar como terminado</button>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           )}
         </section>
@@ -337,7 +443,15 @@ export default function Estudio() {
 
 /* ------------------------------------------------------------------ vistas */
 
-function Vista({ modo, r, onPuntaje }: { modo: Modo; r: Resultado; onPuntaje: (p: number) => void }) {
+function Vista({
+  modo, r, onPuntaje, onAvance, inicial,
+}: {
+  modo: Modo;
+  r: Resultado;
+  onPuntaje: (p: number, resp: RespuestasExamen) => void;
+  onAvance: (resp: RespuestasExamen) => void;
+  inicial: RespuestasExamen | null;
+}) {
   if (modo === "teoria")
     return (
       <article className="tarjeta aparecer p-6">
@@ -402,7 +516,7 @@ function Vista({ modo, r, onPuntaje }: { modo: Modo; r: Resultado; onPuntaje: (p
     );
   }
 
-  if (modo === "examen") return <Examen preguntas={r.preguntas as PreguntaOM[]} onPuntaje={onPuntaje} />;
+  if (modo === "examen") return <Examen preguntas={r.preguntas as PreguntaOM[]} onPuntaje={onPuntaje} onAvance={onAvance} inicial={inicial} />;
 
   return (
     <div className="aparecer space-y-4">
@@ -410,7 +524,7 @@ function Vista({ modo, r, onPuntaje }: { modo: Modo; r: Resultado; onPuntaje: (p
         <h3 className="mb-3 text-lg font-semibold">Resumen de tus apuntes</h3>
         <Markdown>{r.contenido as string}</Markdown>
       </article>
-      <Examen preguntas={r.preguntas as PreguntaOM[]} onPuntaje={onPuntaje} titulo="Preguntas de repaso" />
+      <Examen preguntas={r.preguntas as PreguntaOM[]} onPuntaje={onPuntaje} onAvance={onAvance} inicial={inicial} titulo="Preguntas de repaso" />
     </div>
   );
 }
@@ -453,9 +567,17 @@ function Problema({ n, enunciado, solucion, respuesta }: { n: number; enunciado:
   );
 }
 
-function Examen({ preguntas, onPuntaje, titulo = "Simulacro de examen" }: { preguntas: PreguntaOM[]; onPuntaje: (p: number) => void; titulo?: string }) {
-  const [resp, setResp] = useState<Record<number, number>>({});
-  const [calificado, setCalificado] = useState(false);
+function Examen({
+  preguntas, onPuntaje, onAvance, inicial, titulo = "Simulacro de examen",
+}: {
+  preguntas: PreguntaOM[];
+  onPuntaje: (p: number, resp: RespuestasExamen) => void;
+  onAvance: (resp: RespuestasExamen) => void;
+  inicial: RespuestasExamen | null;
+  titulo?: string;
+}) {
+  const [resp, setResp] = useState<Record<number, number>>(inicial?.resp ?? {});
+  const [calificado, setCalificado] = useState(!!inicial?.calificado);
   const aciertos = preguntas.filter((p, i) => resp[i] === p.correcta).length;
   const calificacion = Math.round((aciertos / preguntas.length) * 100);
 
@@ -486,7 +608,11 @@ function Examen({ preguntas, onPuntaje, titulo = "Simulacro de examen" }: { preg
                   <button
                     key={j}
                     disabled={calificado}
-                    onClick={() => setResp({ ...resp, [i]: j })}
+                    onClick={() => {
+                      const nuevo = { ...resp, [i]: j };
+                      setResp(nuevo);
+                      onAvance({ resp: nuevo, calificado: false });
+                    }}
                     className={`flex w-full items-start gap-2 rounded-lg border px-3 py-2 text-left text-sm ${estilo}`}
                   >
                     <span className="font-mono text-xs text-tinta-suave">{"abcd"[j]})</span>
@@ -505,7 +631,7 @@ function Examen({ preguntas, onPuntaje, titulo = "Simulacro de examen" }: { preg
       </ol>
       {!calificado ? (
         <button
-          onClick={() => { setCalificado(true); onPuntaje(calificacion); }}
+          onClick={() => { setCalificado(true); onPuntaje(calificacion, { resp, calificado: true }); }}
           disabled={Object.keys(resp).length < preguntas.length}
           className="btn-primario mt-5"
         >

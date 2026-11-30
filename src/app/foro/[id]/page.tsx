@@ -242,7 +242,7 @@ export default function Detalle() {
           </form>
         ) : (
           <p className="tarjeta mt-4 p-4 text-sm text-tinta-suave">
-            <Link href={`/cuenta?volver=/foro/${id}`} className="font-medium text-acento-fuerte hover:underline">Entra</Link> para responder.
+            <Link href={`/cuenta?volver=/foro/${id}`} className="font-medium text-acento-fuerte hover:underline">Inicia sesión</Link> para responder.
           </p>
         )}
       </section>

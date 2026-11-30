@@ -88,14 +88,14 @@ function Acceso() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-14">
-      <h1 className="text-2xl font-semibold tracking-tight">{modo === "entrar" ? "Entrar" : "Crear cuenta"}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{modo === "entrar" ? "Iniciar sesión" : "Crear cuenta"}</h1>
       <p className="mt-1 text-sm text-tinta-suave">
         Sin cuenta puedes buscar, leer y preguntar. Con cuenta puedes publicar (también de forma anónima), responder y guardar tu progreso.
       </p>
       <div className="mt-6 grid grid-cols-2 rounded-lg border border-borde bg-superficie-2 p-1 text-sm">
         {(["entrar", "registro"] as const).map((m) => (
           <button key={m} onClick={() => setModo(m)} className={`rounded-md py-1.5 ${modo === m ? "bg-superficie font-medium shadow-sm" : "text-tinta-suave"}`}>
-            {m === "entrar" ? "Entrar" : "Crear cuenta"}
+            {m === "entrar" ? "Iniciar sesión" : "Crear cuenta"}
           </button>
         ))}
       </div>
@@ -144,7 +144,7 @@ function Acceso() {
         {msg && <p className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>{msg.texto}</p>}
         <button type="submit" className="btn-primario w-full" disabled={cargando}>
           {cargando && <Loader2 className="h-4 w-4 animate-spin" />}
-          {modo === "entrar" ? "Entrar" : "Crear cuenta"}
+          {modo === "entrar" ? "Iniciar sesión" : "Crear cuenta"}
         </button>
       </form>
     </div>

@@ -80,7 +80,7 @@ export default function NuevaPublicacion() {
         <h1 className="text-xl font-semibold">Necesitas una cuenta para publicar</h1>
         <p className="mt-2 text-tinta-suave">Es gratis. Tu borrador se guarda mientras entras. Puedes publicar de forma anónima: nadie verá tu nombre.</p>
         <Link href="/cuenta?volver=/foro/nueva" className="btn-primario mt-6">
-          Entrar o crear cuenta
+          Iniciar sesión o crear cuenta
         </Link>
       </div>
     );

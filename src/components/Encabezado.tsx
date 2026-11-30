@@ -51,7 +51,7 @@ export function Encabezado() {
             </Link>
           ) : (
             <Link href="/cuenta" className="btn-primario">
-              Entrar
+              Iniciar sesión
             </Link>
           )}
         </div>
@@ -61,7 +61,7 @@ export function Encabezado() {
       </div>
       {abierto && (
         <nav className="border-t border-borde bg-superficie px-4 py-2 md:hidden">
-          {[...ENLACES, { href: "/cuenta", texto: usuario ? "Mi cuenta" : "Entrar" }].map((e) => (
+          {[...ENLACES, { href: "/cuenta", texto: usuario ? "Mi cuenta" : "Iniciar sesión" }].map((e) => (
             <Link
               key={e.href}
               href={e.href}
