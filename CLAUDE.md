@@ -71,6 +71,6 @@ Labs E-07, E-08 (KUKA), E-09, E-12, E-13, P-13, S-2 Laboratorio 3D (nombre ofici
 Títulos por página (`layout.tsx` por carpeta; foro/[id] y perfil/[id] con `generateMetadata` vía `src/lib/supabase-servidor.ts`), `src/app/not-found.tsx` (404 en español), `sitemap.ts` y `robots.ts`, alt text, logo comprimido (11 KB), **Vercel Web Analytics** activado (plan Hobby, sin cookies → no hace falta banner). Asesor de seguridad de Supabase revisado (quedan solo avisos esperados).
 
 ## Pendientes (después de la expo)
-- **Programas faltantes:** solo Taller de Lectura y Redacción (IE023) y Ética (IE051); Daniela no los encontró. Los seminarios (IE128/129/130) NO llevan temario: son revisión de avances del proyecto modular (se quedan como panel de dudas). Precálculo, Cálculo Diferencial e Integral ya tienen ficha completa; Plan de Negocios II y Derecho Laboral ya cargados (1 dic 2026).
+- **Programas faltantes:** solo Taller de Lectura y Redacción (IE023) y Ética (IE051); Daniela no los encontró. Los seminarios (IE128/129/130) NO llevan temario: son revisión de avances del proyecto modular (se quedan como panel de dudas). Precálculo, Cálculo Diferencial e Integral ya tienen ficha completa; Plan de Negocios II y Derecho Laboral ya cargados (30 nov 2026).
 - Dominio propio (GitHub Student Pack da uno gratis 1 año): **anotado para más adelante, Daniela dijo que no por ahora**. Validar/ampliar reglas con profesores.
 - Probar con una segunda cuenta (p. ej. Jonatan_Ramos): reportes y sanciones, notificaciones, seguir, eliminar cuenta.
