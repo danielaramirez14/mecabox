@@ -4,7 +4,7 @@
 
 ## Quién y para qué
 - **Autora:** Daniela Elizabeth Ramírez Alvarado, Ing. Mecatrónica (7.º semestre), CUCostaSur (antes CUCSur), Universidad de Guadalajara, Autlán de Navarro, Jalisco.
-- **Materia:** Sistemas Expertos — Prof. Mtro. Isao Peiro Suárez. Proyecto final expuesto el 30 nov 2026.
+- **Materia:** Sistemas Expertos — Prof. Mtro. Isao Peiro Suárez. Exposición del proyecto final reprogramada (era el 30 nov 2026; pasa al 1 o 3 dic 2026). El reporte se queda fechado el 30 nov 2026.
 - **Historia:** el Avance 1 fue "MecaLab" (simulador de brazo 2 GDL). Hubo una **redirección de ideas** a **MecaBox**.
 - **Publicada el 29 nov 2026** (su primera página web): **https://mecabox-lab.vercel.app** (respaldo: mecabox-self.vercel.app; `mecabox-cucsur` se quitó a propósito).
 
