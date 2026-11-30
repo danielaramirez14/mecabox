@@ -17,6 +17,7 @@
 - Nunca escribir contraseñas, claves secretas ni secretos de OAuth: ella los pega. Captchas también los hace ella.
 - Cuidar uso de tokens/contexto.
 - **No actualizar el reporte ni el guion** salvo que ella lo pida (gasta tokens).
+- **Actualizar este CLAUDE.md tras cada cambio significativo** (para que sobreviva a la compactación del contexto).
 
 ## Qué es MecaBox
 Lema: **"Abre la caja, encuentra la solución."** Texto superior: "Para la comunidad de Ingeniería Mecatrónica". Descripción: "Hecho por y para la comunidad mecatrónica…". Abierta a cualquier persona (alumnos, profes, egresados, curiosos, otras instituciones).
