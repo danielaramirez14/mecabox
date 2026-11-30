@@ -8,9 +8,9 @@ import { nombreArea, type PasoTraza } from "@/lib/experto/tipos";
 import { diagnosticoPorId, textoDe } from "@/lib/experto/base";
 import { useSesion } from "@/components/useSesion";
 import { Markdown } from "@/components/Markdown";
-import { Avatar, GaleriaFotos } from "@/components/Avatar";
+import { GaleriaFotos } from "@/components/Avatar";
 import { SubirFotos, type Foto } from "@/components/SubirFotos";
-import { fecha } from "@/components/TarjetaPublicacion";
+import { fecha, Autor } from "@/components/TarjetaPublicacion";
 
 interface Razonamiento {
   diagnosticos?: { id: string; certeza: number }[];
@@ -133,8 +133,8 @@ export default function Detalle() {
         </div>
         <h1 className="text-xl font-semibold leading-snug">{p.titulo}</h1>
         <div className="mt-2 flex items-center gap-2 text-xs text-tinta-suave">
-          <Avatar url={p.autor_avatar} nombre={p.autor_nombre} tam={22} />
-          {p.autor_nombre ?? "Anónimo"} · {fecha(p.created_at)}
+          <Autor id={p.autor_id} nombre={p.autor_nombre} avatar={p.autor_avatar} tam={22} />
+          <span>· {fecha(p.created_at)}</span>
         </div>
 
         <h2 className="titulo-seccion mt-5 mb-1">Problema</h2>
@@ -198,8 +198,8 @@ export default function Detalle() {
             <div key={c.id} className={`tarjeta p-4 ${c.es_solucion ? "border-exito/50" : ""}`}>
               <div className="mb-2 flex items-center justify-between gap-2 text-xs text-tinta-suave">
                 <span className="flex items-center gap-2">
-                  <Avatar url={c.autor_avatar} nombre={c.autor_nombre} tam={22} />
-                  {c.autor_nombre ?? "Anónimo"} · {fecha(c.created_at)}
+                  <Autor id={c.autor_id} nombre={c.autor_nombre} avatar={c.autor_avatar} tam={22} />
+                  <span>· {fecha(c.created_at)}</span>
                 </span>
                 <span className="flex items-center gap-3">
                   {c.es_solucion ? (

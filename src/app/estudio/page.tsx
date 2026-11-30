@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, ClipboardCheck, FlaskConical, Layers, Loader2, NotebookPen, Plus, Sigma, ExternalLink } from "lucide-react";
+import { BookOpen, ChevronDown, ClipboardCheck, FlaskConical, Layers, Loader2, Minus, NotebookPen, Plus, Sigma, ExternalLink, X } from "lucide-react";
 import { api, supabase } from "@/lib/supabase";
 import { MATERIAS, type Materia } from "@/lib/plan";
 import { useSesion } from "@/components/useSesion";
@@ -64,6 +64,7 @@ export default function Estudio() {
   const [sesiones, setSesiones] = useState<Sesion[]>([]);
   const [sesionId, setSesionId] = useState<number | null>(null);
   const [respIni, setRespIni] = useState<RespuestasExamen | null>(null);
+  const [verTodas, setVerTodas] = useState(false);
 
   const materias = MATERIAS.filter((m) => m.semestre === semestre);
   const materia = clave ? MATERIAS.find((m) => m.clave === clave)! : null;
@@ -74,7 +75,7 @@ export default function Estudio() {
       .from("sesiones_estudio")
       .select("id, materia_clave, materia, etiqueta, seleccion, modo, completado, puntaje, updated_at")
       .order("updated_at", { ascending: false })
-      .limit(8);
+      .limit(40);
     setSesiones((data as Sesion[]) ?? []);
   }, [usuario]);
 
@@ -176,6 +177,13 @@ export default function Estudio() {
     if (usuario && sesionId) await supabase.from("sesiones_estudio").update({ respuestas: resp, updated_at: new Date().toISOString() }).eq("id", sesionId);
   }
 
+  async function borrarSesion(id: number) {
+    if (!confirm("¿Quitar esta sesión de tu historial? No se puede deshacer.")) return;
+    await supabase.from("sesiones_estudio").delete().eq("id", id);
+    setSesiones((x) => x.filter((s) => s.id !== id));
+    if (sesionId === id) setSesionId(null);
+  }
+
   async function marcarTerminada() {
     if (!sesionId) return;
     await supabase.from("sesiones_estudio").update({ completado: true, updated_at: new Date().toISOString() }).eq("id", sesionId);
@@ -242,21 +250,34 @@ export default function Estudio() {
 
       {sesiones.length > 0 && (
         <section className="mt-6">
-          <h2 className="titulo-seccion mb-2">Continuar estudiando</h2>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {sesiones.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => retomar(s)}
-                className={`tarjeta p-3 text-left transition-colors hover:border-acento/50 ${sesionId === s.id ? "border-acento" : ""}`}
-              >
-                <span className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="text-tinta-suave">{NOMBRE_MODO[s.modo] ?? s.modo}</span>
-                  <span className={s.completado ? "text-exito" : "text-aviso"}>{s.completado ? "Terminado" : "En curso"}</span>
-                </span>
-                <span className="mt-1 block line-clamp-2 text-sm font-medium">{s.etiqueta}</span>
-                <span className="mt-0.5 block truncate text-xs text-tinta-suave">{s.materia}</span>
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="titulo-seccion">Continuar estudiando</h2>
+            {sesiones.length > 4 && (
+              <button onClick={() => setVerTodas(!verTodas)} className="inline-flex items-center gap-1 text-xs font-medium text-acento-fuerte hover:underline">
+                {verTodas ? <><Minus className="h-3.5 w-3.5" /> Mostrar menos</> : <><Plus className="h-3.5 w-3.5" /> Ver todas ({sesiones.length})</>}
               </button>
+            )}
+          </div>
+          <div className={`grid gap-2 sm:grid-cols-2 lg:grid-cols-4 ${verTodas ? "max-h-[420px] overflow-y-auto pr-1" : ""}`}>
+            {(verTodas ? sesiones : sesiones.slice(0, 4)).map((s) => (
+              <div key={s.id} className={`tarjeta group relative transition-colors hover:border-acento/50 ${sesionId === s.id ? "border-acento" : ""}`}>
+                <button onClick={() => retomar(s)} className="block w-full p-3 pr-8 text-left">
+                  <span className="flex items-center gap-2 text-[11px]">
+                    <span className="text-tinta-suave">{NOMBRE_MODO[s.modo] ?? s.modo}</span>
+                    <span className={s.completado ? "text-exito" : "text-aviso"}>· {s.completado ? "Terminado" : "En curso"}</span>
+                  </span>
+                  <span className="mt-1 block line-clamp-2 text-sm font-medium">{s.etiqueta}</span>
+                  <span className="mt-0.5 block truncate text-xs text-tinta-suave">{s.materia}</span>
+                </button>
+                <button
+                  onClick={() => borrarSesion(s.id)}
+                  className="absolute right-1.5 top-1.5 rounded p-1 text-tinta-suave opacity-60 hover:bg-error-suave hover:text-error hover:opacity-100"
+                  aria-label="Quitar de mi historial"
+                  title="Quitar de mi historial"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
             ))}
           </div>
         </section>

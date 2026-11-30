@@ -173,7 +173,7 @@ function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Mi cuenta</h1>
-          <p className="text-sm text-tinta-suave">{correo}</p>
+          <p className="text-sm text-tinta-suave">{correo} · <Link href={`/perfil/${id}`} className="text-acento-fuerte hover:underline">Ver mi perfil público</Link></p>
         </div>
         <button
           onClick={async () => {

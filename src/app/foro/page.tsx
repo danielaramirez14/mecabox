@@ -5,6 +5,7 @@ import { Plus, Search } from "lucide-react";
 import { supabase, type Publicacion } from "@/lib/supabase";
 import { AREAS } from "@/lib/experto/tipos";
 import { TarjetaPublicacion } from "@/components/TarjetaPublicacion";
+import { useSesion } from "@/components/useSesion";
 
 export default function Foro() {
   const [q, setQ] = useState("");
@@ -13,20 +14,33 @@ export default function Foro() {
   const [solo, setSolo] = useState<"todas" | "resueltas" | "abiertas" | "sinresponder">("todas");
   const [orden, setOrden] = useState<"recientes" | "votos">("recientes");
   const [pubs, setPubs] = useState<Publicacion[] | null>(null);
+  const [deQuienSigo, setDeQuienSigo] = useState(false);
+  const { usuario } = useSesion();
 
   useEffect(() => {
     let cancelado = false;
     (async () => {
       setPubs(null);
       let data: Publicacion[] | null;
+      let seguidos: string[] | null = null;
+      if (deQuienSigo && usuario) {
+        const { data: s } = await supabase.from("seguidores").select("seguido_id").eq("seguidor_id", usuario.id);
+        seguidos = (s ?? []).map((x) => x.seguido_id as string);
+        if (!seguidos.length) {
+          if (!cancelado) setPubs([]);
+          return;
+        }
+      }
       if (busqueda) {
         const palabras = busqueda.trim().split(/\s+/).join(" or ");
         const r = await supabase.rpc("buscar_casos", { consulta: palabras, area_filtro: area || null, limite: 50 });
         data = r.data as Publicacion[] | null;
         if (solo !== "todas") data = (data ?? []).filter((p) => (solo === "sinresponder" ? !p.resuelto && !p.num_comentarios : p.resuelto === (solo === "resueltas")));
+        if (seguidos) data = (data ?? []).filter((p) => p.autor_id && seguidos!.includes(p.autor_id));
       } else {
         let query = supabase.from("publicaciones_vista").select("*").limit(60);
         if (area) query = query.eq("area", area);
+        if (seguidos) query = query.in("autor_id", seguidos);
         if (solo === "sinresponder") query = query.eq("resuelto", false).eq("num_comentarios", 0);
         else if (solo !== "todas") query = query.eq("resuelto", solo === "resueltas");
         query = orden === "votos" ? query.order("votos", { ascending: false }) : query.order("created_at", { ascending: false });
@@ -37,7 +51,7 @@ export default function Foro() {
     return () => {
       cancelado = true;
     };
-  }, [busqueda, area, solo, orden]);
+  }, [busqueda, area, solo, orden, deQuienSigo, usuario]);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
@@ -80,6 +94,12 @@ export default function Foro() {
           <option value="abiertas">Sin resolver</option>
           <option value="sinresponder">Sin responder (ayuda a alguien)</option>
         </select>
+        {usuario && (
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={deQuienSigo} onChange={(e) => setDeQuienSigo(e.target.checked)} className="accent-[var(--acento)]" />
+            Solo de personas que sigo
+          </label>
+        )}
         {!busqueda && (
           <select value={orden} onChange={(e) => setOrden(e.target.value as typeof orden)} className="campo w-auto py-1.5">
             <option value="recientes">Más recientes</option>
