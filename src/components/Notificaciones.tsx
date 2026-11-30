@@ -110,7 +110,7 @@ export function Notificaciones() {
       >
         <Bell className="h-5 w-5" />
         {sinLeer > 0 && (
-          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-acento px-1 text-[10px] font-semibold text-white">
+          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-acento-boton px-1 text-[10px] font-semibold text-white">
             {sinLeer > 9 ? "9+" : sinLeer}
           </span>
         )}

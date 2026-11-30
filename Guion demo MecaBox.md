@@ -9,7 +9,7 @@
 ---
 
 ## 1. Presentación (30 s) — Página de inicio
-> "Mi proyecto empezó como MecaLab, un simulador de un brazo robótico. Al avanzar me di cuenta de que no respondía a lo que pide la materia ni a una necesidad real, así que lo redirigí a **MecaBox, la caja de herramientas de la mecatrónica**: una plataforma pública que combina un **sistema experto**, un **foro de casos resueltos** y una sección de **estudio**. La idea central es: **la IA percibe, el sistema experto decide**."
+> "Mi proyecto empezó como MecaLab, un simulador de un brazo robótico. Al avanzar me di cuenta de que no respondía a lo que pide la materia ni a una necesidad real, así que lo redirigí a **MecaBox**, cuyo lema es **"Abre la caja, encuentra la solución"**: una plataforma pública que combina un **sistema experto**, un **foro de casos resueltos** y una sección de **estudio**. La idea central es: **la IA percibe, el sistema experto decide**."
 
 Señalar los números: 56 reglas, 41 diagnósticos, 56 materias con programa.
 

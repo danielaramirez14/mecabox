@@ -241,7 +241,7 @@ export default function Estudio() {
           <button
             key={s}
             onClick={() => { setSemestre(s); setClave(null); setMarcados([]); }}
-            className={`flex-1 rounded-md px-3 py-1.5 ${semestre === s ? "bg-acento text-white" : "text-tinta-suave hover:bg-superficie-2"}`}
+            className={`flex-1 rounded-md px-3 py-1.5 ${semestre === s ? "bg-acento-boton text-white" : "text-tinta-suave hover:bg-superficie-2"}`}
           >
             {s}°
           </button>
