@@ -18,7 +18,7 @@ const PASOS = [
   {
     icono: MessagesSquare,
     titulo: "Foro de casos",
-    texto: "Pregunta, responde y comparte lo que te funcionó. Puedes publicar con tu nombre o de forma anónima, y marcar la respuesta que resolvió tu caso.",
+    texto: "Pregunta, responde y comparte lo que te funcionó. Puedes publicar con tu usuario o de forma anónima, y marcar la respuesta que resolvió tu caso.",
     href: "/foro",
     boton: "Ir al foro",
   },

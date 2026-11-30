@@ -13,7 +13,7 @@ export default function Privacidad() {
       </p>
       <h2>Datos que se recopilan</h2>
       <ul>
-        <li><strong>Cuenta:</strong> correo electrónico y nombre visible. Si entras con Google, se reciben tu nombre, correo y foto de perfil de Google.</li>
+        <li><strong>Cuenta:</strong> correo electrónico, nombre de usuario y, si lo escribes, tu nombre. Si entras con Google, se reciben tu nombre, correo y foto de perfil de Google.</li>
         <li><strong>Perfil (opcional):</strong> foto, rol, institución, carrera, semestre y descripción, solo si tú los llenas.</li>
         <li><strong>Contenido:</strong> publicaciones, respuestas, fotos que subas y tu progreso de estudio.</li>
         <li><strong>Consultas al asistente:</strong> el texto y las fotos que envías se procesan con Google Gemini para generar la respuesta. No se guardan en MecaBox salvo que decidas publicarlas en el foro.</li>
@@ -21,7 +21,7 @@ export default function Privacidad() {
       <h2>Para qué se usan</h2>
       <ul>
         <li>Permitirte iniciar sesión, publicar, responder y guardar tu progreso.</li>
-        <li>Mostrar tu nombre y foto en lo que publiques, excepto cuando eliges publicar de forma anónima: en ese caso nadie puede ver quién lo publicó.</li>
+        <li>Mostrar tu usuario y foto en lo que publiques, excepto cuando eliges publicar de forma anónima: en ese caso nadie puede ver quién lo publicó.</li>
         <li>Enviarte correos de la cuenta (confirmación, recuperar contraseña, bienvenida, confirmación de cuenta eliminada) y avisos de actividad: respuestas, soluciones y nuevos seguidores. Los avisos se pueden desactivar en Mi cuenta o con el enlace al final de cada correo.</li>
         <li>Limitar el número de consultas por persona para que el servicio siga siendo gratuito.</li>
       </ul>

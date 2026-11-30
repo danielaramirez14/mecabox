@@ -39,7 +39,7 @@ export function useSesion() {
     usuario: sesion?.user ?? null,
     cargando,
     perfil,
-    nombre: perfil?.nombre ?? (sesion ? sesion.user.email?.split("@")[0] ?? null : null),
+    nombre: perfil?.usuario ?? (sesion ? sesion.user.email?.split("@")[0] ?? null : null),
     recargarPerfil,
   };
 }

@@ -78,7 +78,7 @@ export default function NuevaPublicacion() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
         <h1 className="text-xl font-semibold">Necesitas una cuenta para publicar</h1>
-        <p className="mt-2 text-tinta-suave">Es gratis. Tu borrador se guarda mientras entras. Puedes publicar de forma anónima: nadie verá tu nombre.</p>
+        <p className="mt-2 text-tinta-suave">Es gratis. Tu borrador se guarda mientras entras. Puedes publicar de forma anónima: nadie verá tu usuario.</p>
         <Link href="/cuenta?volver=/foro/nueva" className="btn-primario mt-6">
           Iniciar sesión o crear cuenta
         </Link>
@@ -110,7 +110,7 @@ export default function NuevaPublicacion() {
             <Avatar url={perfil?.avatar_url} nombre={nombre} tam={32} />
             <span>
               <span className="block font-medium">Publicar como {nombre}</span>
-              <span className="text-xs text-tinta-suave">Tu nombre y foto serán visibles</span>
+              <span className="text-xs text-tinta-suave">Tu usuario y foto serán visibles</span>
             </span>
           </button>
           <button

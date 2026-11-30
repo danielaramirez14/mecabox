@@ -18,20 +18,20 @@ export default function PerfilPublico() {
   const [stats, setStats] = useState({ respuestas: 0, soluciones: 0, seguidores: 0, siguiendo: 0 });
   const [loSigo, setLoSigo] = useState(false);
   const [ocupado, setOcupado] = useState(false);
-  const [lista, setLista] = useState<{ titulo: string; personas: { id: string; nombre: string; avatar_url: string | null; rol: string | null }[] } | null>(null);
+  const [lista, setLista] = useState<{ titulo: string; personas: { id: string; usuario: string; avatar_url: string | null; rol: string | null }[] } | null>(null);
 
   async function verLista(tipo: "seguidores" | "siguiendo") {
     const { data } =
       tipo === "seguidores"
-        ? await supabase.from("seguidores").select("perfil:perfiles!seguidores_seguidor_id_fkey(id, nombre, avatar_url, rol)").eq("seguido_id", id).order("created_at", { ascending: false })
-        : await supabase.from("seguidores").select("perfil:perfiles!seguidores_seguido_id_fkey(id, nombre, avatar_url, rol)").eq("seguidor_id", id).order("created_at", { ascending: false });
-    const personas = ((data ?? []) as unknown as { perfil: { id: string; nombre: string; avatar_url: string | null; rol: string | null } }[]).map((x) => x.perfil).filter(Boolean);
+        ? await supabase.from("seguidores").select("perfil:perfiles!seguidores_seguidor_id_fkey(id, usuario, avatar_url, rol)").eq("seguido_id", id).order("created_at", { ascending: false })
+        : await supabase.from("seguidores").select("perfil:perfiles!seguidores_seguido_id_fkey(id, usuario, avatar_url, rol)").eq("seguidor_id", id).order("created_at", { ascending: false });
+    const personas = ((data ?? []) as unknown as { perfil: { id: string; usuario: string; avatar_url: string | null; rol: string | null } }[]).map((x) => x.perfil).filter(Boolean);
     setLista({ titulo: tipo === "seguidores" ? "Seguidores" : "Siguiendo", personas });
   }
 
   const cargar = useCallback(async () => {
     const [p, pu, re, so, sg, si] = await Promise.all([
-      supabase.from("perfiles").select("id, nombre, avatar_url, rol, institucion, carrera, semestre, bio").eq("id", id).maybeSingle(),
+      supabase.from("perfiles").select("id, nombre, usuario, avatar_url, rol, institucion, carrera, semestre, bio").eq("id", id).maybeSingle(),
       supabase.from("publicaciones_vista").select("*").eq("autor_id", id).order("created_at", { ascending: false }).limit(30),
       supabase.from("comentarios_vista").select("id", { count: "exact", head: true }).eq("autor_id", id),
       supabase.from("comentarios_vista").select("id", { count: "exact", head: true }).eq("autor_id", id).eq("es_solucion", true),
@@ -83,11 +83,12 @@ export default function PerfilPublico() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <section className="tarjeta flex flex-col gap-5 p-6 sm:flex-row sm:items-start">
-        <Avatar url={perfil.avatar_url} nombre={perfil.nombre} tam={88} />
+        <Avatar url={perfil.avatar_url} nombre={perfil.usuario} tam={88} />
         <div className="flex-1">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight">{perfil.nombre}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">{perfil.usuario}</h1>
+              {perfil.nombre && <p className="font-medium">{perfil.nombre}</p>}
               {detalles.length > 0 && <p className="text-sm text-tinta-suave">{detalles.join(" · ")}</p>}
             </div>
             {esYo ? (
@@ -137,9 +138,9 @@ export default function PerfilPublico() {
               {lista.personas.map((x) => (
                 <li key={x.id}>
                   <Link href={`/perfil/${x.id}`} onClick={() => setLista(null)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-superficie-2">
-                    <Avatar url={x.avatar_url} nombre={x.nombre} tam={34} />
+                    <Avatar url={x.avatar_url} nombre={x.usuario} tam={34} />
                     <span>
-                      <span className="block text-sm font-medium">{x.nombre}</span>
+                      <span className="block text-sm font-medium">{x.usuario}</span>
                       {x.rol && <span className="text-xs text-tinta-suave">{x.rol}</span>}
                     </span>
                   </Link>
@@ -160,7 +161,7 @@ export default function PerfilPublico() {
           )}
         </h2>
         {pubs.length === 0 ? (
-          <p className="tarjeta p-5 text-sm text-tinta-suave">Todavía no hay publicaciones con su nombre.</p>
+          <p className="tarjeta p-5 text-sm text-tinta-suave">Todavía no hay publicaciones con su usuario.</p>
         ) : (
           <div className="space-y-3">
             {pubs.map((p) => (

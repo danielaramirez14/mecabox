@@ -32,6 +32,10 @@ export async function revisarContenido(texto: string, fotos: { mimeType: string;
 /** Convierte errores de la base de datos en mensajes entendibles. */
 export function mensajeError(e: unknown): string {
   const m = (e as { message?: string })?.message ?? String(e);
+  const espera = m.match(/MECABOX_USUARIO_ESPERA:([\d/]+)/);
+  if (espera) return `Solo puedes cambiar tu usuario una vez cada 2 semanas. Podrás cambiarlo de nuevo el ${espera[1]}.`;
+  if (m.includes("MECABOX_USUARIO_OCUPADO")) return "Ese usuario ya está en uso o no está disponible.";
+  if (m.includes("perfiles_usuario")) return "Ese usuario ya está en uso o no es válido.";
   if (m.includes("MECABOX_INAPROPIADO")) return "El texto contiene lenguaje inapropiado. Revísalo y vuelve a intentarlo.";
   return m;
 }
@@ -50,7 +54,9 @@ export async function subirImagenes(usuarioId: string, archivos: Blob[], prefijo
 
 export interface Perfil {
   id: string;
-  nombre: string;
+  nombre: string | null;
+  usuario: string;
+  usuario_cambiado_at: string | null;
   avatar_url: string | null;
   rol: string | null;
   institucion: string | null;
