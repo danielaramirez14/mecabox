@@ -98,7 +98,7 @@ function html(c: Contenido, token?: string | null) {
   return `<!doctype html><html lang="es"><body style="margin:0;background:#f8f7f4;font-family:Segoe UI,Arial,sans-serif;color:#23262b">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f7f4;padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #e4e2dc;border-radius:12px">
-<tr><td style="padding:22px 28px;border-bottom:1px solid #e4e2dc"><img src="${SITIO}/logo-mecabox.png" alt="MecaBox" height="28" style="display:block;height:28px"></td></tr>
+<tr><td style="padding:14px 20px;border-bottom:1px solid #e4e2dc"><img src="${SITIO}/logo-correo.png" alt="MecaBox" width="162" height="36" style="display:block;width:162px;height:36px"></td></tr>
 <tr><td style="padding:26px 28px 22px;font-size:15px">
 <h1 style="margin:0 0 16px;font-size:20px">${esc(c.titulo)}</h1>${parrafos}${boton}
 </td></tr></table>
@@ -131,6 +131,7 @@ export async function enviarCorreo(para: string, tipo: string, datos: DatosCorre
   await transporte.sendMail({
     from: { name: "MecaBox", address: usuario },
     to: para,
+    replyTo: { name: "Soporte MecaBox", address: "mecabox-soporte@googlegroups.com" },
     subject: c.asunto,
     html: html(c, datos.token),
     text: texto(c, datos.token),
