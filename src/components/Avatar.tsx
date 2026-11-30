@@ -28,10 +28,10 @@ export function GaleriaFotos({ urls, alto = "h-28" }: { urls?: string[] | null; 
   if (!urls?.length) return null;
   return (
     <div className="mt-3 flex flex-wrap gap-2">
-      {urls.map((u) => (
-        <a key={u} href={u} target="_blank" rel="noreferrer">
+      {urls.map((u, i) => (
+        <a key={u} href={u} target="_blank" rel="noreferrer" aria-label={`Abrir foto ${i + 1} de ${urls.length} en tamaño completo`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={u} alt="" className={`${alto} rounded-lg border border-borde object-cover transition-opacity hover:opacity-90`} />
+          <img src={u} alt={`Foto ${i + 1} adjunta`} className={`${alto} rounded-lg border border-borde object-cover transition-opacity hover:opacity-90`} />
         </a>
       ))}
     </div>

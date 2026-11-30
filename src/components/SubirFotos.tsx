@@ -45,7 +45,7 @@ export function SubirFotos({ fotos, onChange, max = 3 }: { fotos: Foto[]; onChan
       {fotos.map((f, i) => (
         <div key={i} className="relative h-16 w-16 overflow-hidden rounded-lg border border-borde">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={f.vista} alt="" className="h-full w-full object-cover" />
+          <img src={f.vista} alt={`Vista previa de la foto ${i + 1}`} className="h-full w-full object-cover" />
           <button
             type="button"
             onClick={() => onChange(fotos.filter((_, j) => j !== i))}

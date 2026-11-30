@@ -294,7 +294,7 @@ export function Asistente() {
               <div className="mt-3 flex gap-2">
                 {fotos.map((f, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={i} src={f.vista} alt="" className="h-14 w-14 rounded-md border border-borde object-cover" />
+                  <img key={i} src={f.vista} alt={`Foto ${i + 1} de tu problema`} className="h-14 w-14 rounded-md border border-borde object-cover" />
                 ))}
               </div>
             )}
