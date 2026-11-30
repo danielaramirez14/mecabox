@@ -400,7 +400,7 @@ function EditarPerfil({ perfil }: { perfil: Perfil }) {
         </label>
         <label className="text-sm">
           <span className="mb-1 block text-tinta-suave">Institución o empresa (opcional)</span>
-          <input value={f.institucion} onChange={cambiar("institucion")} className="campo" maxLength={80} placeholder="Ej. CUCSur" />
+          <input value={f.institucion} onChange={cambiar("institucion")} className="campo" maxLength={80} placeholder="Ej. CUCostaSur" />
         </label>
         <label className="text-sm">
           <span className="mb-1 block text-tinta-suave">Carrera o área (opcional)</span>

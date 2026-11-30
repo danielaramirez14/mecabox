@@ -48,7 +48,7 @@ const INSTRUCCIONES: Record<Modo, string> = {
   problemas:
     "Genera 3 problemas de dificultad creciente con datos numéricos realistas. Para cada uno: enunciado, solución paso a paso en Markdown (LaTeX con $...$) y la respuesta final corta.",
   experimento:
-    "Diseña un experimento o ejercicio físico que un estudiante pueda hacer en casa con materiales baratos y comunes (o con un Arduino básico). Incluye medidas de seguridad. En 'en_cucsur' indica qué laboratorio o equipo del CUCSur serviría para profundizarlo, SOLO de la lista del contexto.",
+    "Diseña un experimento o ejercicio físico que un estudiante pueda hacer en casa con materiales baratos y comunes (o con un Arduino básico). Incluye medidas de seguridad. En 'en_cucsur' indica qué laboratorio o equipo del CUCostaSur serviría para profundizarlo, SOLO de la lista del contexto.",
   examen:
     "Genera un simulacro de examen de 6 preguntas de opción múltiple (4 opciones, 'correcta' es el índice 0–3). Mezcla conceptos y cálculo. Explicación breve de la respuesta correcta. Puedes usar LaTeX con $...$.",
   repaso:
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
   if (!ESQUEMAS[modo]) return Response.json({ error: "Modo inválido" }, { status: 400 });
   if (modo === "repaso" && !imagenes?.length) return Response.json({ error: "Sube al menos una foto de tus apuntes." }, { status: 400 });
 
-  const sistema = `Eres MecaStudy, tutor de Ingeniería Mecatrónica para estudiantes del CUCSur.
+  const sistema = `Eres MecaStudy, tutor de Ingeniería Mecatrónica para estudiantes del CUCostaSur.
 Escribe en español de México, claro y profesional, sin emojis ni frases de relleno.
 Ajusta el contenido al programa oficial de la materia cuando se indique. Sé técnicamente correcto; si algo depende de supuestos, dilo.
 Fórmulas: las que tengan fracciones, integrales, sumatorias, raíces o matrices escríbelas en bloque, en su propia línea con $$...$$. Dentro de una oración usa $...$ solo para símbolos o expresiones cortas (por ejemplo $V = IR$).

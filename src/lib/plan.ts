@@ -1,6 +1,6 @@
 import fichas from "../../datos/fichas_temarios.json";
 
-/* Plan de Ingeniería Mecatrónica CUCSur (según el horario oficial) + temarios de las fichas. */
+/* Plan de Ingeniería Mecatrónica CUCostaSur (según el horario oficial) + temarios de las fichas. */
 
 export interface Unidad {
   nombre: string;
@@ -76,6 +76,6 @@ export const EQUIPO = [
   { nombre: "Prototipos estudiantiles", uso: "Sumobots, visión artificial y proyectos con Arduino." },
 ];
 
-export const CONTEXTO_CUCSUR = `Contexto: Ingeniería Mecatrónica, CUCSur (Universidad de Guadalajara), Autlán de Navarro, Jalisco.
+export const CONTEXTO_CUCSUR = `Contexto: Ingeniería Mecatrónica, CUCostaSur (Universidad de Guadalajara), Autlán de Navarro, Jalisco.
 Laboratorios: ${LABORATORIOS.map((l) => `${l.clave} ${l.nombre}`).join("; ")}. Otros espacios: ${OTROS_ESPACIOS.join(", ")}.
 Equipo: ${EQUIPO.map((e) => `${e.nombre} (${e.uso})`).join("; ")}.`;

@@ -13,7 +13,7 @@ const ENLACES = [
   { href: "/foro", texto: "Foro" },
   { href: "/estudio", texto: "MecaStudy" },
   { href: "/conocimiento", texto: "Base de conocimiento" },
-  { href: "/cucsur", texto: "CUCSur" },
+  { href: "/cucsur", texto: "CUCostaSur" },
 ];
 
 export function Encabezado() {

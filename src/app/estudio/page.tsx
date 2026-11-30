@@ -235,6 +235,7 @@ export default function Estudio() {
       <p className="mt-1 text-tinta-suave">
         Elige una materia y marca lo que quieras repasar: todo el contenido, algunas unidades o solo ciertos temas.
       </p>
+      <p className="mt-1 text-xs text-tinta-suave">Temarios basados en la malla curricular de Ingeniería Mecatrónica del CUCostaSur, UdeG.</p>
 
       <div className="mt-6 flex flex-wrap gap-1 rounded-lg border border-borde bg-superficie p-1 text-sm">
         {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
@@ -530,7 +531,7 @@ function Vista({
           <Markdown>{e.explicacion}</Markdown>
         </div>
         <div className="rounded-lg bg-acento-suave p-3 text-sm">
-          <p className="titulo-seccion mb-1 text-acento-fuerte">Para profundizar en el CUCSur</p>
+          <p className="titulo-seccion mb-1 text-acento-fuerte">Para profundizar en el CUCostaSur</p>
           {e.en_cucsur}
         </div>
       </article>

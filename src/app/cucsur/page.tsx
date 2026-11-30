@@ -3,15 +3,16 @@ import Link from "next/link";
 import { Cpu, FlaskConical } from "lucide-react";
 import { EQUIPO, LABORATORIOS, MATERIAS, OTROS_ESPACIOS } from "@/lib/plan";
 
-export const metadata: Metadata = { title: "CUCSur" };
+export const metadata: Metadata = { title: "CUCostaSur" };
 
 export default function Cucsur() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">Ingeniería Mecatrónica en el CUCSur</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Ingeniería Mecatrónica en el CUCostaSur</h1>
       <p className="mt-1 text-tinta-suave">Centro Universitario de la Costa Sur, Universidad de Guadalajara · Autlán de Navarro, Jalisco.</p>
       <p className="mt-2 text-xs text-tinta-suave">
-        Información recopilada de fuentes públicas como referencia para estudiantes. Esta página no es oficial del CUCSur ni de la UdeG.
+        Información basada en la malla curricular de Ingeniería Mecatrónica del CUCostaSur (UdeG), recopilada de fuentes públicas. Esta página no es oficial del CUCostaSur ni de la UdeG.
+        MecaBox está abierto a todos: si eres de otra institución, el asistente, el foro y MecaStudy también te sirven.
       </p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
