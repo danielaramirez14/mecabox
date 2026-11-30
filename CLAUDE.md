@@ -1,81 +1,62 @@
 # MecaBox — Contexto del proyecto
 
-> Archivo de contexto para Claude Code. Todo lo de aquí ya fue decidido con Daniela en una conversación previa. Léelo completo antes de empezar.
+> Archivo de contexto para Claude Code. Léelo completo antes de empezar. Última actualización: 30 nov 2026.
 
 ## Quién y para qué
-- **Autora:** Daniela Elizabeth Ramírez Alvarado, Ing. Mecatrónica, CUCSur (Universidad de Guadalajara), Autlán de Navarro, Jalisco.
-- **Materia:** Sistemas Expertos — Prof. Mtro. Isao Peiro Suárez.
-- **Entrega:** proyecto final. La exposición es **mostrar el programa funcionando al público**. Fecha: **mañana (lunes 30 nov 2026) ~11:00 am**.
-- **Requisito del profe:** programa hecho con IA, que NO sea un juego; debe ser educativo o herramienta útil para la carrera/estudiantes. Meta: calificación de 100, algo grande, funcional e impactante.
-- **Avance 1 entregado** se llamaba "MecaLab" (laboratorios virtuales con brazo robótico 2 GDL, modo oscuro). La idea evolucionó a **MecaBox**.
+- **Autora:** Daniela Elizabeth Ramírez Alvarado, Ing. Mecatrónica (7.º semestre), CUCostaSur (antes CUCSur), Universidad de Guadalajara, Autlán de Navarro, Jalisco.
+- **Materia:** Sistemas Expertos — Prof. Mtro. Isao Peiro Suárez. Proyecto final expuesto el 30 nov 2026.
+- **Historia:** el Avance 1 fue "MecaLab" (simulador de brazo 2 GDL). Hubo una **redirección de ideas** a **MecaBox**.
+- **Publicada el 29 nov 2026** (su primera página web): **https://mecabox-lab.vercel.app** (respaldo: mecabox-self.vercel.app; `mecabox-cucsur` se quitó a propósito).
 
 ## Cómo trabajar con Daniela (IMPORTANTE)
-- Habla en **español**, tono cercano.
-- **Paso a paso, un paso a la vez**, y espera a que ella confirme antes de seguir. Se pierde si recibe muchas explicaciones juntas.
-- Usa Windows. No es experta en terminal/configuración: guíala con instrucciones muy concretas.
-- Cuida el uso de tokens: escribe archivos completos de una vez, evita reescrituras innecesarias.
+- Español, tono cercano. **Paso a paso**, una cosa a la vez; espera su confirmación en pasos que ella hace.
+- Usa Windows; no es experta en terminal: instrucciones muy concretas.
+- Lo que ella dice es **explicación, no texto literal** para la web: redactar textos de forma profesional.
+- Cuando dice "solo es pregunta / no lo hagas aún", **solo responder**, no implementar.
+- Antes de confirmar avisos de "destructive operations" en Supabase, **preguntarle**.
+- Nunca escribir contraseñas, claves secretas ni secretos de OAuth: ella los pega. Captchas también los hace ella.
+- Cuidar uso de tokens/contexto.
 
 ## Qué es MecaBox
-"La caja de herramientas de la mecatrónica." Plataforma web **pública** tipo **Reddit/foro + sistema experto + estudio**, para estudiantes de Mecatrónica (especialmente CUCSur) y cualquier persona con dudas de la carrera.
+Lema: **"Abre la caja, encuentra la solución."** Texto superior: "Para la comunidad de Ingeniería Mecatrónica". Descripción: "Hecho por y para la comunidad mecatrónica…". Abierta a cualquier persona (alumnos, profes, egresados, curiosos, otras instituciones).
 
-### 1. Asistente experto + foro (núcleo)
-- El usuario escribe su problema (texto + fotos opcionales) y opcionalmente la materia/área.
-- El sistema **clasifica el área** (Electrónica, Control, Mecánica, Programación, Robótica, Automatización) y lo ayuda.
-- **Antes de responder, busca en el foro** problemas parecidos ya resueltos (estilo "googleas tu duda y alguien ya la tuvo").
-- Si no existe, ofrece **publicar** el problema y su solución (editable, sin datos privados) para ayudar a otros.
-- **Sin cuenta:** puede buscar, leer y preguntar (con límite de preguntas por persona/IP para no agotar Gemini). No se guarda progreso.
-- **Con cuenta:** publicar, comentar, guardar progreso, profundizar. Se puede publicar **anónimo**.
-- Cualquier persona con cuenta puede entrar (no solo alumnos/profes).
+### Sistema experto ("La IA percibe, el sistema experto decide")
+- `src/lib/experto/base.ts`: **56 reglas** SI–ENTONCES (Electrónica 16; Control, Mecánica, Programación, Robótica, Automatización 8 c/u), 41 diagnósticos, hechos preguntables e intermedios.
+- `src/lib/experto/motor.ts`: encadenamiento hacia adelante, resolución por especificidad, factores de certeza (FC×mín; combinación c1+c2(1−c1)); IA=0.8, usuario=1.0; elige la siguiente pregunta y explica "¿por qué pregunta esto?".
+- Flujo del asistente (`src/app/asistente/Asistente.tsx`): Gemini extrae hechos → **primero casos del foro (CBR)** "¿te sirvió?" → si no, preguntas del motor → diagnóstico + panel de razonamiento → explicación redactada por IA (sin cambiar diagnóstico) → "¿Se resolvió?" → publicar caso o preguntar a la comunidad. Si ninguna regla aplica, lo dice y da orientación marcada como generativa.
 
-### 2. Componente de SISTEMA EXPERTO (lo que justifica la materia — no debe perderse)
-Diferencia clave a defender en la exposición: **"La IA percibe, el sistema experto decide."**
-- **Base de conocimiento:** reglas SI–ENTONCES explícitas por área (≈8–12 reglas por área, una área más completa como estrella de la demo; Electrónica/Arduino es buena candidata).
-- **Motor de inferencia:** encadenamiento hacia adelante; el sistema hace preguntas para obtener hechos faltantes.
-- **Módulo de explicación:** mostrar **en pantalla el razonamiento** (qué reglas se activaron, en qué orden, por qué). Es el momento "wow" de la demo.
-- **Razonamiento basado en casos (CBR):** el foro funciona como base de casos; problemas resueltos y validados se reutilizan → "un sistema experto que aprende de su comunidad".
-- **Gemini** se usa para: entender lenguaje natural, extraer hechos del texto/fotos, clasificar área y explicar en lenguaje sencillo. Las decisiones de diagnóstico vienen de las reglas.
+### Foro y comunidad
+- Publicar con nombre o **anónimo real** (autor_id oculto por permisos de columna; vistas `publicaciones_vista` / `comentarios_vista`). Fotos en problema, solución y respuestas. Votos "me sirvió" en publicaciones y respuestas (anónimos). Marcar solución. Filtros (área, estado, sin responder, personas que sigo).
+- Perfil editable (foto + datos opcionales), perfil público `/perfil/[id]`, seguir/seguidores/seguidos, **notificaciones** (campanita: respuesta, solución, me sirvió, seguidor, bienvenida; se borran si se deshace la acción), recorrido de primer uso (`src/components/Recorrido.tsx`), **eliminar cuenta** (opción B: publicaciones quedan como "Usuario eliminado", con recordatorio previo).
+- **Moderación:** filtro de palabras en BD (trigger) + revisión con IA de texto y fotos (`/api/moderar`).
+- Login con correo o **Google** (Google Cloud proyecto "MecaBox", app en producción; correo de soporte `mecabox-soporte@googlegroups.com`).
 
-### 3. MecaStudy (sección de estudio)
-- El usuario elige semestre / materia / unidad / tema.
-- Si la materia tiene programa cargado, adapta el contenido a esos temas. Si no, **pregunta al usuario qué temas se ven** (o que suba el temario/foto) y lo **guarda** para que el siguiente alumno ya lo tenga.
-- Genera: teoría paso a paso, fichas de estudio, problemas con solución, experimentos/ejercicios físicos para hacer en casa, repaso de materiales de clase subidos (fotos/apuntes), modo examen (simulacro con calificación).
+### MecaStudy
+- 60 materias con temario (`datos/fichas_temarios.json`; plan en `src/lib/plan.ts`). Selección libre con casillas: todo el contenido, unidades o temas; tema propio solo para la sesión (no se guarda como oficial). Modos: teoría, fichas, problemas, experimento en casa, simulacro, repaso de apuntes con fotos. Sesiones guardadas ("Continuar estudiando", borrar, ver todas).
+- **Seminarios** (IE128/IE129/IE130) se muestran en gris: son revisión de avances del proyecto modular; solo panel de dudas del proyecto → asistente/foro.
+- Texto: "Temarios basados en la malla curricular de Ingeniería Mecatrónica del CUCostaSur, UdeG".
 
-### 4. Contexto CUCSur (base de conocimiento local)
-- Materias por semestre, programas de materia (temas por unidad), laboratorios y equipo.
-- Equipo conocido: robot **KUKA** y robot colaborativo **UR7e** (confirmado).
-- ✅ Datos recibidos: ver `datos/cucsur.md` (plan por semestre, labs, equipo) y `datos/fichas_temarios.json` (temas por unidad). **No inventar** materias ni laboratorios.
+### Sección CUCostaSur (`/cucsur`)
+Labs E-07, E-08 (KUKA), E-09, E-12, E-13, P-13, S-2 Laboratorio 3D (nombre oficial por confirmar). Equipo: KUKA, **UR7e**, electroneumática, instrumentación (NAO se quitó: no está en uso). Visible para todos con aviso "no es sitio oficial". No mostrar claves ni créditos de materias en la UI.
 
-## Pendientes con Daniela
-- **Recordarle** que suba los programas de Plan de Negocios y materias administrativas (Liderazgo, Ética, Derecho Laboral, Formulación y Evaluación de Proyectos, Taller de Lectura y Redacción, Seminarios) para agregarlos a `datos/fichas_temarios.json`.
-- Inicio de sesión con Google: hacerlo después de publicar en Vercel (necesita la URL final). Apple no (cuesta). Passkeys no (Supabase no lo trae listo).
-- La página es para cualquier persona (alumnos, profes, externos): los datos de estudiante del perfil son opcionales.
+## Diseño
+- Tema claro. Colores en `src/app/globals.css`: naranja del logo `#e87a00`; botones con texto blanco usan `--acento-boton #b35e00` (contraste 4.65). Para revertir: `--acento-boton: var(--acento)`.
+- Logo de Daniela (Canva) en `public/logo-mecabox.png` + cajita naranja; ícono de pestaña `src/app/icon.png`; imagen para compartir `src/app/opengraph-image.png`.
+- Sin emojis ni estética "hecha por IA". Fórmulas: KaTeX; la IA pone fórmulas largas en `$$…$$`; `src/lib/gemini.ts` protege `\t \f \b` del LaTeX al parsear JSON.
 
-## Diseño visual (pedido de Daniela)
-- **Tema claro** (Daniela NO quiere colores oscuros). Basado en el logo IMECA: naranja y blanco.
-- Fondo blanco/hueso, texto gris carbón, naranja solo como acento (botones principales, enlaces, detalles), no en superficies grandes. Sin neón ni degradados llamativos.
-- Todos los colores como variables en un solo lugar (`src/app/globals.css`) para poder cambiarlos fácil después.
-- Que no se vea "hecho por IA": sin emojis, sin brillos, sin frases tipo "✨ potenciado por IA". Iconos de línea discretos.
+## Stack y cuentas
+- Next.js 16 (App Router, sin cacheComponents) + TypeScript + Tailwind v4. Páginas casi todas cliente; Supabase desde el navegador con RLS.
+- **Gemini:** clave `AQ.` solo en servidor (`GEMINI_API_KEY` en `.env.local` y Vercel), endpoint nativo con header `x-goog-api-key`. Modelos lite (`gemini-3.5-flash-lite`, respaldo `gemini-3.1-flash-lite`) porque responden en 1–3 s. Límite de uso por IP/usuario en `src/lib/limite.ts`.
+- **Supabase** `xkxacxxxatuvmqgepygg` (URL y publishable key en `.env.local`). SQL aplicado en orden: `supabase/esquema.sql`, `sembrar.sql`, `cambios_1.sql` … `cambios_9.sql` (todos ya ejecutados). Para correr SQL nuevo: abrir SQL Editor en el panel del navegador y usar `window.monaco.editor.getModels()[0].setValue(...)`.
+- **GitHub** `danielaramirez14/mecabox` (privado) → **Vercel** proyecto `mecabox` (team danielaramirez), despliegue automático con `git push`.
+- Todo gratis. `*.docx` y `*.pdf` están en `.gitignore` (reporte con datos personales).
 
-## Stack y cuentas (ya decidido)
-- **Framework:** Next.js (App Router) + TypeScript + Tailwind. Diseño claro y profesional (ver "Diseño visual").
-- **Hosting:** Vercel (gratis), conectado al repo de GitHub → deploy automático. *(Pendiente crear cuenta.)*
-- **GitHub:** usuario `danielaramirez14`. Repo sugerido: `mecabox`.
-- **Base de datos + auth + storage de fotos:** Supabase (plan Free), proyecto `mecabox`, región Americas, Data API y RLS automáticos activados.
-  - Página publicada: https://mecabox-lab.vercel.app (también mecabox-self.vercel.app). Ya no usar mecabox-cucsur.
-  - `NEXT_PUBLIC_SUPABASE_URL=https://xkxacxxxatuvmqgepygg.supabase.co`
-  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_t2C6UbALT83_TZMt-oYCKQ_Hcbild2U`
-  - La contraseña de la base de datos la tiene Daniela guardada (no está aquí).
-- **IA dentro de la página:** **Google Gemini (gratis)**. Daniela ya tiene la clave.
-  - ⚠️ La clave es del **formato nuevo que empieza con `AQ.`** (no `AIza`). Usar el endpoint nativo `generativelanguage.googleapis.com` enviando la clave en el header `x-goog-api-key` (o el SDK oficial `@google/genai`). **No** usar el endpoint compatible con OpenAI (rechaza claves `AQ.`).
-  - La clave va **solo** como variable de entorno del servidor (`GEMINI_API_KEY`) en `.env.local` y en Vercel. **Nunca** en el código ni en GitHub. Llamadas a Gemini siempre desde rutas del servidor (API routes).
-- Todo debe ser **gratis** para Daniela.
+## Entregables hechos
+- `Reporte Final MecaBox.docx/.pdf` (8 páginas, formato del Avance 1; script generador en el scratchpad de la sesión, no en el repo) y `Guion demo MecaBox.md`.
 
-## Estado y siguientes pasos
-1. ✅ Clave de Gemini creada.
-2. ✅ Cuenta GitHub (`danielaramirez14`).
-3. ✅ Proyecto Supabase creado (datos arriba).
-4. ⏳ Instalar Git en Windows y abrir Claude Code (pestaña "Code" de la app de escritorio de Claude) en una carpeta `MecaBox`.
-5. ⏳ Daniela envía datos de CUCSur (materias, programas, labs) en un solo mensaje.
-6. ⏳ Construir la página completa, crear tablas/políticas en Supabase, probar.
-7. ⏳ Crear cuenta de Vercel, conectar repo, poner variables de entorno, publicar.
-8. ⏳ Revisar reglas con Daniela, sembrar el foro con algunos problemas reales resueltos, preparar la demo en vivo (un caso donde se vea el razonamiento del sistema experto).
+## Pendientes (después de la expo)
+- **Correos:** recomendado empezar con un Gmail dedicado + contraseña de aplicación (Daniela la pega en Vercel); luego Resend con dominio propio. Bienvenida, avisos con enlace para desactivarlos + interruptor en perfil, correo al eliminar cuenta, y botón **"¿Olvidaste tu contraseña?"** (aún no existe).
+- **Programas faltantes:** Plan de Negocios II, Derecho Laboral, Seminario III (8.º, Daniela aún no los tiene), Taller de Lectura y Redacción, Ética, Seminario I; versiones completas de Precálculo, Cálculo Diferencial e Integral.
+- Página 404 en español, sitemap/robots.txt, títulos de Foro/MecaStudy/Mi cuenta, alt text en fotos, analíticas de Vercel.
+- Dominio propio (GitHub Student Pack da uno gratis 1 año). Validar/ampliar reglas con profesores.
+- Probar con una segunda cuenta: notificaciones, seguir, eliminar cuenta.
