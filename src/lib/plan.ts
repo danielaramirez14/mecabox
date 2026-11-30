@@ -1,6 +1,6 @@
 import fichas from "../../datos/fichas_temarios.json";
 
-/* Plan de Ingeniería Mecatrónica CUCSur (horario oficial 2026-A) + temarios de las fichas. */
+/* Plan de Ingeniería Mecatrónica CUCSur (según el horario oficial) + temarios de las fichas. */
 
 export interface Unidad {
   nombre: string;
@@ -63,14 +63,14 @@ export const LABORATORIOS = [
   { clave: "E-12", nombre: "Laboratorio CAD-CAM" },
   { clave: "E-13", nombre: "Laboratorio de Adquisición de Datos" },
   { clave: "P-13", nombre: "Laboratorio de Redes" },
+  { clave: "S-2", nombre: "Laboratorio 3D (impresión 3D y prototipado)" },
 ];
 
-export const OTROS_ESPACIOS = ["Física", "Hidráulica", "Ensaye de Materiales", "Torno y Soldadura", "Mecánica Automotriz", "Impresión 3D y CAD/CAM"];
+export const OTROS_ESPACIOS = ["Física", "Hidráulica", "Ensaye de Materiales", "Torno y Soldadura", "Mecánica Automotriz"];
 
 export const EQUIPO = [
   { nombre: "Brazos robóticos KUKA", uso: "Programación, control y calibración en Robótica Industrial." },
   { nombre: "Robot colaborativo UR7e (Universal Robots)", uso: "Programación y robótica colaborativa." },
-  { nombre: "Robot humanoide NAO", uso: "Robótica social y competencias." },
   { nombre: "Electroneumática", uso: "Unidades FRL, cilindros de simple y doble efecto, electroválvulas, sensores inductivos, capacitivos y ópticos, relevadores y PLC." },
   { nombre: "Instrumentación", uso: "LabVIEW, Python, osciloscopios y generadores de señales." },
   { nombre: "Prototipos estudiantiles", uso: "Sumobots, visión artificial y proyectos con Arduino." },

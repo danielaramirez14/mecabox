@@ -1,6 +1,6 @@
 # Datos CUCSur — Ingeniería Mecatrónica
 
-Fuente: Horarios Mecatrónica 2026-A (PDF oficial), documento de laboratorios y fichas encontradas.
+Fuente: horario oficial de Mecatrónica, documento de laboratorios y fichas encontradas.
 No inventar materias ni laboratorios fuera de esta lista.
 
 ## Plan por semestre (clave — materia — créditos)
@@ -94,6 +94,7 @@ No inventar materias ni laboratorios fuera de esta lista.
 - E-12 Laboratorio CAD-CAM
 - E-13 Laboratorio de Adquisición de Datos
 - P-13 Laboratorio de Redes (edificio P)
+- S-2 Laboratorio 3D (impresión 3D y prototipado; nombre oficial por confirmar)
 - B-01 Salón de cómputo (edificio B); C-xx Centro de Cómputo; T-xx salones edificio T
 
 ## Otros laboratorios y talleres (documento de Daniela)
@@ -103,7 +104,6 @@ No inventar materias ni laboratorios fuera de esta lista.
 ## Equipo
 - Brazos robóticos KUKA (programación, control, calibración) — Robótica Industrial.
 - Robot colaborativo Universal Robots **UR7e** (programación y robótica colaborativa).
-- Robot humanoide NAO.
 - Prototipos estudiantiles: sumobots, visión artificial, Arduino.
 - Instrumentación/software: LabVIEW, Python, osciloscopios, generadores de señales.
 - Electroneumática: FRL, cilindros simple/doble efecto, electroválvulas, sensores inductivos/capacitivos/ópticos, relevadores y PLC; simulación antes del montaje.

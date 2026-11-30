@@ -59,13 +59,14 @@ export async function POST(req: Request) {
   const limite = await revisarLimite(req);
   if (!limite.ok) return Response.json({ error: limite.mensaje }, { status: 429 });
 
-  const { materia, unidad, tema, modo, imagenes, temasUnidad } = (await req.json()) as {
+  const { materia, unidad, tema, modo, imagenes, temasUnidad, alcance = "tema" } = (await req.json()) as {
     materia: string;
     unidad?: string;
     tema: string;
     modo: Modo;
     imagenes?: Imagen[];
     temasUnidad?: string[];
+    alcance?: "materia" | "unidad" | "tema";
   };
   if (!ESQUEMAS[modo]) return Response.json({ error: "Modo inválido" }, { status: 400 });
   if (modo === "repaso" && !imagenes?.length) return Response.json({ error: "Sube al menos una foto de tus apuntes." }, { status: 400 });
@@ -73,12 +74,22 @@ export async function POST(req: Request) {
   const sistema = `Eres MecaStudy, tutor de Ingeniería Mecatrónica para estudiantes del CUCSur.
 Escribe en español de México, claro y profesional, sin emojis ni frases de relleno.
 Ajusta el contenido al programa oficial de la materia cuando se indique. Sé técnicamente correcto; si algo depende de supuestos, dilo.
+Fórmulas: las que tengan fracciones, integrales, sumatorias, raíces o matrices escríbelas en bloque, en su propia línea con $$...$$. Dentro de una oración usa $...$ solo para símbolos o expresiones cortas (por ejemplo $V = IR$).
 ${CONTEXTO_CUCSUR}`;
 
-  const texto = `Materia: ${materia}
-${unidad ? `Unidad: ${unidad}` : ""}
+  const enfoque =
+    alcance === "materia"
+      ? `Alcance: TODA LA MATERIA. Unidades del programa: ${temasUnidad?.join("; ")}.
+Haz un repaso integral que recorra las unidades en orden, destacando las ideas y fórmulas más importantes de cada una (no profundices en un solo tema). Reparte preguntas, fichas o problemas entre varias unidades.`
+      : alcance === "unidad"
+        ? `Alcance: UNIDAD COMPLETA "${unidad}". Temas de la unidad: ${temasUnidad?.length ? temasUnidad.join("; ") : "(no detallados en el programa)"}.
+Cubre la unidad de forma integrada, pasando por sus temas principales y cómo se relacionan.`
+        : `Unidad: ${unidad ?? ""}
 Tema: ${tema}
-${temasUnidad?.length ? `Temas de esa unidad según el programa: ${temasUnidad.join("; ")}` : ""}
+${temasUnidad?.length ? `Temas de esa unidad según el programa (contexto): ${temasUnidad.join("; ")}` : ""}`;
+
+  const texto = `Materia: ${materia}
+${enfoque}
 
 Tarea: ${INSTRUCCIONES[modo]}`;
 

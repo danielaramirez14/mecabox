@@ -10,6 +10,9 @@ export default function Cucsur() {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-2xl font-semibold tracking-tight">Ingeniería Mecatrónica en el CUCSur</h1>
       <p className="mt-1 text-tinta-suave">Centro Universitario de la Costa Sur, Universidad de Guadalajara · Autlán de Navarro, Jalisco.</p>
+      <p className="mt-2 text-xs text-tinta-suave">
+        Información recopilada de fuentes públicas como referencia para estudiantes. Esta página no es oficial del CUCSur ni de la UdeG.
+      </p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <section className="tarjeta p-5">
@@ -45,7 +48,7 @@ export default function Cucsur() {
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold">Plan de estudios</h2>
-        <p className="text-sm text-tinta-suave">Según el horario oficial 2026-A. Las materias con programa se pueden estudiar en MecaStudy.</p>
+        <p className="text-sm text-tinta-suave">Las materias con programa se pueden estudiar en MecaStudy.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
             <div key={s} className="tarjeta p-4">

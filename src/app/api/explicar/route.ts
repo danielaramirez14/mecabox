@@ -25,7 +25,7 @@ Explica en español, claro y cercano pero profesional, sin emojis:
 - Por qué ocurre (concepto técnico breve).
 - Pasos concretos para resolverlo (basados en la solución dada).
 - Cómo verificar que quedó resuelto.
-Usa Markdown con encabezados cortos (###) y listas. Fórmulas en LaTeX con $...$. Máximo ~250 palabras.
+Usa Markdown con encabezados cortos (###) y listas. Fórmulas en LaTeX: las que tengan fracciones o raíces en su propia línea con $$...$$; dentro del texto solo expresiones cortas con $...$. Máximo ~250 palabras.
 No inventes datos sobre el CUCSur (frecuencia de fallas, equipos, prácticas). Menciona un laboratorio solo si es útil y está en la lista.
 ${CONTEXTO_CUCSUR}`
       : `Eres un asesor de Ingeniería Mecatrónica para estudiantes del CUCSur. La base de reglas no cubrió este caso.

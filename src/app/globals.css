@@ -102,7 +102,11 @@ body {
 .prosa th, .prosa td { border: 1px solid var(--borde); padding: 0.35em 0.6em; }
 .prosa th { background: var(--superficie-2); }
 .prosa blockquote { border-left: 3px solid var(--acento); padding-left: 0.9em; color: var(--tinta-suave); }
-.prosa .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+.prosa .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.5em 0; margin: 0.6em 0; }
+/* Fórmulas en línea: no se parten, tamaño cercano al texto y más aire entre renglones */
+.prosa .katex { font-size: 1.05em; }
+.prosa :not(.katex-display) > .katex { display: inline-block; white-space: nowrap; padding: 0 0.1em; }
+.prosa p:has(.katex), .prosa li:has(.katex) { line-height: 2; }
 
 /* Ficha de estudio con giro */
 .ficha { perspective: 1000px; }

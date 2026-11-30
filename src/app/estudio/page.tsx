@@ -32,7 +32,7 @@ export default function Estudio() {
   const [semestre, setSemestre] = useState(5);
   const [clave, setClave] = useState<string | null>(null);
   const [unidadAbierta, setUnidadAbierta] = useState<number | null>(0);
-  const [sel, setSel] = useState<{ unidad: string; tema: string; temasUnidad: string[] } | null>(null);
+  const [sel, setSel] = useState<{ alcance: "materia" | "unidad" | "tema"; unidad: string; tema: string; temasUnidad: string[] } | null>(null);
   const [modo, setModo] = useState<Modo>("teoria");
   const [cache, setCache] = useState<Record<string, Resultado>>({});
   const [cargando, setCargando] = useState(false);
@@ -62,7 +62,8 @@ export default function Estudio() {
     return us;
   }, [materia, aportados]);
 
-  const llave = sel && materia ? `${materia.clave}|${sel.tema}|${modo}` : "";
+  const llave = sel && materia ? `${materia.clave}|${sel.alcance}|${sel.unidad}|${sel.tema}|${modo}` : "";
+  const etiquetaTema = !sel ? "" : sel.alcance === "materia" ? "Toda la materia" : sel.alcance === "unidad" ? `${sel.unidad} (completa)` : sel.tema;
   const resultado = cache[llave];
 
   async function generar() {
@@ -74,13 +75,14 @@ export default function Estudio() {
         materia: materia.nombre,
         unidad: sel.unidad,
         tema: sel.tema,
+        alcance: sel.alcance,
         modo,
         temasUnidad: sel.temasUnidad,
         imagenes: modo === "repaso" ? fotos.map((f) => ({ mimeType: f.mimeType, data: f.data })) : undefined,
       });
       setCache((c) => ({ ...c, [llave]: r }));
       if (usuario && modo !== "examen" && modo !== "repaso")
-        await supabase.from("progreso").insert({ materia: materia.nombre, tema: sel.tema, modo });
+        await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiquetaTema, modo });
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -89,7 +91,7 @@ export default function Estudio() {
   }
 
   async function guardarPuntaje(p: number) {
-    if (usuario && materia && sel) await supabase.from("progreso").insert({ materia: materia.nombre, tema: sel.tema, modo, puntaje: p });
+    if (usuario && materia && sel) await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiquetaTema, modo, puntaje: p });
   }
 
   async function aportarTema(e: React.FormEvent) {
@@ -134,7 +136,7 @@ export default function Estudio() {
               <button onClick={() => elegirMateria(m)} className="flex w-full items-start justify-between gap-2 px-3 py-2.5 text-left">
                 <span>
                   <span className="block text-sm font-medium">{m.nombre}</span>
-                  <span className="text-xs text-tinta-suave">{m.clave} · {m.creditos} créditos{!m.unidades.length && " · sin programa"}</span>
+                  {!m.unidades.length && <span className="text-xs text-tinta-suave">Sin programa cargado</span>}
                 </span>
                 <ChevronDown className={`mt-0.5 h-4 w-4 shrink-0 text-tinta-suave transition-transform ${clave === m.clave ? "rotate-180" : ""}`} />
               </button>
@@ -145,6 +147,18 @@ export default function Estudio() {
                       No tenemos el programa de esta materia. ¿Qué temas se ven? Agrégalos para que el siguiente estudiante ya los encuentre.
                     </p>
                   )}
+                  {unidades.length > 0 && (
+                    <button
+                      onClick={() =>
+                        setSel({ alcance: "materia", unidad: "Todas las unidades", tema: `Toda la materia`, temasUnidad: unidades.map((u) => u.nombre) })
+                      }
+                      className={`mb-1 w-full rounded-md border px-2 py-1.5 text-left text-xs font-medium ${
+                        sel?.alcance === "materia" ? "border-acento bg-acento-suave text-acento-fuerte" : "border-borde bg-superficie text-tinta hover:border-acento/50"
+                      }`}
+                    >
+                      Estudiar toda la materia
+                    </button>
+                  )}
                   {unidades.map((u, i) => (
                     <div key={u.nombre}>
                       <button onClick={() => setUnidadAbierta(unidadAbierta === i ? null : i)} className="flex w-full items-center justify-between gap-2 rounded px-1 py-1.5 text-left text-xs font-semibold text-tinta">
@@ -153,12 +167,22 @@ export default function Estudio() {
                       </button>
                       {unidadAbierta === i && (
                         <ul className="mb-1 ml-1 border-l border-borde">
-                          {(u.temas.length ? u.temas : [u.nombre]).map((t) => (
+                          <li>
+                            <button
+                              onClick={() => setSel({ alcance: "unidad", unidad: u.nombre, tema: u.nombre, temasUnidad: u.temas })}
+                              className={`-ml-px block w-full border-l-2 py-1 pl-2.5 pr-1 text-left text-xs font-medium ${
+                                sel?.alcance === "unidad" && sel.unidad === u.nombre ? "border-acento text-acento-fuerte" : "border-transparent text-tinta hover:text-acento-fuerte"
+                              }`}
+                            >
+                              Toda la unidad
+                            </button>
+                          </li>
+                          {u.temas.map((t) => (
                             <li key={t}>
                               <button
-                                onClick={() => setSel({ unidad: u.nombre, tema: t, temasUnidad: u.temas })}
+                                onClick={() => setSel({ alcance: "tema", unidad: u.nombre, tema: t, temasUnidad: u.temas })}
                                 className={`-ml-px block w-full border-l-2 py-1 pl-2.5 pr-1 text-left text-xs ${
-                                  sel?.tema === t ? "border-acento font-medium text-acento-fuerte" : "border-transparent text-tinta-suave hover:text-tinta"
+                                  sel?.alcance === "tema" && sel.tema === t ? "border-acento font-medium text-acento-fuerte" : "border-transparent text-tinta-suave hover:text-tinta"
                                 }`}
                               >
                                 {t}
@@ -200,8 +224,8 @@ export default function Estudio() {
           ) : (
             <div className="space-y-4">
               <div className="tarjeta p-4">
-                <p className="text-xs text-tinta-suave">{materia.nombre} · {sel.unidad}</p>
-                <h2 className="text-lg font-semibold">{sel.tema}</h2>
+                <p className="text-xs text-tinta-suave">{materia.nombre}{sel.alcance === "tema" && ` · ${sel.unidad}`}</p>
+                <h2 className="text-lg font-semibold">{etiquetaTema}</h2>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {MODOS.map((m) => (
                     <button

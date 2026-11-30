@@ -219,12 +219,7 @@ function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: 
             {mias.length === 0 ? (
               <p className="tarjeta p-4 text-sm text-tinta-suave">Todavía no has publicado.</p>
             ) : (
-              mias.map((p) => (
-                <div key={p.id} className="relative">
-                  {p.anonimo && <span className="etiqueta absolute right-3 top-3 z-10">Anónima</span>}
-                  <TarjetaPublicacion p={p} compacta />
-                </div>
-              ))
+              mias.map((p) => <TarjetaPublicacion key={p.id} p={p} compacta mostrarAnonima />)
             )}
           </div>
         </section>

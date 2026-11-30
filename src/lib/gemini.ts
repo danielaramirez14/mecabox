@@ -72,8 +72,18 @@ export async function gemini({ sistema, texto, imagenes = [], esquema, temperatu
   throw new ErrorGemini(`El servicio de IA está saturado. Intenta en un minuto. (${ultimoError})`, 503);
 }
 
+/** Protege comandos LaTeX dentro del JSON: "\times", "\frac", "\beta", "\rho", "\vec"…
+ *  sin esto, JSON.parse convierte \t, \f, \b, \r en caracteres de control y rompe las fórmulas. */
+function protegerLatex(json: string) {
+  return json
+    .replace(/(?<!\\)\\([tfbr])(?=[a-zA-Z]{2,})/g, "\\\\$1")
+    .replace(/(?<!\\)\\n(?=(eq|u\b|abla|ot|ewline|e\b|exists|i\b|leq|geq))/g, "\\\\n")
+    .replace(/(?<!\\)\\u(?![0-9a-fA-F]{4})/g, "\\\\u")
+    .replace(/(?<!\\)\\(?!["\\/bfnrtu])/g, "\\\\");
+}
+
 export async function geminiJSON<T>(op: Opciones): Promise<T> {
-  const txt = await gemini(op);
+  const txt = protegerLatex(await gemini(op));
   try {
     return JSON.parse(txt) as T;
   } catch {
