@@ -26,6 +26,7 @@ export default function Detalle() {
   const [comentarios, setComentarios] = useState<Comentario[]>([]);
   const [mia, setMia] = useState(false);
   const [vote, setVote] = useState(false);
+  const [misVotosResp, setMisVotosResp] = useState<number[]>([]);
   const [texto, setTexto] = useState("");
   const [fotos, setFotos] = useState<Foto[]>([]);
   const [anonimo, setAnonimo] = useState(false);
@@ -49,7 +50,18 @@ export default function Detalle() {
     if (!usuario) return;
     supabase.rpc("es_mia", { p_id: Number(id) }).then(({ data }) => setMia(!!data));
     supabase.from("votos").select("publicacion_id").eq("publicacion_id", id).eq("usuario_id", usuario.id).then(({ data }) => setVote(!!data?.length));
+    supabase.from("votos_comentarios").select("comentario_id").eq("usuario_id", usuario.id).then(({ data }) => setMisVotosResp((data ?? []).map((x) => x.comentario_id as number)));
   }, [usuario, id]);
+
+  async function votarRespuesta(c: Comentario) {
+    if (!usuario) return router.push(`/cuenta?volver=/foro/${id}`);
+    if (c.es_mio) return;
+    const ya = misVotosResp.includes(c.id);
+    if (ya) await supabase.from("votos_comentarios").delete().eq("comentario_id", c.id).eq("usuario_id", usuario.id);
+    else await supabase.from("votos_comentarios").insert({ comentario_id: c.id });
+    setMisVotosResp((v) => (ya ? v.filter((x) => x !== c.id) : [...v, c.id]));
+    cargar();
+  }
 
   async function votar() {
     if (!usuario) return router.push(`/cuenta?volver=/foro/${id}`);
@@ -222,6 +234,18 @@ export default function Detalle() {
               </div>
               <Markdown>{c.cuerpo}</Markdown>
               <GaleriaFotos urls={c.fotos} alto="h-24" />
+              <div className="mt-2">
+                <button
+                  onClick={() => votarRespuesta(c)}
+                  disabled={c.es_mio}
+                  title={c.es_mio ? "Es tu respuesta" : "Me sirvió esta respuesta"}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors disabled:cursor-default ${
+                    misVotosResp.includes(c.id) ? "border-acento bg-acento-suave text-acento-fuerte" : "border-borde text-tinta-suave hover:text-tinta"
+                  }`}
+                >
+                  <ThumbsUp className="h-3.5 w-3.5" /> Me sirvió · {c.votos ?? 0}
+                </button>
+              </div>
             </div>
           ))}
         </div>

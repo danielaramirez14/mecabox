@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { Avatar } from "./Avatar";
+import { Notificaciones } from "./Notificaciones";
 import { useSesion } from "./useSesion";
 
 const ENLACES = [
@@ -43,7 +44,12 @@ export function Encabezado() {
             );
           })}
         </nav>
-        <div className="ml-auto hidden md:block">
+        {usuario && (
+          <div className="ml-auto md:ml-0">
+            <Notificaciones />
+          </div>
+        )}
+        <div className={`hidden md:block ${usuario ? "" : "ml-auto"}`}>
           {usuario ? (
             <Link href="/cuenta" className="btn-secundario py-1.5 pl-1.5">
               <Avatar url={perfil?.avatar_url} nombre={nombre} tam={24} />
@@ -55,7 +61,7 @@ export function Encabezado() {
             </Link>
           )}
         </div>
-        <button className="ml-auto md:hidden" onClick={() => setAbierto(!abierto)} aria-label="Menú">
+        <button className={`md:hidden ${usuario ? "" : "ml-auto"}`} onClick={() => setAbierto(!abierto)} aria-label="Menú">
           {abierto ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>

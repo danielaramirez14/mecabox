@@ -18,6 +18,16 @@ export default function PerfilPublico() {
   const [stats, setStats] = useState({ respuestas: 0, soluciones: 0, seguidores: 0, siguiendo: 0 });
   const [loSigo, setLoSigo] = useState(false);
   const [ocupado, setOcupado] = useState(false);
+  const [lista, setLista] = useState<{ titulo: string; personas: { id: string; nombre: string; avatar_url: string | null; rol: string | null }[] } | null>(null);
+
+  async function verLista(tipo: "seguidores" | "siguiendo") {
+    const { data } =
+      tipo === "seguidores"
+        ? await supabase.from("seguidores").select("perfil:perfiles!seguidores_seguidor_id_fkey(id, nombre, avatar_url, rol)").eq("seguido_id", id).order("created_at", { ascending: false })
+        : await supabase.from("seguidores").select("perfil:perfiles!seguidores_seguido_id_fkey(id, nombre, avatar_url, rol)").eq("seguidor_id", id).order("created_at", { ascending: false });
+    const personas = ((data ?? []) as unknown as { perfil: { id: string; nombre: string; avatar_url: string | null; rol: string | null } }[]).map((x) => x.perfil).filter(Boolean);
+    setLista({ titulo: tipo === "seguidores" ? "Seguidores" : "Siguiendo", personas });
+  }
 
   const cargar = useCallback(async () => {
     const [p, pu, re, so, sg, si] = await Promise.all([
@@ -97,15 +107,48 @@ export default function PerfilPublico() {
               ["Soluciones aceptadas", stats.soluciones],
               ["Seguidores", stats.seguidores],
               ["Siguiendo", stats.siguiendo],
-            ].map(([k, v]) => (
-              <div key={k as string}>
-                <dt className="text-xs text-tinta-suave">{k}</dt>
-                <dd className="font-semibold">{v}</dd>
-              </div>
-            ))}
+            ].map(([k, v]) => {
+              const clic = k === "Seguidores" ? () => verLista("seguidores") : k === "Siguiendo" ? () => verLista("siguiendo") : null;
+              return clic ? (
+                <button key={k as string} onClick={clic} className="text-left hover:text-acento-fuerte">
+                  <dt className="text-xs text-tinta-suave underline-offset-2 hover:underline">{k}</dt>
+                  <dd className="font-semibold">{v}</dd>
+                </button>
+              ) : (
+                <div key={k as string}>
+                  <dt className="text-xs text-tinta-suave">{k}</dt>
+                  <dd className="font-semibold">{v}</dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
       </section>
+
+      {lista && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-tinta/40 p-4" onClick={() => setLista(null)}>
+          <div className="tarjeta w-full max-w-sm overflow-hidden shadow-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-borde px-4 py-3">
+              <p className="font-semibold">{lista.titulo}</p>
+              <button onClick={() => setLista(null)} className="text-sm text-tinta-suave hover:text-tinta">Cerrar</button>
+            </div>
+            <ul className="max-h-96 overflow-y-auto">
+              {lista.personas.length === 0 && <li className="px-4 py-6 text-center text-sm text-tinta-suave">Todavía no hay nadie aquí.</li>}
+              {lista.personas.map((x) => (
+                <li key={x.id}>
+                  <Link href={`/perfil/${x.id}`} onClick={() => setLista(null)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-superficie-2">
+                    <Avatar url={x.avatar_url} nombre={x.nombre} tam={34} />
+                    <span>
+                      <span className="block text-sm font-medium">{x.nombre}</span>
+                      {x.rol && <span className="text-xs text-tinta-suave">{x.rol}</span>}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       <section className="mt-8">
         <h2 className="mb-3 flex items-center gap-2 font-semibold">

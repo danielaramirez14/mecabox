@@ -91,4 +91,5 @@ export interface Comentario {
   autor_id: string | null;
   autor_avatar: string | null;
   es_mio: boolean;
+  votos?: number;
 }
