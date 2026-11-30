@@ -28,7 +28,7 @@ export default function Cuenta() {
 function Acceso() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
-  const [modo, setModo] = useState<"entrar" | "registro">("entrar");
+  const [modo, setModo] = useState<"entrar" | "registro" | "recuperar">("entrar");
   const [correo, setCorreo] = useState("");
   const [clave, setClave] = useState("");
   const [verClave, setVerClave] = useState(false);
@@ -69,6 +69,12 @@ function Acceso() {
     e.preventDefault();
     setCargando(true);
     setMsg(null);
+    if (modo === "recuperar") {
+      const { error } = await supabase.auth.resetPasswordForEmail(correo, { redirectTo: `${window.location.origin}/cuenta/nueva-clave` });
+      setCargando(false);
+      if (error) return setMsg({ tipo: "error", texto: error.message });
+      return setMsg({ tipo: "ok", texto: "Si hay una cuenta con ese correo, te enviamos un enlace para crear una contraseña nueva. Revisa también la carpeta de spam." });
+    }
     if (modo === "entrar") {
       const { error } = await supabase.auth.signInWithPassword({ email: correo, password: clave });
       setCargando(false);
@@ -88,7 +94,25 @@ function Acceso() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-14">
-      <h1 className="text-2xl font-semibold tracking-tight">{modo === "entrar" ? "Iniciar sesión" : "Crear cuenta"}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{modo === "entrar" ? "Iniciar sesión" : modo === "registro" ? "Crear cuenta" : "Recuperar contraseña"}</h1>
+      {modo === "recuperar" ? (
+        <form onSubmit={enviar} className="tarjeta mt-6 space-y-3 p-5">
+          <p className="text-sm text-tinta-suave">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.</p>
+          <label className="block text-sm">
+            <span className="mb-1 block text-tinta-suave">Correo</span>
+            <input type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} className="campo" required autoComplete="username" />
+          </label>
+          {msg && <p className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>{msg.texto}</p>}
+          <button type="submit" className="btn-primario w-full" disabled={cargando}>
+            {cargando && <Loader2 className="h-4 w-4 animate-spin" />}
+            Enviar enlace
+          </button>
+          <button type="button" onClick={() => { setModo("entrar"); setMsg(null); }} className="w-full text-sm text-acento-fuerte hover:underline">
+            Volver a iniciar sesión
+          </button>
+        </form>
+      ) : (
+      <>
       <p className="mt-1 text-sm text-tinta-suave">
         Sin cuenta puedes buscar, leer y preguntar. Con cuenta puedes publicar (también de forma anónima), responder y guardar tu progreso.
       </p>
@@ -146,7 +170,14 @@ function Acceso() {
           {cargando && <Loader2 className="h-4 w-4 animate-spin" />}
           {modo === "entrar" ? "Iniciar sesión" : "Crear cuenta"}
         </button>
+        {modo === "entrar" && (
+          <button type="button" onClick={() => { setModo("recuperar"); setMsg(null); }} className="w-full text-sm text-acento-fuerte hover:underline">
+            ¿Olvidaste tu contraseña?
+          </button>
+        )}
       </form>
+      </>
+      )}
     </div>
   );
 }
@@ -187,6 +218,7 @@ function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: 
       </div>
 
       {perfil && <EditarPerfil perfil={perfil} />}
+      <AvisosCorreo id={id} />
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <section>
@@ -227,6 +259,60 @@ function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: 
 
       <EliminarCuenta publicaciones={mias.length} />
     </div>
+  );
+}
+
+/** Interruptor para recibir (o no) los avisos de la campanita también por correo. */
+function AvisosCorreo({ id }: { id: string }) {
+  const [avisos, setAvisos] = useState<boolean | null>(null);
+  const [existe, setExiste] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    supabase
+      .from("preferencias_correo")
+      .select("avisos")
+      .eq("usuario_id", id)
+      .maybeSingle()
+      .then(({ data }) => {
+        setExiste(!!data);
+        setAvisos(data ? data.avisos : true);
+      });
+  }, [id]);
+
+  async function cambiar() {
+    if (avisos === null) return;
+    const nuevo = !avisos;
+    setAvisos(nuevo);
+    setError("");
+    const { error } = existe
+      ? await supabase.from("preferencias_correo").update({ avisos: nuevo }).eq("usuario_id", id)
+      : await supabase.from("preferencias_correo").insert({ usuario_id: id, avisos: nuevo });
+    if (error) {
+      setAvisos(!nuevo);
+      setError("No se pudo guardar. Intenta de nuevo.");
+    } else setExiste(true);
+  }
+
+  return (
+    <section className="tarjeta mt-6 flex items-center justify-between gap-4 p-4">
+      <div>
+        <h2 className="text-sm font-semibold">Avisos por correo</h2>
+        <p className="text-sm text-tinta-suave">Recibe un correo cuando respondan tus publicaciones, marquen tu respuesta como solución o alguien te siga.</p>
+        {error && <p className="mt-1 text-sm text-error">{error}</p>}
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={!!avisos}
+        aria-label="Avisos por correo"
+        onClick={cambiar}
+        disabled={avisos === null}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${avisos ? "bg-acento-boton" : "bg-borde"}`}
+      >
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${avisos ? "left-[22px]" : "left-0.5"}`} />
+      </button>
+    </section>
   );
 }
 

@@ -22,6 +22,7 @@ export default function Privacidad() {
       <ul>
         <li>Permitirte iniciar sesión, publicar, responder y guardar tu progreso.</li>
         <li>Mostrar tu nombre y foto en lo que publiques, excepto cuando eliges publicar de forma anónima: en ese caso nadie puede ver quién lo publicó.</li>
+        <li>Enviarte correos de la cuenta (confirmación, recuperar contraseña, bienvenida, confirmación de cuenta eliminada) y avisos de actividad: respuestas, soluciones y nuevos seguidores. Los avisos se pueden desactivar en Mi cuenta o con el enlace al final de cada correo.</li>
         <li>Limitar el número de consultas por persona para que el servicio siga siendo gratuito.</li>
       </ul>
       <p>MecaBox no vende ni comparte tus datos con terceros, no muestra publicidad y no usa tus datos de Google para ningún otro fin.</p>
@@ -30,12 +31,13 @@ export default function Privacidad() {
         <li>Supabase: base de datos, inicio de sesión y almacenamiento de fotos.</li>
         <li>Vercel: alojamiento de la página.</li>
         <li>Google Gemini: procesamiento del lenguaje y de imágenes de las consultas.</li>
+        <li>Gmail: envío de los correos de MecaBox.</li>
       </ul>
       <h2>Tus derechos</h2>
       <p>
-        Puedes editar tu perfil, borrar tus publicaciones y respuestas en cualquier momento. Si quieres que se elimine tu
-        cuenta por completo, solicítalo publicando una petición en el foro o contactando a la autora del proyecto, y se
-        eliminará junto con tus datos.
+        Puedes editar tu perfil, borrar tus publicaciones y respuestas, y desactivar los avisos por correo en cualquier
+        momento. También puedes eliminar tu cuenta desde Mi cuenta: se borran tu perfil, tu progreso y tus sesiones de
+        estudio; tus publicaciones y respuestas quedan en el foro como «Usuario eliminado».
       </p>
       <h2>Recomendación</h2>
       <p>No publiques datos personales (teléfonos, matrículas, direcciones) en el foro ni en las consultas.</p>
