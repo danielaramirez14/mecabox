@@ -11,7 +11,7 @@
 ## 1. Presentación (30 s) — Página de inicio
 > "Mi proyecto empezó como MecaLab, un simulador de un brazo robótico. Al avanzar me di cuenta de que no respondía a lo que pide la materia ni a una necesidad real, así que lo redirigí a **MecaBox**, cuyo lema es **"Abre la caja, encuentra la solución"**: una plataforma pública que combina un **sistema experto**, un **foro de casos resueltos** y una sección de **estudio**. La idea central es: **la IA percibe, el sistema experto decide**."
 
-Señalar los números: 56 reglas, 41 diagnósticos, 60 materias con programa.
+Señalar los números: 96 reglas, 79 diagnósticos, 62 materias con programa.
 
 ## 2. Razonamiento basado en casos (1 min) — Asistente
 - Clic en el ejemplo **"Tengo un Arduino Uno con dos servos…"** → **Analizar problema**.
