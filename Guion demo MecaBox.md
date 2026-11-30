@@ -38,7 +38,7 @@ Señalar los números: 56 reglas, 41 diagnósticos, 60 materias con programa.
 
 ## 5. Foro y comunidad (1 min)
 - Ir a **Foro**, abrir una publicación.
-> "Se puede publicar con nombre o de forma **anónima** (nadie puede saber quién fue), subir fotos, votar 'me sirvió' y marcar la respuesta que resolvió el caso. Hay perfiles, seguidores y notificaciones. Todo pasa por un filtro de lenguaje inapropiado en la base de datos y una revisión con IA."
+> "Se puede publicar con tu nombre de usuario o de forma **anónima** (nadie puede saber quién fue), subir fotos, votar 'me sirvió' y marcar la respuesta que resolvió el caso. Hay perfiles, seguidores y notificaciones, también por correo. Todo pasa por un filtro de lenguaje inapropiado y una revisión con IA; además, cualquiera puede **reportar** contenido, y yo lo reviso desde una página de **administración** donde puedo restringir o suspender cuentas."
 
 ## 6. MecaStudy (1 min)
 - Ir a **MecaStudy** → 5° → **Microcontroladores** → marcar 2 o 3 temas → **Simulacro** → **Generar**.
@@ -53,4 +53,5 @@ Señalar los números: 56 reglas, 41 diagnósticos, 60 materias con programa.
 - *¿Por qué no solo usar ChatGPT/Gemini?* → La IA puede inventar; aquí el diagnóstico es trazable: se ve qué regla, con qué hechos y con qué certeza.
 - *¿Cómo aprende?* → Por casos: cada problema resuelto en el foro se reutiliza en las siguientes búsquedas.
 - *¿Qué pasa si ninguna regla aplica?* → Lo dice claramente, da una orientación marcada como generativa y ofrece preguntar a la comunidad.
+- *¿Es segura?* → Las contraseñas las maneja Supabase cifradas, cada tabla tiene reglas de acceso, las claves secretas solo están en el servidor y pasé el asesor de seguridad de Supabase.
 - *¿Cuántas reglas tiene?* → 56 en 6 áreas; Electrónica es la más completa con 16.
