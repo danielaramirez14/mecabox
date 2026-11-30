@@ -312,6 +312,7 @@ function CambiarUsuario({ perfil }: { perfil: Perfil }) {
   const [estado, setEstado] = useState<EstadoUsuario>("");
   const [msg, setMsg] = useState<{ tipo: "error" | "ok"; texto: string } | null>(null);
   const [guardando, setGuardando] = useState(false);
+  const [siguiente, setSiguiente] = useState("");
   const proximo = perfil.usuario_cambiado_at ? new Date(new Date(perfil.usuario_cambiado_at).getTime() + 14 * 864e5) : null;
   // eslint-disable-next-line react-hooks/purity
   const bloqueado = proximo !== null && proximo.getTime() > Date.now();
@@ -319,6 +320,7 @@ function CambiarUsuario({ perfil }: { perfil: Perfil }) {
   async function guardar(e: React.FormEvent) {
     e.preventDefault();
     if (estado !== "disponible") return;
+    if (!confirm(`¿Cambiar tu usuario a "${valor}"? No podrás volver a cambiarlo durante 2 semanas.`)) return;
     setGuardando(true);
     setMsg(null);
     const { error } = await supabase.rpc("cambiar_usuario", { p_nuevo: valor });
@@ -342,7 +344,16 @@ function CambiarUsuario({ perfil }: { perfil: Perfil }) {
           </p>
         </div>
         {!abierto && !bloqueado && (
-          <button type="button" onClick={() => setAbierto(true)} className="btn-secundario">Cambiar usuario</button>
+          <button
+            type="button"
+            onClick={() => {
+              setSiguiente(new Date(Date.now() + 14 * 864e5).toLocaleDateString("es-MX", { day: "numeric", month: "long" }));
+              setAbierto(true);
+            }}
+            className="btn-secundario"
+          >
+            Cambiar usuario
+          </button>
         )}
       </div>
       {abierto && (
@@ -355,7 +366,10 @@ function CambiarUsuario({ perfil }: { perfil: Perfil }) {
             </button>
             <button type="button" onClick={() => { setAbierto(false); setValor(perfil.usuario); setMsg(null); }} className="btn-texto">Cancelar</button>
           </div>
-          <p className="text-xs text-tinta-suave">Tu usuario anterior quedará apartado 2 semanas para que nadie más lo use.</p>
+          <div className="rounded-lg border border-aviso/30 bg-aviso-suave p-3 text-sm">
+            <strong>Solo puedes cambiar tu usuario una vez cada 2 semanas.</strong> Si lo cambias hoy, podrás volver a cambiarlo a partir del{" "}
+            {siguiente}. Tu usuario anterior quedará apartado esas 2 semanas para que nadie más lo tome.
+          </div>
         </form>
       )}
       {msg && <p className={`mt-2 text-sm ${msg.tipo === "error" ? "text-error" : "text-exito"}`}>{msg.texto}</p>}
