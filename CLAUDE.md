@@ -47,15 +47,20 @@ Labs E-07, E-08 (KUKA), E-09, E-12, E-13, P-13, S-2 Laboratorio 3D (nombre ofici
 ## Stack y cuentas
 - Next.js 16 (App Router, sin cacheComponents) + TypeScript + Tailwind v4. Páginas casi todas cliente; Supabase desde el navegador con RLS.
 - **Gemini:** clave `AQ.` solo en servidor (`GEMINI_API_KEY` en `.env.local` y Vercel), endpoint nativo con header `x-goog-api-key`. Modelos lite (`gemini-3.5-flash-lite`, respaldo `gemini-3.1-flash-lite`) porque responden en 1–3 s. Límite de uso por IP/usuario en `src/lib/limite.ts`.
-- **Supabase** `xkxacxxxatuvmqgepygg` (URL y publishable key en `.env.local`). SQL aplicado en orden: `supabase/esquema.sql`, `sembrar.sql`, `cambios_1.sql` … `cambios_9.sql` (todos ya ejecutados). Para correr SQL nuevo: abrir SQL Editor en el panel del navegador y usar `window.monaco.editor.getModels()[0].setValue(...)`.
+- **Supabase** `xkxacxxxatuvmqgepygg` (URL y publishable key en `.env.local`). SQL aplicado en orden: `supabase/esquema.sql`, `sembrar.sql`, `cambios_1.sql` … `cambios_10.sql` (todos ya ejecutados). Para correr SQL nuevo: abrir SQL Editor en el panel del navegador y usar `window.monaco.editor.getModels()[0].setValue(...)`.
 - **GitHub** `danielaramirez14/mecabox` (privado) → **Vercel** proyecto `mecabox` (team danielaramirez), despliegue automático con `git push`.
 - Todo gratis. `*.docx` y `*.pdf` están en `.gitignore` (reporte con datos personales).
 
 ## Entregables hechos
 - `Reporte Final MecaBox.docx/.pdf` (8 páginas, formato del Avance 1; script generador en el scratchpad de la sesión, no en el repo) y `Guion demo MecaBox.md`.
 
+### Correos (hecho 30 nov 2026)
+- Remitente **mecabox.avisos@gmail.com** (Gmail dedicado, contraseña de aplicación en Vercel `GMAIL_USUARIO`/`GMAIL_CLAVE` y en Supabase → Auth → SMTP, smtp.gmail.com:465).
+- `cambios_10.sql`: trigger en `notificaciones` (respuesta, solución, seguidor, bienvenida; los "me sirvió" no) y en `eliminar_mi_cuenta` → `encolar_correo` guarda en `correos_pendientes` y llama con pg_net a `/api/correo` (`src/lib/correo.ts`, nodemailer), que toma el correo con `tomar_correo(id)`. Preferencias en `preferencias_correo` (interruptor en Mi cuenta; enlace de baja `/avisos?t=token`).
+- "¿Olvidaste tu contraseña?" en `/cuenta` → `/cuenta/nueva-clave`. Plantillas de Supabase (confirmar cuenta, recuperar contraseña) en español.
+- Límite: ~500 correos/día de Gmail. A futuro: Resend + dominio propio.
+
 ## Pendientes (después de la expo)
-- **Correos:** recomendado empezar con un Gmail dedicado + contraseña de aplicación (Daniela la pega en Vercel); luego Resend con dominio propio. Bienvenida, avisos con enlace para desactivarlos + interruptor en perfil, correo al eliminar cuenta, y botón **"¿Olvidaste tu contraseña?"** (aún no existe).
 - **Programas faltantes:** Plan de Negocios II, Derecho Laboral, Seminario III (8.º, Daniela aún no los tiene), Taller de Lectura y Redacción, Ética, Seminario I; versiones completas de Precálculo, Cálculo Diferencial e Integral.
 - Página 404 en español, sitemap/robots.txt, títulos de Foro/MecaStudy/Mi cuenta, alt text en fotos, analíticas de Vercel.
 - Dominio propio (GitHub Student Pack da uno gratis 1 año). Validar/ampliar reglas con profesores.
