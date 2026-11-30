@@ -95,7 +95,7 @@ export function Recorrido() {
               <LogoIcono tam={40} />
               <h2 className="mt-4 text-xl font-semibold">Te damos la bienvenida a MecaBox</h2>
               <p className="mt-2 text-sm text-tinta-suave">
-                La caja de herramientas de la mecatrónica. Te mostramos en cuatro pasos lo que puedes hacer aquí.
+                Abre la caja, encuentra la solución. Te mostramos en cuatro pasos lo que puedes hacer aquí.
               </p>
             </>
           ) : (

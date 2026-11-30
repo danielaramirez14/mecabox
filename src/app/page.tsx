@@ -18,12 +18,12 @@ export default function Inicio() {
       <AvisoCuentaEliminada />
       <section className="border-b border-borde bg-superficie">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
-          <p className="titulo-seccion mb-3 text-acento-fuerte">Para estudiantes de Ingeniería Mecatrónica</p>
+          <p className="titulo-seccion mb-3 text-acento-fuerte">Para la comunidad de Ingeniería Mecatrónica</p>
           <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight md:text-[2.6rem]">
-            La caja de herramientas de la mecatrónica.
+            Abre la caja, encuentra la solución.
           </h1>
           <p className="mt-4 max-w-2xl text-tinta-suave md:text-lg">
-            Describe tu problema. MecaBox busca si alguien ya lo resolvió, razona con reglas de expertos y te explica la
+            Hecho por y para la comunidad mecatrónica. Describe tu problema: MecaBox busca si alguien ya lo resolvió, razona con reglas de expertos y te explica la
             solución paso a paso.
           </p>
           <BuscadorInicio />

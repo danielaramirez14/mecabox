@@ -8,10 +8,22 @@ import { Recorrido } from "@/components/Recorrido";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+const DESCRIPCION =
+  "Hecho por y para la comunidad mecatrónica: asistente con sistema experto, foro de problemas resueltos y estudio guiado para Ingeniería Mecatrónica.";
+
 export const metadata: Metadata = {
-  title: { default: "MecaBox — La caja de herramientas de la mecatrónica", template: "%s · MecaBox" },
-  description:
-    "Asistente con sistema experto, foro de problemas resueltos y estudio guiado para estudiantes de Ingeniería Mecatrónica del CUCSur.",
+  metadataBase: new URL("https://mecabox-lab.vercel.app"),
+  title: { default: "MecaBox — Abre la caja, encuentra la solución", template: "%s · MecaBox" },
+  description: DESCRIPCION,
+  openGraph: {
+    title: "MecaBox — Abre la caja, encuentra la solución",
+    description: DESCRIPCION,
+    url: "https://mecabox-lab.vercel.app",
+    siteName: "MecaBox",
+    locale: "es_MX",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "MecaBox — Abre la caja, encuentra la solución", description: DESCRIPCION },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
