@@ -331,20 +331,38 @@
   "clave": "IE014",
   "materia": "Cálculo Diferencial",
   "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/calculo-diferencial.pdf",
-  "fuente": "CUCSur (cédula CACEI, solo unidades temáticas sin subtemas)",
+  "fuente": "CUCSur (ficha completa proporcionada por la autora)",
   "encontrada": true,
   "unidades": [
    {
     "nombre": "Unidad I. Límites y continuidad",
-    "temas": []
+    "temas": [
+     "1.1 Límites",
+     "1.2 Continuidad"
+    ]
    },
    {
     "nombre": "Unidad II. Derivación",
-    "temas": []
+    "temas": [
+     "2.1 Definición e interpretación de la derivada",
+     "2.2 Propiedades de la derivada",
+     "2.3 Métodos de derivación",
+     "2.4 Regla de la cadena",
+     "2.5 Razones de cambio y aplicaciones",
+     "2.6 Derivada implícita y exponentes racionales",
+     "2.7 Derivadas de funciones trascendentes",
+     "2.8 Valores extremos de funciones"
+    ]
    },
    {
     "nombre": "Unidad III. Aplicaciones de la derivada",
-    "temas": []
+    "temas": [
+     "3.1 Máximos y mínimos absolutos y relativos",
+     "3.2 Criterio de la primera derivada",
+     "3.3 Criterio de la segunda derivada",
+     "3.4 Aplicaciones de máximos y mínimos",
+     "3.5 Aplicaciones de la diferencial"
+    ]
    }
   ]
  },
@@ -352,16 +370,31 @@
   "clave": "IE015",
   "materia": "Cálculo Integral",
   "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/calculo-integral.pdf",
-  "fuente": "CUCSur (cédula CACEI, solo unidades temáticas sin subtemas)",
+  "fuente": "CUCSur (ficha completa proporcionada por la autora)",
   "encontrada": true,
   "unidades": [
    {
-    "nombre": "Integral indefinida",
-    "temas": []
+    "nombre": "1. Integral indefinida",
+    "temas": [
+     "1.1 Funciones primitivas e integral indefinida",
+     "1.2 Propiedades de la integración indefinida",
+     "1.3 Fórmulas fundamentales de integración",
+     "1.4 Integración por cambio o sustitución de variable",
+     "1.5 Integración por partes",
+     "1.6 Integrales trigonométricas",
+     "1.7 Integrales por sustitución trigonométrica",
+     "1.8 Integración por fracciones parciales"
+    ]
    },
    {
-    "nombre": "Integral definida",
-    "temas": []
+    "nombre": "2. Integral definida",
+    "temas": [
+     "2.1 Definición de integral definida",
+     "2.2 Teorema fundamental del cálculo",
+     "2.3 Integrales impropias",
+     "2.4 Área bajo una curva",
+     "2.5 Otras aplicaciones de la integral"
+    ]
    }
   ]
  },
@@ -3217,24 +3250,61 @@
   "clave": "MT101",
   "materia": "Precálculo",
   "url": "https://cucsur.udg.mx/sites/default/files/adjuntos/precalculo.pdf",
-  "fuente": "CUCSur (cédula CACEI, solo unidades temáticas sin subtemas)",
+  "fuente": "CUCSur (ficha completa proporcionada por la autora)",
   "encontrada": true,
   "unidades": [
    {
-    "nombre": "Los números reales y su importancia en el álgebra",
-    "temas": []
+    "nombre": "1. Operaciones algebraicas fundamentales",
+    "temas": [
+     "1.1 Definiciones",
+     "1.2 Adición",
+     "1.3 Sustracción",
+     "1.4 Axiomas y teoremas de la multiplicación",
+     "1.5 Leyes de los exponentes",
+     "1.6 Productos de expresiones algebraicas",
+     "1.7 División algebraica"
+    ]
    },
    {
-    "nombre": "Ecuaciones y desigualdades",
-    "temas": []
+    "nombre": "2. Productos notables y descomposición en factores",
+    "temas": [
+     "2.1 Binomio al cuadrado",
+     "2.2 Binomio al cubo",
+     "2.3 Binomios conjugados",
+     "2.4 Binomios con un término común",
+     "2.5 Factor común",
+     "2.6 Agrupación de términos",
+     "2.7 Trinomio cuadrado perfecto",
+     "2.8 Diferencia de cuadrados",
+     "2.9 Trinomios de la forma ax² + bx + c"
+    ]
    },
    {
-    "nombre": "Matrices y determinantes",
-    "temas": []
+    "nombre": "3. Fracciones algebraicas",
+    "temas": [
+     "3.1 Definiciones y principio fundamental",
+     "3.2 Conversión de fracciones",
+     "3.3 Adición de fracciones",
+     "3.4 Multiplicación de fracciones",
+     "3.5 División de fracciones",
+     "3.6 Los cuatro casos de fracciones parciales"
+    ]
    },
    {
-    "nombre": "Funciones",
-    "temas": []
+    "nombre": "4. Introducción a las funciones",
+    "temas": [
+     "4.1 Relaciones y funciones",
+     "4.2 Funciones polinómicas",
+     "4.3 Funciones exponenciales y logarítmicas"
+    ]
+   },
+   {
+    "nombre": "5. Trigonometría (conceptos básicos)",
+    "temas": [
+     "5.1 Las seis funciones trigonométricas",
+     "5.2 Identidades fundamentales",
+     "5.3 Simplificación de identidades"
+    ]
    }
   ]
  },
@@ -3649,6 +3719,146 @@
      "Requisitos de etiquetado.",
      "Eficiencia energética.",
      "Requisitos para importación y exportación."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "D1444",
+  "materia": "Derecho Laboral",
+  "url": "",
+  "fuente": "UdeG, Depto. de Estudios Jurídicos (programa proporcionado por la autora)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad I. Introducción al estudio del derecho del trabajo",
+    "temas": [
+     "1.1 Antecedentes del derecho del trabajo en México",
+     "1.2 Marco jurídico: Constitución Política y Ley Federal del Trabajo",
+     "1.3 Fuentes formales del derecho del trabajo"
+    ]
+   },
+   {
+    "nombre": "Unidad II. Autoridades laborales, jurisdicción y competencia",
+    "temas": [
+     "2.1 Órganos con potestad legal para aplicar las normas de trabajo",
+     "2.2 Jurisdicción y competencia: local y federal"
+    ]
+   },
+   {
+    "nombre": "Unidad III. Relaciones individuales y contratos de trabajo",
+    "temas": [
+     "3.1 Concepto de trabajo",
+     "3.2 Elementos de las relaciones individuales de trabajo",
+     "3.3 Contrato individual de trabajo: concepto y duración",
+     "3.4 Contrato individual frente al contrato colectivo y otras figuras",
+     "3.5 Suspensión de las relaciones de trabajo",
+     "3.6 Rescisión de las relaciones de trabajo",
+     "3.7 Despido",
+     "3.8 Terminación voluntaria"
+    ]
+   },
+   {
+    "nombre": "Unidad IV. Condiciones generales de trabajo",
+    "temas": [
+     "4.1 La jornada de trabajo",
+     "4.2 Salario y su protección",
+     "4.3 Días de descanso",
+     "4.4 Descanso semanal",
+     "4.5 Descanso obligatorio",
+     "4.6 Vacaciones",
+     "4.7 Prima vacacional",
+     "4.8 Aguinaldo",
+     "4.9 Participación de los trabajadores en las utilidades (PTU)",
+     "4.10 Prima de antigüedad"
+    ]
+   },
+   {
+    "nombre": "Unidad V. Derechos y obligaciones de trabajadores y patrones",
+    "temas": [
+     "5.1 Obligaciones de los patrones",
+     "5.2 Obligaciones de los trabajadores",
+     "5.3 Derechos de preferencia, antigüedad y ascensos",
+     "5.4 Reglamento interior de trabajo",
+     "5.5 Huelga",
+     "5.6 Capacitación y adiestramiento"
+    ]
+   },
+   {
+    "nombre": "Unidad VI. Trabajos especiales",
+    "temas": [
+     "6.1 Trabajo de las mujeres",
+     "6.2 Trabajo de los menores",
+     "6.3 Otros trabajos especiales"
+    ]
+   },
+   {
+    "nombre": "Unidad VII. Riesgos de trabajo",
+    "temas": [
+     "7.1 Concepto y clasificación de los riesgos de trabajo",
+     "7.2 Enfermedades y accidentes de trabajo y sus incapacidades",
+     "7.3 Indemnización y responsabilidad",
+     "7.4 La seguridad social"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE141",
+  "materia": "Plan de Negocios II",
+  "url": "",
+  "fuente": "CUCSur (ficha proporcionada por la autora)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "1. Evaluación financiera",
+    "temas": [
+     "1.1 Aspectos generales de la evaluación de proyectos de inversión",
+     "1.2 Conversión de tasas de interés",
+     "1.3 Equivalencias entre valor actual y valor final",
+     "1.4 Periodo de recuperación de la inversión",
+     "1.5 Valor presente neto",
+     "1.6 Razón beneficio-costo",
+     "1.7 Tasa interna de retorno",
+     "1.8 Costo anual uniforme equivalente",
+     "1.9 Análisis de sensibilidad"
+    ]
+   },
+   {
+    "nombre": "2. Evaluación económica",
+    "temas": [
+     "2.1 El proyecto visto por el sector privado",
+     "2.2 Evaluación privada",
+     "2.3 Situaciones relevantes para el análisis del proyecto",
+     "2.4 Beneficios y costos relevantes",
+     "2.5 Criterio del sector público"
+    ]
+   },
+   {
+    "nombre": "3. Evaluación social",
+    "temas": [
+     "3.1 Beneficios relevantes desde el punto de vista social",
+     "3.2 Costos relevantes desde el punto de vista social"
+    ]
+   },
+   {
+    "nombre": "4. Evaluación ambiental",
+    "temas": [
+     "4.1 Aspectos generales",
+     "4.2 Características de los impactos ambientales",
+     "4.3 Selección de la metodología de evaluación",
+     "4.4 Metodologías específicas",
+     "4.5 Mitigación y compensación del impacto ambiental",
+     "4.6 Revisión"
+    ]
+   },
+   {
+    "nombre": "5. Evaluación de un proyecto en situaciones de riesgo",
+    "temas": [
+     "5.1 Definición del riesgo",
+     "5.2 El tratamiento del riesgo",
+     "5.3 Valoración de la incertidumbre",
+     "5.4 Toma de decisiones"
     ]
    }
   ]
