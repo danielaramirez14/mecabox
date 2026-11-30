@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Camera, Eye, EyeOff, Loader2, LogOut } from "lucide-react";
+import { ArrowRight, Camera, Eye, EyeOff, Loader2, LogOut, UserPlus } from "lucide-react";
 import { supabase, subirImagenes, revisarContenido, mensajeError, type Perfil, type Publicacion } from "@/lib/supabase";
 import { useSesion } from "@/components/useSesion";
 import { Avatar } from "@/components/Avatar";
@@ -181,16 +181,18 @@ function Acceso() {
         {msg && (
           <div className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>
             {msg.texto}
-            {msg.crear && (
-              <button
-                type="button"
-                onClick={() => { setModo("registro"); setClave(""); setMsg(null); }}
-                className="btn-primario mt-3 w-full"
-              >
-                Crear una cuenta con este correo
-              </button>
-            )}
           </div>
+        )}
+        {msg?.crear && (
+          <button
+            type="button"
+            onClick={() => { setModo("registro"); setClave(""); setMsg(null); }}
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-acento bg-acento-suave px-3 py-2.5 text-sm font-semibold text-acento-fuerte transition-colors hover:bg-[#fbe6cc]"
+          >
+            <UserPlus className="h-4 w-4" />
+            Crear una cuenta con este correo
+            <ArrowRight className="h-4 w-4" />
+          </button>
         )}
         <button type="submit" className="btn-primario w-full" disabled={cargando}>
           {cargando && <Loader2 className="h-4 w-4 animate-spin" />}
