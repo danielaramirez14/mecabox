@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Camera, Eye, EyeOff, Loader2, LogOut } from "lucide-react";
-import { supabase, subirImagenes, type Perfil, type Publicacion } from "@/lib/supabase";
+import { supabase, subirImagenes, revisarContenido, mensajeError, type Perfil, type Publicacion } from "@/lib/supabase";
 import { useSesion } from "@/components/useSesion";
 import { Avatar } from "@/components/Avatar";
 import { TarjetaPublicacion, fecha } from "@/components/TarjetaPublicacion";
@@ -251,12 +251,19 @@ function EditarPerfil({ perfil }: { perfil: Perfil }) {
     setSubiendo(true);
     try {
       const blob = await recortarCuadrado(file, 320);
+      const data = await new Promise<string>((ok) => {
+        const fr = new FileReader();
+        fr.onload = () => ok(String(fr.result).split(",")[1]);
+        fr.readAsDataURL(blob);
+      });
+      const motivo = await revisarContenido("Foto de perfil", [{ mimeType: "image/jpeg", data }]);
+      if (motivo) throw new Error(motivo);
       const [url] = await subirImagenes(perfil.id, [blob], "avatar-");
       await supabase.from("perfiles").update({ avatar_url: url }).eq("id", perfil.id);
       setAvatar(url);
       window.dispatchEvent(new Event("mecabox:perfil"));
     } catch (err) {
-      alert((err as Error).message);
+      alert(mensajeError(err));
     } finally {
       setSubiendo(false);
     }
@@ -271,6 +278,8 @@ function EditarPerfil({ perfil }: { perfil: Perfil }) {
   async function guardar(e: React.FormEvent) {
     e.preventDefault();
     setEstado("guardando");
+    const motivo = await revisarContenido([f.nombre, f.institucion, f.carrera, f.bio].filter(Boolean).join("\n"));
+    if (motivo) return setEstado(motivo);
     const { error } = await supabase
       .from("perfiles")
       .update({
@@ -282,7 +291,7 @@ function EditarPerfil({ perfil }: { perfil: Perfil }) {
         bio: f.bio.trim() || null,
       })
       .eq("id", perfil.id);
-    if (error) return setEstado(error.message);
+    if (error) return setEstado(mensajeError(error));
     setEstado("guardado");
     window.dispatchEvent(new Event("mecabox:perfil"));
     setTimeout(() => setEstado(""), 2000);

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronDown, ClipboardCheck, FlaskConical, Layers, Loader2, NotebookPen, Plus, Sigma, ExternalLink } from "lucide-react";
-import { api, supabase } from "@/lib/supabase";
+import { api, supabase, mensajeError } from "@/lib/supabase";
 import { MATERIAS, type Materia } from "@/lib/plan";
 import { useSesion } from "@/components/useSesion";
 import { Markdown } from "@/components/Markdown";
@@ -27,12 +27,16 @@ interface PreguntaOM {
 }
 type Resultado = Record<string, unknown>;
 
+/** Cada elemento seleccionable es un tema de una unidad; si la unidad no tiene temas, la unidad misma. */
+const llaveDe = (unidad: string, tema: string) => `${unidad}||${tema}`;
+const elementosDe = (u: { nombre: string; temas: string[] }) => (u.temas.length ? u.temas : [""]).map((t) => llaveDe(u.nombre, t));
+
 export default function Estudio() {
   const { usuario } = useSesion();
   const [semestre, setSemestre] = useState(5);
   const [clave, setClave] = useState<string | null>(null);
-  const [unidadAbierta, setUnidadAbierta] = useState<number | null>(0);
-  const [sel, setSel] = useState<{ alcance: "materia" | "unidad" | "tema"; unidad: string; tema: string; temasUnidad: string[] } | null>(null);
+  const [abiertas, setAbiertas] = useState<string[]>([]);
+  const [marcados, setMarcados] = useState<string[]>([]);
   const [modo, setModo] = useState<Modo>("teoria");
   const [cache, setCache] = useState<Record<string, Resultado>>({});
   const [cargando, setCargando] = useState(false);
@@ -62,27 +66,62 @@ export default function Estudio() {
     return us;
   }, [materia, aportados]);
 
-  const llave = sel && materia ? `${materia.clave}|${sel.alcance}|${sel.unidad}|${sel.tema}|${modo}` : "";
-  const etiquetaTema = !sel ? "" : sel.alcance === "materia" ? "Toda la materia" : sel.alcance === "unidad" ? `${sel.unidad} (completa)` : sel.tema;
+  // Resumen de la selección: por unidad, si está completa o qué temas
+  const seleccion = useMemo(() => {
+    const set = new Set(marcados);
+    return unidades
+      .map((u) => {
+        const elems = elementosDe(u);
+        const sel = elems.filter((k) => set.has(k));
+        return { unidad: u.nombre, completa: sel.length === elems.length, temas: sel.map((k) => k.split("||")[1]).filter(Boolean), hay: sel.length > 0 };
+      })
+      .filter((x) => x.hay);
+  }, [marcados, unidades]);
+
+  const todo = seleccion.length === unidades.length && seleccion.every((s) => s.completa) && unidades.length > 0;
+  const etiqueta = !seleccion.length
+    ? ""
+    : todo
+      ? "Todo el contenido de la materia"
+      : seleccion.length === 1 && seleccion[0].completa
+        ? `${seleccion[0].unidad}`
+        : seleccion.length === 1 && seleccion[0].temas.length === 1
+          ? seleccion[0].temas[0]
+          : (() => {
+              const u = seleccion.filter((s) => s.completa).length;
+              const t = seleccion.reduce((n, s) => n + (s.completa ? 0 : s.temas.length), 0);
+              const partes = [u && `${u} ${u === 1 ? "unidad completa" : "unidades completas"}`, t && `${t} ${t === 1 ? "tema" : "temas"}`].filter(Boolean);
+              return `Selección: ${partes.join(" y ")}`;
+            })();
+
+  const llave = materia && seleccion.length ? `${materia.clave}|${[...marcados].sort().join(";")}|${modo}` : "";
   const resultado = cache[llave];
 
+  function alternar(keys: string[], encender: boolean) {
+    setMarcados((prev) => {
+      const s = new Set(prev);
+      keys.forEach((k) => (encender ? s.add(k) : s.delete(k)));
+      return [...s];
+    });
+  }
+
   async function generar() {
-    if (!sel || !materia) return;
+    if (!seleccion.length || !materia) return;
     setCargando(true);
     setError(null);
     try {
       const r = await api<Resultado>("/api/estudio", {
         materia: materia.nombre,
-        unidad: sel.unidad,
-        tema: sel.tema,
-        alcance: sel.alcance,
         modo,
-        temasUnidad: sel.temasUnidad,
+        alcance: todo ? "materia" : "seleccion",
+        seleccion,
+        temasUnidad: todo ? unidades.map((u) => u.nombre) : undefined,
+        tema: etiqueta,
         imagenes: modo === "repaso" ? fotos.map((f) => ({ mimeType: f.mimeType, data: f.data })) : undefined,
       });
       setCache((c) => ({ ...c, [llave]: r }));
       if (usuario && modo !== "examen" && modo !== "repaso")
-        await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiquetaTema, modo });
+        await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiqueta, modo });
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -91,7 +130,7 @@ export default function Estudio() {
   }
 
   async function guardarPuntaje(p: number) {
-    if (usuario && materia && sel) await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiquetaTema, modo, puntaje: p });
+    if (usuario && materia && seleccion.length) await supabase.from("progreso").insert({ materia: materia.nombre, tema: etiqueta, modo, puntaje: p });
   }
 
   async function aportarTema(e: React.FormEvent) {
@@ -99,28 +138,32 @@ export default function Estudio() {
     if (!materia || !nuevoTema.trim()) return;
     const unidad = materia.unidades.length ? "Temas aportados por estudiantes" : "General";
     const { error } = await supabase.from("temas_aportados").insert({ materia_clave: materia.clave, unidad, tema: nuevoTema.trim() });
-    if (error) return alert(error.message);
+    if (error) return alert(mensajeError(error));
     setAportados((a) => [...a, { unidad, tema: nuevoTema.trim() }]);
     setNuevoTema("");
   }
 
   function elegirMateria(m: Materia) {
-    setClave(m.clave);
-    setSel(null);
-    setUnidadAbierta(0);
+    setClave(clave === m.clave ? null : m.clave);
+    setMarcados([]);
+    setAbiertas(m.unidades[0] ? [m.unidades[0].nombre] : []);
     setAportados([]);
   }
+
+  const todosLosElementos = unidades.flatMap(elementosDe);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-2xl font-semibold tracking-tight">MecaStudy</h1>
-      <p className="mt-1 text-tinta-suave">Elige tu materia y tema. El contenido se ajusta al programa oficial de la materia.</p>
+      <p className="mt-1 text-tinta-suave">
+        Elige una materia y marca lo que quieras repasar: todo el contenido, algunas unidades o solo ciertos temas.
+      </p>
 
       <div className="mt-6 flex flex-wrap gap-1 rounded-lg border border-borde bg-superficie p-1 text-sm">
         {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
           <button
             key={s}
-            onClick={() => { setSemestre(s); setClave(null); setSel(null); }}
+            onClick={() => { setSemestre(s); setClave(null); setMarcados([]); }}
             className={`flex-1 rounded-md px-3 py-1.5 ${semestre === s ? "bg-acento text-white" : "text-tinta-suave hover:bg-superficie-2"}`}
           >
             {s}°
@@ -128,7 +171,7 @@ export default function Estudio() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         {/* Selector */}
         <aside className="space-y-2">
           {materias.map((m) => (
@@ -144,55 +187,73 @@ export default function Estudio() {
                 <div className="border-t border-borde bg-fondo px-2 py-2">
                   {unidades.length === 0 && (
                     <p className="px-1 py-1 text-xs text-tinta-suave">
-                      No tenemos el programa de esta materia. ¿Qué temas se ven? Agrégalos para que el siguiente estudiante ya los encuentre.
+                      Aún no tenemos el programa de esta materia. Si sabes qué temas se ven, agrégalos para que el siguiente estudiante ya los encuentre.
                     </p>
                   )}
                   {unidades.length > 0 && (
-                    <button
-                      onClick={() =>
-                        setSel({ alcance: "materia", unidad: "Todas las unidades", tema: `Toda la materia`, temasUnidad: unidades.map((u) => u.nombre) })
-                      }
-                      className={`mb-1 w-full rounded-md border px-2 py-1.5 text-left text-xs font-medium ${
-                        sel?.alcance === "materia" ? "border-acento bg-acento-suave text-acento-fuerte" : "border-borde bg-superficie text-tinta hover:border-acento/50"
-                      }`}
-                    >
-                      Estudiar toda la materia
-                    </button>
-                  )}
-                  {unidades.map((u, i) => (
-                    <div key={u.nombre}>
-                      <button onClick={() => setUnidadAbierta(unidadAbierta === i ? null : i)} className="flex w-full items-center justify-between gap-2 rounded px-1 py-1.5 text-left text-xs font-semibold text-tinta">
-                        <span>{u.nombre}</span>
-                        <ChevronDown className={`h-3.5 w-3.5 shrink-0 ${unidadAbierta === i ? "rotate-180" : ""}`} />
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <button
+                        onClick={() => setMarcados(todo ? [] : todosLosElementos)}
+                        className={`rounded-md border px-2 py-1 text-xs font-medium ${todo ? "border-acento bg-acento-suave text-acento-fuerte" : "border-borde bg-superficie text-tinta hover:border-acento/50"}`}
+                      >
+                        Estudiar todo el contenido
                       </button>
-                      {unidadAbierta === i && (
-                        <ul className="mb-1 ml-1 border-l border-borde">
-                          <li>
-                            <button
-                              onClick={() => setSel({ alcance: "unidad", unidad: u.nombre, tema: u.nombre, temasUnidad: u.temas })}
-                              className={`-ml-px block w-full border-l-2 py-1 pl-2.5 pr-1 text-left text-xs font-medium ${
-                                sel?.alcance === "unidad" && sel.unidad === u.nombre ? "border-acento text-acento-fuerte" : "border-transparent text-tinta hover:text-acento-fuerte"
-                              }`}
-                            >
-                              Toda la unidad
-                            </button>
-                          </li>
-                          {u.temas.map((t) => (
-                            <li key={t}>
-                              <button
-                                onClick={() => setSel({ alcance: "tema", unidad: u.nombre, tema: t, temasUnidad: u.temas })}
-                                className={`-ml-px block w-full border-l-2 py-1 pl-2.5 pr-1 text-left text-xs ${
-                                  sel?.alcance === "tema" && sel.tema === t ? "border-acento font-medium text-acento-fuerte" : "border-transparent text-tinta-suave hover:text-tinta"
-                                }`}
-                              >
-                                {t}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
+                      {marcados.length > 0 && (
+                        <button onClick={() => setMarcados([])} className="text-[11px] text-tinta-suave hover:text-tinta">
+                          Limpiar selección
+                        </button>
                       )}
                     </div>
-                  ))}
+                  )}
+                  {unidades.map((u) => {
+                    const elems = elementosDe(u);
+                    const n = elems.filter((k) => marcados.includes(k)).length;
+                    const abierta = abiertas.includes(u.nombre);
+                    return (
+                      <div key={u.nombre} className="mb-0.5">
+                        <div className="flex items-start gap-2 rounded px-1 py-1.5">
+                          <input
+                            type="checkbox"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[var(--acento)]"
+                            checked={n === elems.length}
+                            ref={(el) => {
+                              if (el) el.indeterminate = n > 0 && n < elems.length;
+                            }}
+                            onChange={(e) => alternar(elems, e.target.checked)}
+                            aria-label={`Seleccionar ${u.nombre}`}
+                          />
+                          <button
+                            onClick={() => setAbiertas((a) => (abierta ? a.filter((x) => x !== u.nombre) : [...a, u.nombre]))}
+                            className="flex flex-1 items-start justify-between gap-2 text-left text-xs font-semibold text-tinta"
+                          >
+                            <span>{u.nombre}</span>
+                            {u.temas.length > 0 && <ChevronDown className={`h-3.5 w-3.5 shrink-0 ${abierta ? "rotate-180" : ""}`} />}
+                          </button>
+                        </div>
+                        {abierta && (
+                          <div className="mb-1 ml-2 border-l border-borde pl-3">
+                            <button onClick={() => setMarcados(elems)} className="py-0.5 text-[11px] font-medium text-acento-fuerte hover:underline">
+                              Estudiar solo esta unidad
+                            </button>
+                            {u.temas.map((t) => {
+                              const k = llaveDe(u.nombre, t);
+                              return (
+                                <label key={t} className="flex cursor-pointer items-start gap-2 py-1 text-xs text-tinta-suave hover:text-tinta">
+                                  <input
+                                    type="checkbox"
+                                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[var(--acento)]"
+                                    checked={marcados.includes(k)}
+                                    onChange={(e) => alternar([k], e.target.checked)}
+                                  />
+                                  <span className={marcados.includes(k) ? "text-tinta" : ""}>{t}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                   {usuario ? (
                     <form onSubmit={aportarTema} className="mt-2 flex gap-1">
                       <input value={nuevoTema} onChange={(e) => setNuevoTema(e.target.value)} className="campo py-1 text-xs" placeholder="Agregar un tema que se vea" maxLength={200} />
@@ -216,16 +277,26 @@ export default function Estudio() {
 
         {/* Contenido */}
         <section className="min-w-0">
-          {!sel || !materia ? (
+          {!seleccion.length || !materia ? (
             <div className="tarjeta flex h-full min-h-64 flex-col items-center justify-center p-10 text-center text-tinta-suave">
               <BookOpen className="h-8 w-8 text-borde" strokeWidth={1.5} />
-              <p className="mt-3">Elige una materia y un tema para empezar.</p>
+              <p className="mt-3">Elige una materia y marca las unidades o temas que quieras estudiar.</p>
             </div>
           ) : (
             <div className="space-y-4">
               <div className="tarjeta p-4">
-                <p className="text-xs text-tinta-suave">{materia.nombre}{sel.alcance === "tema" && ` · ${sel.unidad}`}</p>
-                <h2 className="text-lg font-semibold">{etiquetaTema}</h2>
+                <p className="text-xs text-tinta-suave">{materia.nombre}</p>
+                <h2 className="text-lg font-semibold">{etiqueta}</h2>
+                {!todo && (seleccion.length > 1 || !seleccion[0].completa) && (
+                  <ul className="mt-2 space-y-0.5 text-xs text-tinta-suave">
+                    {seleccion.map((s) => (
+                      <li key={s.unidad}>
+                        <span className="font-medium text-tinta">{s.unidad}</span>
+                        {s.completa ? " · completa" : `: ${s.temas.join(", ")}`}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {MODOS.map((m) => (
                     <button

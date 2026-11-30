@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Brain, CheckCircle2, Loader2, ThumbsUp, Trash2 } from "lucide-react";
-import { supabase, subirImagenes, type Comentario, type Publicacion } from "@/lib/supabase";
+import { supabase, subirImagenes, revisarContenido, mensajeError, type Comentario, type Publicacion } from "@/lib/supabase";
 import { nombreArea, type PasoTraza } from "@/lib/experto/tipos";
 import { diagnosticoPorId, textoDe } from "@/lib/experto/base";
 import { useSesion } from "@/components/useSesion";
@@ -64,6 +64,8 @@ export default function Detalle() {
     if (!usuario) return;
     setEnviando(true);
     try {
+      const motivo = await revisarContenido(texto, fotos.map((f) => ({ mimeType: f.mimeType, data: f.data })));
+      if (motivo) throw new Error(motivo);
       const urls = await subirImagenes(usuario.id, fotos.map((f) => f.archivo));
       const { error } = await supabase.from("comentarios").insert({ publicacion_id: Number(id), cuerpo: texto, anonimo, fotos: urls });
       if (error) throw error;
@@ -71,7 +73,7 @@ export default function Detalle() {
       setFotos([]);
       cargar();
     } catch (err) {
-      alert((err as Error).message);
+      alert(mensajeError(err));
     } finally {
       setEnviando(false);
     }

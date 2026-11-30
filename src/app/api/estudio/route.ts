@@ -59,14 +59,15 @@ export async function POST(req: Request) {
   const limite = await revisarLimite(req);
   if (!limite.ok) return Response.json({ error: limite.mensaje }, { status: 429 });
 
-  const { materia, unidad, tema, modo, imagenes, temasUnidad, alcance = "tema" } = (await req.json()) as {
+  const { materia, unidad, tema, modo, imagenes, temasUnidad, alcance = "tema", seleccion } = (await req.json()) as {
     materia: string;
     unidad?: string;
     tema: string;
     modo: Modo;
     imagenes?: Imagen[];
     temasUnidad?: string[];
-    alcance?: "materia" | "unidad" | "tema";
+    alcance?: "materia" | "unidad" | "tema" | "seleccion";
+    seleccion?: { unidad: string; completa: boolean; temas: string[] }[];
   };
   if (!ESQUEMAS[modo]) return Response.json({ error: "Modo inválido" }, { status: 400 });
   if (modo === "repaso" && !imagenes?.length) return Response.json({ error: "Sube al menos una foto de tus apuntes." }, { status: 400 });
@@ -78,7 +79,11 @@ Fórmulas: las que tengan fracciones, integrales, sumatorias, raíces o matrices
 ${CONTEXTO_CUCSUR}`;
 
   const enfoque =
-    alcance === "materia"
+    alcance === "seleccion" && seleccion?.length
+      ? `Alcance: SELECCIÓN DEL ESTUDIANTE. Cubre únicamente esto:
+${seleccion.map((s) => `- ${s.unidad}${s.completa ? " (unidad completa)" : `: ${s.temas.join("; ")}`}`).join("\n")}
+Reparte el contenido de forma equilibrada entre lo seleccionado y no incluyas temas fuera de la lista.`
+      : alcance === "materia"
       ? `Alcance: TODA LA MATERIA. Unidades del programa: ${temasUnidad?.join("; ")}.
 Haz un repaso integral que recorra las unidades en orden, destacando las ideas y fórmulas más importantes de cada una (no profundices en un solo tema). Reparte preguntas, fichas o problemas entre varias unidades.`
       : alcance === "unidad"

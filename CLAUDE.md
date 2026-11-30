@@ -61,6 +61,7 @@ Diferencia clave a defender en la exposición: **"La IA percibe, el sistema expe
 - **Hosting:** Vercel (gratis), conectado al repo de GitHub → deploy automático. *(Pendiente crear cuenta.)*
 - **GitHub:** usuario `danielaramirez14`. Repo sugerido: `mecabox`.
 - **Base de datos + auth + storage de fotos:** Supabase (plan Free), proyecto `mecabox`, región Americas, Data API y RLS automáticos activados.
+  - Página publicada: https://mecabox-lab.vercel.app (también mecabox-self.vercel.app). Ya no usar mecabox-cucsur.
   - `NEXT_PUBLIC_SUPABASE_URL=https://xkxacxxxatuvmqgepygg.supabase.co`
   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_t2C6UbALT83_TZMt-oYCKQ_Hcbild2U`
   - La contraseña de la base de datos la tiene Daniela guardada (no está aquí).

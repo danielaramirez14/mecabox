@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Brain, EyeOff, Loader2 } from "lucide-react";
-import { supabase, subirImagenes } from "@/lib/supabase";
+import { supabase, subirImagenes, revisarContenido, mensajeError } from "@/lib/supabase";
 import { AREAS } from "@/lib/experto/tipos";
 import { MATERIAS } from "@/lib/plan";
 import { useSesion } from "@/components/useSesion";
@@ -47,6 +47,12 @@ export default function NuevaPublicacion() {
     setEnviando(true);
     setError(null);
     try {
+      const motivo = await revisarContenido(`${titulo}\n${problema}\n${solucion}`, [...fotos, ...fotosSolucion].map((f) => ({ mimeType: f.mimeType, data: f.data })));
+      if (motivo) {
+        setError(motivo);
+        setEnviando(false);
+        return;
+      }
       const urls = await subirImagenes(usuario.id, fotos.map((f) => f.archivo));
       const urlsSol = await subirImagenes(usuario.id, fotosSolucion.map((f) => f.archivo));
       const { data, error: err } = await supabase
@@ -61,7 +67,7 @@ export default function NuevaPublicacion() {
       sessionStorage.removeItem("mecabox:borrador");
       router.push(`/foro/${data.id}`);
     } catch (err) {
-      setError((err as Error).message);
+      setError(mensajeError(err));
       setEnviando(false);
     }
   }

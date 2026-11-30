@@ -19,6 +19,23 @@ export async function api<T>(ruta: string, cuerpo: unknown): Promise<T> {
 
 export type { Session };
 
+/** Revisa texto/fotos con el moderador antes de publicar. Regresa el motivo si no se permite, o null si está bien. */
+export async function revisarContenido(texto: string, fotos: { mimeType: string; data: string }[] = []): Promise<string | null> {
+  try {
+    const r = await api<{ permitido: boolean; motivo?: string }>("/api/moderar", { texto, imagenes: fotos });
+    return r.permitido ? null : r.motivo || "El contenido no cumple las normas de la comunidad.";
+  } catch {
+    return null;
+  }
+}
+
+/** Convierte errores de la base de datos en mensajes entendibles. */
+export function mensajeError(e: unknown): string {
+  const m = (e as { message?: string })?.message ?? String(e);
+  if (m.includes("MECABOX_INAPROPIADO")) return "El texto contiene lenguaje inapropiado. Revísalo y vuelve a intentarlo.";
+  return m;
+}
+
 /** Sube imágenes (ya reducidas) al bucket "fotos" dentro de la carpeta del usuario y regresa sus URLs públicas. */
 export async function subirImagenes(usuarioId: string, archivos: Blob[], prefijo = ""): Promise<string[]> {
   const urls: string[] = [];
