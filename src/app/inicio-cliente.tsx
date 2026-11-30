@@ -32,6 +32,20 @@ export function BuscadorInicio() {
   );
 }
 
+export function AvisoCuentaEliminada() {
+  const [ver, setVer] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setVer(new URLSearchParams(window.location.search).get("cuenta") === "eliminada");
+  }, []);
+  if (!ver) return null;
+  return (
+    <div className="border-b border-borde bg-exito-suave px-4 py-3 text-center text-sm text-exito">
+      Tu cuenta se eliminó correctamente. Gracias por haber formado parte de MecaBox.
+    </div>
+  );
+}
+
 export function RecientesInicio() {
   const [pubs, setPubs] = useState<Publicacion[] | null>(null);
   useEffect(() => {

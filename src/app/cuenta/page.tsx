@@ -213,7 +213,7 @@ function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: 
           )}
         </section>
         <section>
-          <h2 className="mb-1 font-semibold">Mis publicaciones</h2>
+          <h2 id="mis-publicaciones" className="mb-1 scroll-mt-20 font-semibold">Mis publicaciones</h2>
           <p className="mb-3 text-xs text-tinta-suave">Incluye las anónimas; solo tú las ves aquí.</p>
           <div className="space-y-2">
             {mias.length === 0 ? (
@@ -224,7 +224,73 @@ function MiCuenta({ id, correo, perfil }: { id: string; correo: string; perfil: 
           </div>
         </section>
       </div>
+
+      <EliminarCuenta publicaciones={mias.length} />
     </div>
+  );
+}
+
+function EliminarCuenta({ publicaciones }: { publicaciones: number }) {
+  const router = useRouter();
+  const [abierto, setAbierto] = useState(false);
+  const [entiendo, setEntiendo] = useState(false);
+  const [borrando, setBorrando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function eliminar() {
+    setBorrando(true);
+    setError(null);
+    const { error } = await supabase.rpc("eliminar_mi_cuenta");
+    if (error) {
+      setError(error.message);
+      setBorrando(false);
+      return;
+    }
+    await supabase.auth.signOut();
+    router.push("/?cuenta=eliminada");
+  }
+
+  return (
+    <section className="mt-12 border-t border-borde pt-6">
+      <h2 className="font-semibold">Eliminar cuenta</h2>
+      <p className="mt-1 text-sm text-tinta-suave">
+        Se borran tu perfil, tu foto, tus seguidores, tus notificaciones y tu progreso de estudio. Esta acción no se puede deshacer.
+      </p>
+      {!abierto ? (
+        <button onClick={() => setAbierto(true)} className="btn-secundario mt-3 text-error hover:bg-error-suave">
+          Eliminar mi cuenta
+        </button>
+      ) : (
+        <div className="tarjeta mt-4 space-y-4 border-error/30 p-5">
+          <div className="rounded-lg border border-aviso/30 bg-aviso-suave p-4 text-sm">
+            <p className="font-medium text-aviso">Antes de continuar, revisa tus publicaciones</p>
+            <p className="mt-1">
+              Tus publicaciones y respuestas <strong>no se borrarán</strong>: se quedarán en el foro como “Usuario eliminado” para que sigan ayudando a
+              otras personas. Si hay alguna que prefieras no dejar, bórrala antes desde{" "}
+              <a href="#mis-publicaciones" className="font-medium text-acento-fuerte underline">Mis publicaciones</a>
+              {publicaciones > 0 ? ` (tienes ${publicaciones})` : ""}.
+            </p>
+          </div>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" checked={entiendo} onChange={(e) => setEntiendo(e.target.checked)} className="mt-0.5 accent-[var(--acento)]" />
+            Entiendo que mi cuenta se eliminará de forma permanente.
+          </label>
+          {error && <p className="rounded-lg bg-error-suave p-3 text-sm text-error">{error}</p>}
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={eliminar}
+              disabled={!entiendo || borrando}
+              className="btn-primario bg-error hover:bg-error/90"
+            >
+              {borrando && <Loader2 className="h-4 w-4 animate-spin" />} Eliminar mi cuenta definitivamente
+            </button>
+            <button onClick={() => { setAbierto(false); setEntiendo(false); }} className="btn-secundario">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 

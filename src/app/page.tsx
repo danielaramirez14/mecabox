@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Cpu, MessagesSquare, Network } from "lucide-react";
-import { BuscadorInicio, RecientesInicio } from "./inicio-cliente";
+import { AvisoCuentaEliminada, BuscadorInicio, RecientesInicio } from "./inicio-cliente";
 import { REGLAS, DIAGNOSTICOS } from "@/lib/experto/base";
 import { MATERIAS } from "@/lib/plan";
 
@@ -15,6 +15,7 @@ export default function Inicio() {
   const conTemario = MATERIAS.filter((m) => m.unidades.length).length;
   return (
     <div>
+      <AvisoCuentaEliminada />
       <section className="border-b border-borde bg-superficie">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
           <p className="titulo-seccion mb-3 text-acento-fuerte">Para estudiantes de Ingeniería Mecatrónica</p>
