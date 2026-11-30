@@ -11,9 +11,9 @@
   --borde: #e4e2dc;          /* líneas y bordes */
   --tinta: #23262b;          /* texto principal (gris carbón) */
   --tinta-suave: #5c6169;    /* texto secundario */
-  --acento: #ee6a1f;         /* naranja IMECA */
-  --acento-fuerte: #c2530f;  /* naranja para texto/enlaces (mejor contraste) */
-  --acento-suave: #fdf0e7;   /* fondo naranja muy tenue */
+  --acento: #e87a00;         /* naranja del logo de MecaBox */
+  --acento-fuerte: #b35e00;  /* naranja para texto/enlaces (mejor contraste) */
+  --acento-suave: #fdf2e4;   /* fondo naranja muy tenue */
   --exito: #2f7d4f;
   --exito-suave: #eaf5ee;
   --aviso: #9a6b00;
