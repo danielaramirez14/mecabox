@@ -368,7 +368,7 @@ function CambiarUsuario({ perfil }: { perfil: Perfil }) {
           </div>
           <div className="rounded-lg border border-aviso/30 bg-aviso-suave p-3 text-sm">
             <strong>Solo puedes cambiar tu usuario una vez cada 2 semanas.</strong> Si lo cambias hoy, podrás volver a cambiarlo a partir del{" "}
-            {siguiente}. Tu usuario anterior quedará apartado esas 2 semanas para que nadie más lo tome.
+            {siguiente}. Tu usuario anterior quedará apartado esas 2 semanas: nadie más podrá tomarlo, pero tú sí podrás recuperarlo cuando vuelvas a poder cambiar.
           </div>
         </form>
       )}
