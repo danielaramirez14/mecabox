@@ -1,6 +1,6 @@
 # MecaBox — Contexto del proyecto
 
-> Archivo de contexto para Claude Code. Léelo completo antes de empezar. Última actualización: 30 nov 2026.
+> Archivo de contexto para Claude Code. Léelo completo antes de empezar. Última actualización: 30 nov 2026 (noche).
 
 ## Quién y para qué
 - **Autora:** Daniela Elizabeth Ramírez Alvarado, Ing. Mecatrónica (7.º semestre), CUCostaSur (antes CUCSur), Universidad de Guadalajara, Autlán de Navarro, Jalisco.
@@ -16,6 +16,7 @@
 - Avisos de "destructive operations" en Supabase: **confirmarlos sin preguntar** si el SQL es normal (permisos, vistas, políticas); preguntar solo si borra datos reales.
 - Nunca escribir contraseñas, claves secretas ni secretos de OAuth: ella los pega. Captchas también los hace ella.
 - Cuidar uso de tokens/contexto.
+- **No actualizar el reporte ni el guion** salvo que ella lo pida (gasta tokens).
 
 ## Qué es MecaBox
 Lema: **"Abre la caja, encuentra la solución."** Texto superior: "Para la comunidad de Ingeniería Mecatrónica". Descripción: "Hecho por y para la comunidad mecatrónica…". Abierta a cualquier persona (alumnos, profes, egresados, curiosos, otras instituciones).
@@ -29,7 +30,11 @@ Lema: **"Abre la caja, encuentra la solución."** Texto superior: "Para la comun
 - Publicar con nombre o **anónimo real** (autor_id oculto por permisos de columna; vistas `publicaciones_vista` / `comentarios_vista`). Fotos en problema, solución y respuestas. Votos "me sirvió" en publicaciones y respuestas (anónimos). Marcar solución. Filtros (área, estado, sin responder, personas que sigo).
 - Perfil editable (foto + datos opcionales), perfil público `/perfil/[id]`, seguir/seguidores/seguidos, **notificaciones** (campanita: respuesta, solución, me sirvió, seguidor, bienvenida; se borran si se deshace la acción), recorrido de primer uso (`src/components/Recorrido.tsx`), **eliminar cuenta** (opción B: publicaciones quedan como "Usuario eliminado", con recordatorio previo).
 - **Moderación:** filtro de palabras en BD (trigger) + revisión con IA de texto y fotos (`/api/moderar`).
-- Login con correo o **Google** (Google Cloud proyecto "MecaBox", app en producción; correo de soporte `mecabox-soporte@googlegroups.com`).
+- Login con correo o **Google** (Google Cloud proyecto "MecaBox", app en producción; correo de soporte `mecabox-soporte@googlegroups.com`, grupo de la cuenta Google secundaria de Daniela, `/u/1/`; "Quiénes pueden publicar" = cualquiera).
+- **Usuario** (`perfiles.usuario`): reglas tipo Reddit (3–20, letras/números/_/-, único sin importar mayúsculas), se muestra sin @ en foro/respuestas/notificaciones (las vistas devuelven el usuario en `autor_nombre`); cambio con RPC `cambiar_usuario` cada 14 días, el anterior queda apartado 14 días (`usuarios_apartados`). `nombre` es opcional y solo se ve en el perfil. Componente `src/components/CampoUsuario.tsx` (disponible/ocupado en vivo). Cuentas de Google reciben usuario automático.
+- Iniciar sesión distingue correo sin cuenta (botón "Crear una cuenta con este correo"), cuenta solo de Google y contraseña incorrecta (RPC `estado_correo`). Barra de seguridad de contraseña (`src/components/FuerzaClave.tsx`, acepta media o fuerte) al crear cuenta y en `/cuenta/nueva-clave`.
+- **Reportes y administración:** botón Reportar (`src/components/Reportar.tsx`) en publicaciones, respuestas y perfiles; con 3 reportes distintos se oculta solo (`oculta`). Página `/admin` (solo tabla `administradores`; Daniela es admin): reportes agrupados (descartar, borrar, sancionar), cuentas sancionadas (quitar sanción) y sugerencias. Sanciones: restringida (no publica/responde/vota/sigue/reporta, por trigger `bloquear_sancionado`) o suspendida (`auth.users.banned_until`), 1/3/7/30 días o permanente, con correo. Franja roja en el encabezado si hay sanción vigente.
+- **Caja de sugerencias** `/sugerencias` (enlace "Enviar comentarios" en el pie): con o sin cuenta, 5 cada 8 h por cuenta o huella md5 de IP, filtro de groserías + revisión IA; avisa por correo a admins.
 
 ### MecaStudy
 - 60 materias con temario (`datos/fichas_temarios.json`; plan en `src/lib/plan.ts`). Selección libre con casillas: todo el contenido, unidades o temas; tema propio solo para la sesión (no se guarda como oficial). Modos: teoría, fichas, problemas, experimento en casa, simulacro, repaso de apuntes con fotos. Sesiones guardadas ("Continuar estudiando", borrar, ver todas).
@@ -52,16 +57,19 @@ Labs E-07, E-08 (KUKA), E-09, E-12, E-13, P-13, S-2 Laboratorio 3D (nombre ofici
 - Todo gratis. `*.docx` y `*.pdf` están en `.gitignore` (reporte con datos personales).
 
 ## Entregables hechos
-- `Reporte Final MecaBox.docx/.pdf` (8 páginas, formato del Avance 1; script generador en el scratchpad de la sesión, no en el repo) y `Guion demo MecaBox.md`.
+- `Reporte Final MecaBox.docx/.pdf` (8 páginas, fecha 30 nov 2026, ya incluye lo del 30 nov; generador `reporte.py` en el scratchpad de la sesión, no en el repo) y `Guion demo MecaBox.md`.
 
 ### Correos (hecho 30 nov 2026)
 - Remitente **mecabox.avisos@gmail.com** (Gmail dedicado, contraseña de aplicación en Vercel `GMAIL_USUARIO`/`GMAIL_CLAVE` y en Supabase → Auth → SMTP, smtp.gmail.com:465).
 - `cambios_10.sql`: trigger en `notificaciones` (respuesta, solución, seguidor, bienvenida; los "me sirvió" no) y en `eliminar_mi_cuenta` → `encolar_correo` guarda en `correos_pendientes` y llama con pg_net a `/api/correo` (`src/lib/correo.ts`, nodemailer), que toma el correo con `tomar_correo(id)`. Preferencias en `preferencias_correo` (interruptor en Mi cuenta; enlace de baja `/avisos?t=token`).
 - "¿Olvidaste tu contraseña?" en `/cuenta` → `/cuenta/nueva-clave`. Plantillas de Supabase (confirmar cuenta, recuperar contraseña) en español.
+- Respuestas a correos van (Reply-To) al grupo de soporte. Logo de correos: `public/logo-correo.png` (fondo blanco para modo oscuro). Tipos en `src/lib/correo.ts`: bienvenida, respuesta, solucion, seguidor, avisos_activados, cuenta_eliminada, reporte_nuevo, sugerencia_nueva, sancion, sancion_retirada.
 - Límite: ~500 correos/día de Gmail. A futuro: Resend + dominio propio.
+
+### Lista de lanzamiento (hecha 30 nov 2026)
+Títulos por página (`layout.tsx` por carpeta; foro/[id] y perfil/[id] con `generateMetadata` vía `src/lib/supabase-servidor.ts`), `src/app/not-found.tsx` (404 en español), `sitemap.ts` y `robots.ts`, alt text, logo comprimido (11 KB), **Vercel Web Analytics** activado (plan Hobby, sin cookies → no hace falta banner). Asesor de seguridad de Supabase revisado (quedan solo avisos esperados).
 
 ## Pendientes (después de la expo)
 - **Programas faltantes:** Plan de Negocios II, Derecho Laboral, Seminario III (8.º, Daniela aún no los tiene), Taller de Lectura y Redacción, Ética, Seminario I; versiones completas de Precálculo, Cálculo Diferencial e Integral.
-- Página 404 en español, sitemap/robots.txt, títulos de Foro/MecaStudy/Mi cuenta, alt text en fotos, analíticas de Vercel.
 - Dominio propio (GitHub Student Pack da uno gratis 1 año). Validar/ampliar reglas con profesores.
-- Probar con una segunda cuenta: notificaciones, seguir, eliminar cuenta.
+- Probar con una segunda cuenta (p. ej. Jonatan_Ramos): reportes y sanciones, notificaciones, seguir, eliminar cuenta.
