@@ -22,7 +22,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-borde bg-superficie">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-tinta-suave sm:flex-row sm:justify-between">
             <span>MecaBox · Ingeniería Mecatrónica · CUCSur, Universidad de Guadalajara</span>
-            <span>Proyecto final de Sistemas Expertos · 2026</span>
+            <span className="flex gap-4">
+              <a href="/privacidad" className="hover:text-tinta">Privacidad</a>
+              <a href="/terminos" className="hover:text-tinta">Términos</a>
+              <span>Proyecto final de Sistemas Expertos · 2026</span>
+            </span>
           </div>
         </footer>
       </body>
