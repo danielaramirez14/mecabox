@@ -3307,5 +3307,350 @@
     ]
    }
   ]
+ },
+ {
+  "clave": "IE140",
+  "materia": "Liderazgo",
+  "url": "archivo de Daniela",
+  "fuente": "CUCostaSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad 1. Líder",
+    "temas": [
+     "¿Qué es un líder?",
+     "1.1.1 Características de un líder",
+     "Liderazgo",
+     "¿Por qué es importante el liderazgo?",
+     "Los líderes ¿nacen o se hacen?"
+    ]
+   },
+   {
+    "nombre": "Unidad 2. Liderazgo y Dirección",
+    "temas": [
+     "Concepto de Liderazgo y Dirección",
+     "El papel del líder o directivo",
+     "Ventajas y desventajas de un líder",
+     "Nueve características de un líder moderno"
+    ]
+   },
+   {
+    "nombre": "Unidad 3. Administración y liderazgo",
+    "temas": [
+     "Liderazgo vs Administración",
+     "3.1.1 Diferencia entre administrador (jefe) y líder",
+     "Funciones administrativas del Liderazgo",
+     "Funciones interpersonales",
+     "Funciones informativas",
+     "Funciones decisionales"
+    ]
+   },
+   {
+    "nombre": "Unidad 4. Rasgos y ética del liderazgo",
+    "temas": [
+     "Concepto de Ética",
+     "Personalidad y rasgos",
+     "Modelo de las cinco grandes dimensiones de la personalidad",
+     "Rasgos de los líderes efectivos"
+    ]
+   },
+   {
+    "nombre": "Unidad 5. Personalidades de los líderes y Estilos de liderazgo",
+    "temas": [
+     "¿Qué es la personalidad?",
+     "Personalidad del líder resuelto",
+     "Personalidad del líder persistente",
+     "Personalidad del líder arriesgado",
+     "Personalidad del líder intuitivo",
+     "Personalidad del líder apasionado",
+     "Personalidad del líder persuasivo",
+     "Personalidad del líder rebelde",
+     "Estilos de liderazgo",
+     "Liderazgo estructurador",
+     "Liderazgo entrenador",
+     "Liderazgo alentador",
+     "Liderazgo Visionario",
+     "Liderazgo delegador",
+     "Liderazgo coercitivo",
+     "Liderazgo autoritario",
+     "Liderazgo afiliativo",
+     "Liderazgo democrático",
+     "Liderazgo marcapasos",
+     "Liderazgo situacional o integrador",
+     "Liderazgo ético"
+    ]
+   },
+   {
+    "nombre": "Unidad 6. Cualidades de un líder",
+    "temas": [
+     "Una visión convincente",
+     "Habilidad de inspirar",
+     "Iniciativa, enfoque en los resultados, valor y tenacidad",
+     "Perseverancia"
+    ]
+   },
+   {
+    "nombre": "Unidad 7. Habilidades de un líder",
+    "temas": [
+     "Habilidad Física",
+     "Habilidad Intelectual",
+     "Habilidades conceptuales",
+     "Habilidades técnicas",
+     "Habilidades Interpersonales",
+     "Habilidades sociales",
+     "Megahabilidades del liderazgo según Burt Nanus"
+    ]
+   },
+   {
+    "nombre": "Unidad 8. Liderazgo e inteligencia emocional",
+    "temas": [
+     "Inteligencia emocional",
+     "Componentes de la inteligencia emocional",
+     "Características de la inteligencia emocional",
+     "Los líderes y la inteligencia emocional"
+    ]
+   },
+   {
+    "nombre": "Unidad 9. Liderazgo sustentable",
+    "temas": [
+     "Desarrollo Sustentable",
+     "Desarrollo Sostenible",
+     "Objetivos del Desarrollo Sostenible",
+     "Liderazgo sustentable",
+     "La ecoeficiencia empresarial",
+     "Objetivos y criterios de la ecoeficiencia",
+     "El liderazgo sostenible",
+     "Incorporación de la sustentabilidad y la responsabilidad social como valores de la empresa",
+     "Responsabilidad Social Empresarial (RSE)",
+     "¿La actividad empresarial afecta el ambiente?"
+    ]
+   },
+   {
+    "nombre": "Unidad 10. Antecedentes del liderazgo",
+    "temas": [
+     "El estudio científico del liderazgo",
+     "Factores culturales que dificultaron el estudio del liderazgo",
+     "Precursores del Liderazgo",
+     "Frederick Taylor",
+     "Elton Mayo",
+     "Douglas MacGregor",
+     "Rensis Likert"
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE004",
+  "materia": "Plan de Negocios I",
+  "url": "archivo de Daniela",
+  "fuente": "CUCostaSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad 1: Introducción al Emprendimiento y Nuevas Modalidades de Negocio",
+    "temas": [
+     "1.1. Motivación para Emprender",
+     "Importancia del emprendimiento en el desarrollo personal y profesional.",
+     "Impacto económico y social del emprendimiento.",
+     "Casos de éxito: emprendedores mexicanos y globales.",
+     "1.2. Mentalidad Emprendedora",
+     "Cambio de mentalidad: de empleado a emprendedor.",
+     "Adaptación al riesgo y la incertidumbre.",
+     "La importancia de la resiliencia y la persistencia.",
+     "1.3. Modalidades Emergentes de Negocio",
+     "Negocios digitales y su auge.",
+     "Emprendimientos sustentables y sociales.",
+     "Freelance y el desarrollo de una marca personal"
+    ]
+   },
+   {
+    "nombre": "Unidad 2: Desarrollo de la Marca Personal en el Contexto Emprendedor",
+    "temas": [
+     "2.1. Definición y Beneficios de la Marca Personal",
+     "Qué es una marca personal y por qué es crucial para los emprendedores.",
+     "Diferenciación en el mercado a través de la marca personal.",
+     "2.2. Elementos Clave de una Marca Personal Sólida",
+     "Autoconocimiento: fortalezas, valores, y visión.",
+     "Comunicación y presencia en medios digitales.",
+     "Herramientas para construir y gestionar una marca personal.",
+     "2.3. Integración de la Marca Personal en el Negocio",
+     "Cómo la marca personal potencia el negocio.",
+     "Casos de estudio: emprendedores que han capitalizado su marca personal"
+    ]
+   },
+   {
+    "nombre": "Unidad 3: Definición del Negocio",
+    "temas": [
+     "3.1. Identificación de Oportunidades",
+     "Fuentes de oportunidades de negocio.",
+     "Tendencias actuales y futuras en el mercado.",
+     "3.2. Comprensión del Cliente y la Necesidad",
+     "Definición del mercado objetivo.",
+     "Identificación y análisis de las necesidades del cliente.",
+     "3.3. Propuesta de Valor",
+     "Definición de la propuesta de valor.",
+     "Cómo diferenciar la oferta de valor en un mercado competitivo."
+    ]
+   },
+   {
+    "nombre": "Unidad 4: Modelo de Negocio",
+    "temas": [
+     "4.1. Componentes del Modelo de Negocio",
+     "Elementos esenciales de un modelo de negocio.",
+     "Herramientas para diseñar modelos de negocio (ej. Business Model Canvas).",
+     "4.2. Tipologías de Modelos de Negocio",
+     "Modelos tradicionales versus modelos innovadores.",
+     "Ejemplos y casos de estudio.",
+     "4.3. Análisis de Viabilidad del Modelo",
+     "Evaluación de viabilidad económica, operativa y técnica.",
+     "Riesgos y cómo mitigarlos."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "I3780",
+  "materia": "Formulación y Evaluación de Proyectos",
+  "url": "archivo de Daniela",
+  "fuente": "CUCostaSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad 1. Marco teórico y estratégico",
+    "temas": [
+     "1.1 Concepto de Proyecto y Proyecto de Inversión.",
+     "1.2 Evolución Histórica de los Proyectos de Inversión.",
+     "1.3 Importancia de los Proyectos en la Planeación.",
+     "1.4 Clasificación de Proyectos de Inversión.",
+     "1.5 Estructura de un Proyecto",
+     "1.6 Elaboración de matriz según modelo de negocio CANVAS",
+     "1.7 Plan estratégico del proyecto."
+    ]
+   },
+   {
+    "nombre": "Unidad 2. Estudio de factibilidad de mercado",
+    "temas": [
+     "2.1 Análisis del entorno.",
+     "2.2 Análisis de la oferta, la competencia.",
+     "2.3 Análisis de la demanda.",
+     "2.4 Análisis de los precios.",
+     "2.5 Sondeo de mercado.",
+     "2.6 Canales de distribución y comercialización.",
+     "2.7 Validación del mercado, producto o servicio"
+    ]
+   },
+   {
+    "nombre": "Unidad 3. Estudio de factibilidad técnica",
+    "temas": [
+     "3.1 Requerimientos técnicos",
+     "3.2 Disponibilidad de insumos y materiales",
+     "3.3 Capacidad instalada y escalabilidad",
+     "3.4 Insumos, materia prima y materiales auxiliares",
+     "3.5 Evaluación de procesos",
+     "3.6 Diseño de instalaciones, croquis",
+     "3.7 Guión de factibilidad técnica"
+    ]
+   },
+   {
+    "nombre": "Unidad 4. Estudio de factibilidad administrativo/legal/ambiental",
+    "temas": [
+     "4.1 Estructura organizacional",
+     "4.2 Gestión administrativa del proyecto",
+     "4.3 Marco legal aplicable",
+     "4.5 Diagnóstico e identificación del impacto ambiental",
+     "4.5 Sustentabilidad del proyecto",
+     "4.6 Guión de factibilidad administrativa/legal/ambiental"
+    ]
+   },
+   {
+    "nombre": "Unidad 5. Estudio de factibilidad económica",
+    "temas": [
+     "5.1 Presupuesto del proyecto (activo fijo, capital de trabajo, ingresos y egresos).",
+     "5.2 Cálculo de necesidades de financiamiento.",
+     "5.3 Estado de situación financiera o balance general.",
+     "5.4 Estados de Resultados del Proyecto.",
+     "5.5 Flujo de Efectivo del proyecto.",
+     "5.6 Valor actual Neto.",
+     "5.7 Tasa Interna de Retorno.",
+     "5.8 Punto de equilibrio.",
+     "5.9 Relación costo-beneficio.",
+     "5.10 Guión de factibilidad económica."
+    ]
+   }
+  ]
+ },
+ {
+  "clave": "IE129",
+  "materia": "Seminario de Actualización Tecnológica II (Proyecto Modular II)",
+  "url": "archivo de Daniela",
+  "fuente": "CUCostaSur (proporcionada por Daniela)",
+  "encontrada": true,
+  "unidades": [
+   {
+    "nombre": "Unidad 1. Planeación avanzada del proyecto",
+    "temas": [
+     "1.1. Revisión del protocolo de investigación.",
+     "1.2. Definición detallada del alcance técnico del proyecto.",
+     "1.3. Desglose estructurado del trabajo (Work Breakdown Structure, WBS).",
+     "1.4. Cronogramas y gestión de tiempos con herramientas avanzadas.",
+     "1.5. Identificación de riesgos técnicos y diseño de estrategias de mitigación."
+    ]
+   },
+   {
+    "nombre": "Unidad 2. Redacción y estructuración del documento del proyecto",
+    "temas": [
+     "2.1. Uso del procesador de textos y formato de entrega.",
+     "2.2. Configuración de página, márgenes y distribución del documento.",
+     "2.3. Tipografía, tamaños, alineación e interlineado.",
+     "2.4. Numeración de páginas, índices automáticos",
+     "2.5. Inserción, numeración y descripción de imágenes.",
+     "2.6. Gestión de referencias bibliográficas en formato IEEE.",
+     "Gestor de referencias bibliográficas Zotero",
+     "2.7. Revisión y corrección con base en retroalimentación del asesor."
+    ]
+   },
+   {
+    "nombre": "Unidad 3. Diseño conceptual y técnico del proyecto",
+    "temas": [
+     "3.1. Elaboración de diagramas y esquemas (mecánicos, electrónicos y de control).",
+     "3.2. Selección de componentes y materiales: criterios técnicos y económicos.",
+     "3.3. Simulación y modelado previo del sistema:",
+     "Herramientas CAD/CAE para diseño mecánico.",
+     "Simuladores de circuitos, sistemas electrónicos y algoritmos de control.",
+     "3.4. Validación preliminar del diseño."
+    ]
+   },
+   {
+    "nombre": "Unidad 4. Desarrollo del marco teórico del proyecto",
+    "temas": [
+     "4.1. Identificación de fundamentos teóricos relevantes en Mecatrónica:",
+     "Bases de diseño mecánico.",
+     "Principios electrónicos y de control aplicables.",
+     "Fundamentos informáticos y algoritmos relacionados.",
+     "4.2. Estado del arte: análisis de investigaciones y proyectos similares.",
+     "4.3. Redacción técnica y coherente del marco teórico.",
+     "4.4. Integración del marco teórico al documento del proyecto."
+    ]
+   },
+   {
+    "nombre": "Unidad 5. Seguridad, Normatividad y Certificación del Producto",
+    "temas": [
+     "5.1. Gestión Seguridad del producto",
+     "Análisis y evaluación de riesgos.",
+     "Seguridad eléctrica.",
+     "Seguridad mecánica.",
+     "Compatibilidad electromagnética.",
+     "Ergonomía.",
+     "Confiabilidad del producto.",
+     "5.2. Regulaciones y cumplimiento normativo en México",
+     "Normas Oficiales Mexicanas, NOM.",
+     "Certificación ANCE.",
+     "Regulaciones de COFEPRIS, cuando corresponda.",
+     "Requisitos de etiquetado.",
+     "Eficiencia energética.",
+     "Requisitos para importación y exportación."
+    ]
+   }
+  ]
  }
 ]

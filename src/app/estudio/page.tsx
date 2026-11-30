@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { BookOpen, ChevronDown, ClipboardCheck, FlaskConical, Layers, Loader2, Minus, NotebookPen, Plus, Sigma, ExternalLink, X } from "lucide-react";
 import { api, supabase } from "@/lib/supabase";
 import { MATERIAS, type Materia } from "@/lib/plan";
@@ -43,6 +44,51 @@ const NOMBRE_MODO: Record<string, string> = {
   teoria: "Teoría", fichas: "Fichas", problemas: "Problemas", experimento: "Experimento", examen: "Simulacro", repaso: "Repaso de apuntes",
 };
 const llaveCache = (clave: string, marcados: string[], modo: string) => `${clave}|${[...marcados].sort().join(";")}|${modo}`;
+
+const esSeminario = (m: Materia) => m.nombre.startsWith("Seminario de Actualización");
+
+/** Los seminarios no tienen examen: son revisión de avances del proyecto modular. Se ofrece resolver dudas del proyecto. */
+function PanelSeminario({ materia }: { materia: Materia }) {
+  const router = useRouter();
+  const [duda, setDuda] = useState("");
+  function llevar(e: React.FormEvent) {
+    e.preventDefault();
+    if (!duda.trim()) return;
+    sessionStorage.setItem("mecabox:consulta", `${duda.trim()}
+(Duda de mi proyecto modular, ${materia.nombre})`);
+    router.push("/asistente");
+  }
+  return (
+    <div className="space-y-3 border-t border-borde bg-fondo px-3 py-3 text-xs">
+      <p className="text-tinta-suave">
+        Esta materia consiste en la revisión de avances de tu proyecto modular; no tiene examen. Aquí puedes resolver dudas técnicas de tu proyecto.
+      </p>
+      <form onSubmit={llevar} className="space-y-2">
+        <textarea
+          value={duda}
+          onChange={(e) => setDuda(e.target.value)}
+          rows={3}
+          className="campo text-xs"
+          placeholder="Describe tu duda: qué estás construyendo, qué falla o qué necesitas decidir."
+        />
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-primario px-3 py-1.5 text-xs" disabled={!duda.trim()}>Analizar con el asistente</button>
+          <Link href="/foro/nueva" className="btn-secundario px-3 py-1.5 text-xs">Preguntar en el foro</Link>
+        </div>
+      </form>
+      {materia.unidades.length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-tinta-suave hover:text-tinta">Ver contenido del programa</summary>
+          <ul className="mt-2 list-disc space-y-0.5 pl-4 text-tinta-suave">
+            {materia.unidades.map((u) => (
+              <li key={u.nombre}>{u.nombre}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
 
 /** Cada elemento seleccionable es un tema de una unidad; si la unidad no tiene temas, la unidad misma. */
 const llaveDe = (unidad: string, tema: string) => `${unidad}||${tema}`;
@@ -288,15 +334,20 @@ export default function Estudio() {
         {/* Selector */}
         <aside className="space-y-2">
           {materias.map((m) => (
-            <div key={m.clave} className={`tarjeta overflow-hidden ${clave === m.clave ? "border-acento/60" : ""}`}>
+            <div key={m.clave} className={`tarjeta overflow-hidden ${esSeminario(m) ? "bg-superficie-2" : ""} ${clave === m.clave ? "border-acento/60" : ""}`}>
               <button onClick={() => elegirMateria(m)} className="flex w-full items-start justify-between gap-2 px-3 py-2.5 text-left">
                 <span>
                   <span className="block text-sm font-medium">{m.nombre}</span>
-                  {!m.unidades.length && <span className="text-xs text-tinta-suave">Sin programa cargado</span>}
+                  {esSeminario(m) ? (
+                    <span className="text-xs text-tinta-suave">Revisión de avances del proyecto modular</span>
+                  ) : (
+                    !m.unidades.length && <span className="text-xs text-tinta-suave">Sin programa cargado</span>
+                  )}
                 </span>
                 <ChevronDown className={`mt-0.5 h-4 w-4 shrink-0 text-tinta-suave transition-transform ${clave === m.clave ? "rotate-180" : ""}`} />
               </button>
-              {clave === m.clave && (
+              {clave === m.clave && esSeminario(m) && <PanelSeminario materia={m} />}
+              {clave === m.clave && !esSeminario(m) && (
                 <div className="border-t border-borde bg-fondo px-2 py-2">
                   {unidades.length === 0 && (
                     <p className="px-1 py-1 text-xs text-tinta-suave">
