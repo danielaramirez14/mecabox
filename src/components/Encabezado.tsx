@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { Avatar } from "./Avatar";
 import { Notificaciones } from "./Notificaciones";
 import { useSesion } from "./useSesion";
+import { supabase } from "@/lib/supabase";
 
 const ENLACES = [
   { href: "/asistente", texto: "Asistente" },
@@ -79,6 +80,26 @@ export function Encabezado() {
           ))}
         </nav>
       )}
+      {usuario && <AvisoSancion id={usuario.id} />}
     </header>
+  );
+}
+
+/** Franja visible si la cuenta tiene una restricción vigente. */
+function AvisoSancion({ id }: { id: string }) {
+  const [s, setS] = useState<{ tipo: string; hasta: string | null; motivo: string } | null>(null);
+  useEffect(() => {
+    supabase
+      .from("sanciones")
+      .select("tipo, hasta, motivo")
+      .eq("usuario_id", id)
+      .maybeSingle()
+      .then(({ data }) => setS(data && (!data.hasta || new Date(data.hasta) > new Date()) ? data : null));
+  }, [id]);
+  if (!s) return null;
+  return (
+    <div className="border-t border-borde bg-error-suave px-4 py-2 text-center text-sm text-error">
+      Tu cuenta está restringida {s.hasta ? `hasta el ${new Date(s.hasta).toLocaleDateString("es-MX")}` : "de forma permanente"}: puedes leer, pero no publicar, responder, votar ni seguir. Motivo: {s.motivo}.
+    </div>
   );
 }

@@ -13,7 +13,7 @@
 - Usa Windows; no es experta en terminal: instrucciones muy concretas.
 - Lo que ella dice es **explicación, no texto literal** para la web: redactar textos de forma profesional.
 - Cuando dice "solo es pregunta / no lo hagas aún", **solo responder**, no implementar.
-- Antes de confirmar avisos de "destructive operations" en Supabase, **preguntarle**.
+- Avisos de "destructive operations" en Supabase: **confirmarlos sin preguntar** si el SQL es normal (permisos, vistas, políticas); preguntar solo si borra datos reales.
 - Nunca escribir contraseñas, claves secretas ni secretos de OAuth: ella los pega. Captchas también los hace ella.
 - Cuidar uso de tokens/contexto.
 
@@ -47,7 +47,7 @@ Labs E-07, E-08 (KUKA), E-09, E-12, E-13, P-13, S-2 Laboratorio 3D (nombre ofici
 ## Stack y cuentas
 - Next.js 16 (App Router, sin cacheComponents) + TypeScript + Tailwind v4. Páginas casi todas cliente; Supabase desde el navegador con RLS.
 - **Gemini:** clave `AQ.` solo en servidor (`GEMINI_API_KEY` en `.env.local` y Vercel), endpoint nativo con header `x-goog-api-key`. Modelos lite (`gemini-3.5-flash-lite`, respaldo `gemini-3.1-flash-lite`) porque responden en 1–3 s. Límite de uso por IP/usuario en `src/lib/limite.ts`.
-- **Supabase** `xkxacxxxatuvmqgepygg` (URL y publishable key en `.env.local`). SQL aplicado en orden: `supabase/esquema.sql`, `sembrar.sql`, `cambios_1.sql` … `cambios_14.sql` (todos ya ejecutados; el 14 agrega nombre de usuario único tipo Reddit, cambio cada 14 días con `cambiar_usuario`; el 13 aplica el Asesor de seguridad: fotos sin listado, triggers sin EXECUTE). Para correr SQL nuevo: abrir SQL Editor en el panel del navegador y usar `window.monaco.editor.getModels()[0].setValue(...)`.
+- **Supabase** `xkxacxxxatuvmqgepygg` (URL y publishable key en `.env.local`). SQL aplicado en orden: `supabase/esquema.sql`, `sembrar.sql`, `cambios_1.sql` … `cambios_15.sql` (todos ya ejecutados; el 15 agrega reportes, sanciones (`sanciones`, `banned_until`), administradores y página `/admin`; el 14 agrega nombre de usuario único tipo Reddit, cambio cada 14 días con `cambiar_usuario`; el 13 aplica el Asesor de seguridad: fotos sin listado, triggers sin EXECUTE). Para correr SQL nuevo: abrir SQL Editor en el panel del navegador y usar `window.monaco.editor.getModels()[0].setValue(...)`.
 - **GitHub** `danielaramirez14/mecabox` (privado) → **Vercel** proyecto `mecabox` (team danielaramirez), despliegue automático con `git push`.
 - Todo gratis. `*.docx` y `*.pdf` están en `.gitignore` (reporte con datos personales).
 

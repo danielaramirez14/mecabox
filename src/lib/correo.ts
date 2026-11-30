@@ -13,7 +13,19 @@ export interface DatosCorreo {
   actor?: string | null;
   publicacion_id?: number | null;
   actor_id?: string | null;
+  motivo?: string | null;
+  tipo_reporte?: string | null;
+  sancion?: string | null;
+  hasta?: string | null;
 }
+
+export const MOTIVOS: Record<string, string> = {
+  spam: "spam o publicidad",
+  ofensivo: "contenido ofensivo o inapropiado",
+  acoso: "acoso o ataques a una persona",
+  peligroso: "información peligrosa o engañosa",
+  otro: "otro motivo",
+};
 
 interface Contenido {
   asunto: string;
@@ -79,6 +91,44 @@ export function contenidoCorreo(tipo: string, d: DatosCorreo): Contenido | null 
         ],
         boton: { texto: "Ir a Mi cuenta", url: `${SITIO}/cuenta` },
         conBaja: true,
+      };
+    case "reporte_nuevo": {
+      const que = d.tipo_reporte === "comentario" ? "una respuesta" : d.tipo_reporte === "usuario" ? "un usuario" : "una publicación";
+      return {
+        asunto: "Nuevo reporte en MecaBox",
+        titulo: "Hay un reporte por revisar",
+        parrafos: [hola, `Alguien reportó ${que} por el motivo: ${MOTIVOS[d.motivo ?? ""] ?? d.motivo}.`],
+        boton: { texto: "Revisar reportes", url: `${SITIO}/admin` },
+        conBaja: false,
+      };
+    }
+    case "sancion": {
+      const permanente = !d.hasta;
+      const restringida = d.sancion === "restringida";
+      const que = restringida
+        ? "Tu cuenta fue restringida: puedes entrar y leer, pero no publicar, responder, votar, seguir ni reportar."
+        : "Tu cuenta fue suspendida: no podrás iniciar sesión.";
+      return {
+        asunto: restringida ? "Tu cuenta de MecaBox fue restringida" : "Tu cuenta de MecaBox fue suspendida",
+        titulo: restringida ? "Cuenta restringida" : "Cuenta suspendida",
+        parrafos: [
+          hola,
+          que,
+          `Duración: ${permanente ? "permanente" : `hasta el ${d.hasta}`}.`,
+          `Motivo: ${d.motivo ?? "incumplir las normas de la comunidad"}.`,
+          "Si crees que se trata de un error, responde a este correo y lo revisaremos.",
+        ],
+        boton: { texto: "Ver los términos de uso", url: `${SITIO}/terminos` },
+        conBaja: false,
+      };
+    }
+    case "sancion_retirada":
+      return {
+        asunto: "Tu cuenta de MecaBox ya no tiene restricciones",
+        titulo: "Restricción retirada",
+        parrafos: [hola, "Revisamos tu caso y tu cuenta vuelve a funcionar con normalidad. Gracias por tu paciencia."],
+        boton: { texto: "Ir a MecaBox", url: SITIO },
+        conBaja: false,
       };
     case "cuenta_eliminada":
       return {

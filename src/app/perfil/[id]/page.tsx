@@ -7,6 +7,7 @@ import { supabase, type Perfil, type Publicacion } from "@/lib/supabase";
 import { useSesion } from "@/components/useSesion";
 import { Avatar } from "@/components/Avatar";
 import { TarjetaPublicacion } from "@/components/TarjetaPublicacion";
+import { Reportar } from "@/components/Reportar";
 
 /* Perfil público: solo muestra lo que la persona publicó con su nombre (nunca lo anónimo). */
 export default function PerfilPublico() {
@@ -101,6 +102,7 @@ export default function PerfilPublico() {
             )}
           </div>
           {perfil.bio && <p className="mt-3 text-sm">{perfil.bio}</p>}
+          {!esYo && <div className="mt-2"><Reportar objetivo={{ tipo: "usuario", id: perfil.id }} /></div>}
           <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {[
               ["Publicaciones", pubs.length],

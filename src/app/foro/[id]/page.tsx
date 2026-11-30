@@ -11,6 +11,7 @@ import { Markdown } from "@/components/Markdown";
 import { GaleriaFotos } from "@/components/Avatar";
 import { SubirFotos, type Foto } from "@/components/SubirFotos";
 import { fecha, Autor } from "@/components/TarjetaPublicacion";
+import { Reportar } from "@/components/Reportar";
 
 interface Razonamiento {
   diagnosticos?: { id: string; certeza: number }[];
@@ -147,6 +148,7 @@ export default function Detalle() {
         <div className="mt-2 flex items-center gap-2 text-xs text-tinta-suave">
           <Autor id={p.autor_id} nombre={p.autor_nombre} avatar={p.autor_avatar} tam={22} />
           <span>· {fecha(p.created_at)}</span>
+          <span className="ml-auto"><Reportar objetivo={{ tipo: "publicacion", id: p.id }} propio={mia} /></span>
         </div>
 
         <h2 className="titulo-seccion mt-5 mb-1">Problema</h2>
@@ -214,6 +216,7 @@ export default function Detalle() {
                   <span>· {fecha(c.created_at)}</span>
                 </span>
                 <span className="flex items-center gap-3">
+                  <Reportar objetivo={{ tipo: "comentario", id: c.id }} propio={c.es_mio} />
                   {c.es_solucion ? (
                     <span className="inline-flex items-center gap-1 font-medium text-exito">
                       <CheckCircle2 className="h-3.5 w-3.5" /> Solución

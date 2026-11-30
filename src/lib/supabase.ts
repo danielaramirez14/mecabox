@@ -36,6 +36,11 @@ export function mensajeError(e: unknown): string {
   if (espera) return `Solo puedes cambiar tu usuario una vez cada 2 semanas. Podrás cambiarlo de nuevo el ${espera[1]}.`;
   if (m.includes("MECABOX_USUARIO_OCUPADO")) return "Ese usuario ya está en uso o no está disponible.";
   if (m.includes("perfiles_usuario")) return "Ese usuario ya está en uso o no es válido.";
+  const sancion = m.match(/MECABOX_RESTRINGIDO:([\d/]+|permanente)/);
+  if (sancion)
+    return sancion[1] === "permanente"
+      ? "Tu cuenta está restringida de forma permanente: no puedes publicar, responder, votar, seguir ni reportar."
+      : `Tu cuenta está restringida hasta el ${sancion[1]}: mientras tanto no puedes publicar, responder, votar, seguir ni reportar.`;
   if (m.includes("MECABOX_INAPROPIADO")) return "El texto contiene lenguaje inapropiado. Revísalo y vuelve a intentarlo.";
   return m;
 }

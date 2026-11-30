@@ -21,7 +21,8 @@ export default function Privacidad() {
       <h2>Para qué se usan</h2>
       <ul>
         <li>Permitirte iniciar sesión, publicar, responder y guardar tu progreso.</li>
-        <li>Mostrar tu usuario y foto en lo que publiques, excepto cuando eliges publicar de forma anónima: en ese caso nadie puede ver quién lo publicó.</li>
+        <li>Mostrar tu usuario y foto en lo que publiques, excepto cuando eliges publicar de forma anónima: en ese caso nadie puede ver quién lo publicó. La única excepción es la administración del sitio, que puede ver al autor de un contenido reportado solo para revisar el reporte.</li>
+        <li>Revisar reportes de la comunidad. Quien es reportado nunca sabe quién lo reportó.</li>
         <li>Enviarte correos de la cuenta (confirmación, recuperar contraseña, bienvenida, confirmación de cuenta eliminada) y avisos de actividad: respuestas, soluciones y nuevos seguidores. Los avisos se pueden desactivar en Mi cuenta o con el enlace al final de cada correo.</li>
         <li>Limitar el número de consultas por persona para que el servicio siga siendo gratuito.</li>
       </ul>
