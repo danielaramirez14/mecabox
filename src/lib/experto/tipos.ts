@@ -8,11 +8,11 @@ export type Area =
 
 export const AREAS: { id: Area; nombre: string; descripcion: string }[] = [
   { id: "electronica", nombre: "Electrónica", descripcion: "Arduino, circuitos, alimentación, sensores" },
-  { id: "control", nombre: "Control", descripcion: "PID, estabilidad, respuesta del sistema" },
-  { id: "mecanica", nombre: "Mecánica", descripcion: "Mecanismos, vibración, rodamientos, fatiga" },
-  { id: "programacion", nombre: "Programación", descripcion: "C/C++, Python, errores y lógica" },
-  { id: "robotica", nombre: "Robótica", descripcion: "KUKA, UR7e, cinemática, TCP" },
-  { id: "automatizacion", nombre: "Automatización", descripcion: "PLC, electroneumática, sensores industriales" },
+  { id: "control", nombre: "Control", descripcion: "PID, encoders, estabilidad y respuesta" },
+  { id: "mecanica", nombre: "Mecánica", descripcion: "Vibración, bandas, engranes, guías, fatiga, impresión 3D" },
+  { id: "programacion", nombre: "Programación", descripcion: "Arduino (C/C++) y Python: errores y lógica" },
+  { id: "robotica", nombre: "Robótica", descripcion: "KUKA, UR7e, TCP, seguridad y pinzas" },
+  { id: "automatizacion", nombre: "Automatización", descripcion: "PLC, neumática, sensores, motores y variadores" },
 ];
 
 export const nombreArea = (a: string) => AREAS.find((x) => x.id === a)?.nombre ?? a;

@@ -1,9 +1,10 @@
 import type { Diagnostico, Hecho, Regla } from "./tipos";
+import { HECHOS_AMPLIACION, REGLAS_AMPLIACION, DIAGNOSTICOS_AMPLIACION } from "./ampliacion";
 
 /* =====================================================================
    BASE DE CONOCIMIENTO DE MECABOX
    Hechos (preguntables o intermedios), reglas SI–ENTONCES y diagnósticos.
-   Electrónica/Arduino es el área más completa.
+   16 reglas por área (96 en total); la ampliación de 40 reglas está en ampliacion.ts.
    ===================================================================== */
 
 export const HECHOS: Hecho[] = [
@@ -102,6 +103,7 @@ export const HECHOS: Hecho[] = [
   { id: "bobina_duplicada", area: "automatizacion", texto: "La misma bobina/salida se escribe en dos lugares del ladder", pregunta: "¿En tu programa ladder la misma salida (bobina) aparece en más de un renglón?" },
   { id: "salida_no_responde_ladder", area: "automatizacion", texto: "Una salida no hace lo que indica su renglón", pregunta: "¿Una salida no obedece al renglón que debería activarla?" },
   { id: "falla_neumatica", area: "automatizacion", texto: "Hay una falla en el suministro neumático" },
+  ...HECHOS_AMPLIACION,
 ];
 
 export const REGLAS: Regla[] = [
@@ -172,6 +174,7 @@ export const REGLAS: Regla[] = [
   { id: "A6", area: "automatizacion", si: [{ hecho: "cilindro_golpea", valor: true }], entonces: "D_REGULADOR_CAUDAL", fc: 0.85, porque: "La velocidad del cilindro se controla estrangulando el aire de escape." },
   { id: "A7", area: "automatizacion", si: [{ hecho: "salida_activa_sin_carga", valor: true }], entonces: "D_CABLEADO_SALIDA", fc: 0.8, porque: "Si el PLC activa la salida, la falla está en el circuito externo: común, fusible, relé o carga." },
   { id: "A8", area: "automatizacion", si: [{ hecho: "salida_no_responde_ladder", valor: true }, { hecho: "bobina_duplicada", valor: true }], entonces: "D_BOBINA_DUPLICADA", fc: 0.9, porque: "En el escaneo del PLC, el último renglón que escribe una bobina es el que gana." },
+  ...REGLAS_AMPLIACION,
 ];
 
 export const DIAGNOSTICOS: Diagnostico[] = [
@@ -222,6 +225,7 @@ export const DIAGNOSTICOS: Diagnostico[] = [
   { id: "D_REGULADOR_CAUDAL", area: "automatizacion", titulo: "Velocidad del cilindro sin regular", causa: "El aire sale libremente y el pistón acelera sin control.", solucion: ["Instala reguladores de caudal unidireccionales en las salidas del cilindro.", "Regula el escape (meter-out) para un movimiento suave.", "Si el cilindro lo tiene, ajusta la amortiguación de final de carrera."] },
   { id: "D_CABLEADO_SALIDA", area: "automatizacion", titulo: "Falla en el circuito externo de la salida", causa: "El PLC activa la salida, pero algo entre la salida y la carga no está bien.", solucion: ["Verifica que el común de salidas tenga alimentación.", "Revisa fusibles y relés intermedios.", "Mide voltaje en la carga con la salida activa.", "Verifica que la carga no exceda la corriente de la salida (usa un relé si es necesario)."] },
   { id: "D_BOBINA_DUPLICADA", area: "automatizacion", titulo: "Bobina duplicada en ladder", causa: "Dos renglones escriben la misma salida y el último sobrescribe al primero en cada escaneo.", solucion: ["Deja una sola bobina por salida.", "Combina las condiciones en paralelo (OR) en un solo renglón.", "Si necesitas set/reset, usa SET/RST (o S/R) en lugar de bobinas normales."] },
+  ...DIAGNOSTICOS_AMPLIACION,
 ];
 
 export const hechoPorId = (id: string) => HECHOS.find((h) => h.id === id);
