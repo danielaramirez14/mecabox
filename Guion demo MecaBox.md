@@ -54,4 +54,4 @@ Señalar los números: 56 reglas, 41 diagnósticos, 60 materias con programa.
 - *¿Cómo aprende?* → Por casos: cada problema resuelto en el foro se reutiliza en las siguientes búsquedas.
 - *¿Qué pasa si ninguna regla aplica?* → Lo dice claramente, da una orientación marcada como generativa y ofrece preguntar a la comunidad.
 - *¿Es segura?* → Las contraseñas las maneja Supabase cifradas, cada tabla tiene reglas de acceso, las claves secretas solo están en el servidor y pasé el asesor de seguridad de Supabase.
-- *¿Cuántas reglas tiene?* → 56 en 6 áreas; Electrónica es la más completa con 16.
+- *¿Cuántas reglas tiene?* → 96 en 6 áreas (16 por área), con 79 diagnósticos posibles. Se basan en fallas típicas de libros y manuales; el siguiente paso es validarlas con profesores.

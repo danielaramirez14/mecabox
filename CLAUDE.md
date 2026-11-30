@@ -23,7 +23,7 @@
 Lema: **"Abre la caja, encuentra la solución."** Texto superior: "Para la comunidad de Ingeniería Mecatrónica". Descripción: "Hecho por y para la comunidad mecatrónica…". Abierta a cualquier persona (alumnos, profes, egresados, curiosos, otras instituciones).
 
 ### Sistema experto ("La IA percibe, el sistema experto decide")
-- `src/lib/experto/base.ts` + `ampliacion.ts`: **96 reglas** SI–ENTONCES (16 por área), 79 diagnósticos, 138 hechos. La ampliación (30 nov 2026, reglas C9–C16, M9–M16, P9–P16, R9–R16, A9–A16) se basó en fallas típicas de la literatura; **pendiente validarla con profesores**. El reporte ya dice 96 reglas; el guion todavía dice 56 (actualizar solo cuando Daniela pida).
+- `src/lib/experto/base.ts` + `ampliacion.ts`: **96 reglas** SI–ENTONCES (16 por área), 79 diagnósticos, 138 hechos. La ampliación (30 nov 2026, reglas C9–C16, M9–M16, P9–P16, R9–R16, A9–A16) se basó en fallas típicas de la literatura; **pendiente validarla con profesores**. El reporte y el guion ya dicen 96 reglas.
 - `src/lib/experto/motor.ts`: encadenamiento hacia adelante, resolución por especificidad, factores de certeza (FC×mín; combinación c1+c2(1−c1)); IA=0.8, usuario=1.0; elige la siguiente pregunta y explica "¿por qué pregunta esto?".
 - Flujo del asistente (`src/app/asistente/Asistente.tsx`): Gemini extrae hechos → **primero casos del foro (CBR)** "¿te sirvió?" → si no, preguntas del motor → diagnóstico + panel de razonamiento → explicación redactada por IA (sin cambiar diagnóstico) → "¿Se resolvió?" → publicar caso o preguntar a la comunidad. Si ninguna regla aplica, lo dice y da orientación marcada como generativa.
 
