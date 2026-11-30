@@ -68,6 +68,18 @@ export function contenidoCorreo(tipo: string, d: DatosCorreo): Contenido | null 
         boton: d.actor_id ? { texto: "Ver su perfil", url: `${SITIO}/perfil/${d.actor_id}` } : undefined,
         conBaja: true,
       };
+    case "avisos_activados":
+      return {
+        asunto: "Activaste los avisos por correo",
+        titulo: "Avisos por correo activados",
+        parrafos: [
+          hola,
+          "A partir de ahora te avisaremos por correo cuando respondan tus publicaciones, marquen tu respuesta como solución o alguien comience a seguirte.",
+          "Puedes desactivarlos cuando quieras en Mi cuenta o con el enlace al final de cada correo.",
+        ],
+        boton: { texto: "Ir a Mi cuenta", url: `${SITIO}/cuenta` },
+        conBaja: true,
+      };
     case "cuenta_eliminada":
       return {
         asunto: "Tu cuenta de MecaBox fue eliminada",
