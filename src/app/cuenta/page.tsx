@@ -34,7 +34,7 @@ function Acceso() {
   const [verClave, setVerClave] = useState(false);
   const [nombre, setNombre] = useState("");
   const [cargando, setCargando] = useState(false);
-  const [msg, setMsg] = useState<{ tipo: "error" | "ok"; texto: string } | null>(null);
+  const [msg, setMsg] = useState<{ tipo: "error" | "ok"; texto: string; crear?: boolean } | null>(null);
 
   /** Pide al navegador guardar la contraseña (Chrome/Edge/Android) para autorrellenar después. */
   async function guardarEnNavegador() {
@@ -78,7 +78,14 @@ function Acceso() {
     if (modo === "entrar") {
       const { error } = await supabase.auth.signInWithPassword({ email: correo, password: clave });
       setCargando(false);
-      if (error) return setMsg({ tipo: "error", texto: error.message === "Invalid login credentials" ? "Correo o contraseña incorrectos." : error.message });
+      if (error) {
+        if (error.message !== "Invalid login credentials") return setMsg({ tipo: "error", texto: error.message });
+        const { data: estado } = await supabase.rpc("estado_correo", { p_correo: correo });
+        if (estado === "no") return setMsg({ tipo: "error", texto: "Todavía no hay una cuenta con este correo.", crear: true });
+        if (estado === "google")
+          return setMsg({ tipo: "error", texto: "Esta cuenta se creó con Google. Usa «Continuar con Google» o crea una contraseña con «¿Olvidaste tu contraseña?»." });
+        return setMsg({ tipo: "error", texto: "La contraseña es incorrecta." });
+      }
       await guardarEnNavegador();
       volver();
     } else {
@@ -165,7 +172,20 @@ function Acceso() {
             </button>
           </span>
         </label>
-        {msg && <p className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>{msg.texto}</p>}
+        {msg && (
+          <div className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>
+            {msg.texto}
+            {msg.crear && (
+              <button
+                type="button"
+                onClick={() => { setModo("registro"); setClave(""); setMsg(null); }}
+                className="mt-2 block font-medium text-acento-fuerte underline-offset-2 hover:underline"
+              >
+                Crear una cuenta con este correo
+              </button>
+            )}
+          </div>
+        )}
         <button type="submit" className="btn-primario w-full" disabled={cargando}>
           {cargando && <Loader2 className="h-4 w-4 animate-spin" />}
           {modo === "entrar" ? "Iniciar sesión" : "Crear cuenta"}
