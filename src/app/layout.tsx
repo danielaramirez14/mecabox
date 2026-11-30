@@ -36,7 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-borde bg-superficie">
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-xs text-tinta-suave sm:flex-row sm:justify-between">
             <span>MecaBox · Proyecto estudiantil independiente. No es un sitio oficial del CUCostaSur ni de la Universidad de Guadalajara.</span>
-            <span className="flex gap-4">
+            <span className="flex flex-wrap gap-x-4 gap-y-1">
+              <a href="/sugerencias" className="hover:text-tinta">Enviar comentarios</a>
               <a href="/privacidad" className="hover:text-tinta">Privacidad</a>
               <a href="/terminos" className="hover:text-tinta">Términos</a>
               <span>Proyecto final de Sistemas Expertos · 2026</span>

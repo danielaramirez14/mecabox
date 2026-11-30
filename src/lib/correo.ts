@@ -17,6 +17,8 @@ export interface DatosCorreo {
   tipo_reporte?: string | null;
   sancion?: string | null;
   hasta?: string | null;
+  tipo_sugerencia?: string | null;
+  mensaje?: string | null;
 }
 
 export const MOTIVOS: Record<string, string> = {
@@ -99,6 +101,16 @@ export function contenidoCorreo(tipo: string, d: DatosCorreo): Contenido | null 
         titulo: "Hay un reporte por revisar",
         parrafos: [hola, `Alguien reportó ${que} por el motivo: ${MOTIVOS[d.motivo ?? ""] ?? d.motivo}.`],
         boton: { texto: "Revisar reportes", url: `${SITIO}/admin` },
+        conBaja: false,
+      };
+    }
+    case "sugerencia_nueva": {
+      const tipo = d.tipo_sugerencia === "error" ? "un reporte de algo que no funciona" : d.tipo_sugerencia === "sugerencia" ? "una sugerencia" : "un comentario";
+      return {
+        asunto: "Nuevo comentario en la caja de sugerencias",
+        titulo: "Llegó un mensaje a la caja de sugerencias",
+        parrafos: [hola, `Alguien envió ${tipo}:`, `«${d.mensaje ?? ""}»`],
+        boton: { texto: "Verlo en Administración", url: `${SITIO}/admin` },
         conBaja: false,
       };
     }

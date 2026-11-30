@@ -29,6 +29,20 @@ interface Sancion {
   motivo: string;
 }
 
+interface Sugerencia {
+  id: number;
+  tipo: string;
+  mensaje: string;
+  correo: string | null;
+  pagina: string | null;
+  foto: string | null;
+  estado: "nueva" | "leida" | "resuelta";
+  created_at: string;
+  usuario: string | null;
+  usuario_id: string | null;
+}
+const TIPOS_SUG: Record<string, string> = { sugerencia: "Sugerencia", error: "Algo no funciona", otro: "Otro" };
+
 const MOTIVOS: Record<string, string> = {
   spam: "Spam o publicidad",
   ofensivo: "Ofensivo o inapropiado",
@@ -41,12 +55,14 @@ const TIPOS = { publicacion: "Publicación", comentario: "Respuesta", usuario: "
 export default function Admin() {
   const { usuario, cargando } = useSesion();
   const [esAdmin, setEsAdmin] = useState<boolean | null>(null);
-  const [pestana, setPestana] = useState<"reportes" | "sanciones">("reportes");
+  const [pestana, setPestana] = useState<"reportes" | "sanciones" | "sugerencias">("reportes");
   const [reportes, setReportes] = useState<Reporte[]>([]);
   const [sanciones, setSanciones] = useState<Sancion[]>([]);
+  const [sugerencias, setSugerencias] = useState<Sugerencia[]>([]);
 
   const cargar = useCallback(async () => {
-    const [r, s] = await Promise.all([supabase.rpc("reportes_admin"), supabase.rpc("sanciones_admin")]);
+    const [r, s, g] = await Promise.all([supabase.rpc("reportes_admin"), supabase.rpc("sanciones_admin"), supabase.rpc("sugerencias_admin")]);
+    setSugerencias((g.data as Sugerencia[]) ?? []);
     setReportes((r.data as Reporte[]) ?? []);
     setSanciones((s.data as Sancion[]) ?? []);
   }, []);
@@ -79,10 +95,14 @@ export default function Admin() {
       <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
         <ShieldCheck className="h-6 w-6 text-acento" /> Administración
       </h1>
-      <div className="mt-5 flex gap-1 border-b border-borde text-sm">
-        {(["reportes", "sanciones"] as const).map((t) => (
+      <div className="mt-5 flex gap-1 overflow-x-auto whitespace-nowrap border-b border-borde text-sm">
+        {(["reportes", "sanciones", "sugerencias"] as const).map((t) => (
           <button key={t} onClick={() => setPestana(t)} className={`-mb-px border-b-2 px-3 py-2 ${pestana === t ? "border-acento font-medium" : "border-transparent text-tinta-suave"}`}>
-            {t === "reportes" ? `Reportes pendientes (${grupos.size})` : `Cuentas sancionadas (${sanciones.length})`}
+            {t === "reportes"
+              ? `Reportes pendientes (${grupos.size})`
+              : t === "sanciones"
+                ? `Cuentas sancionadas (${sanciones.length})`
+                : `Sugerencias (${sugerencias.filter((x) => x.estado === "nueva").length} nuevas)`}
           </button>
         ))}
       </div>
@@ -92,6 +112,38 @@ export default function Admin() {
           {grupos.size === 0 && <p className="tarjeta p-5 text-sm text-tinta-suave">No hay reportes pendientes.</p>}
           {[...grupos.values()].map((g) => (
             <TarjetaReporte key={g[0].id} grupo={g} alTerminar={cargar} />
+          ))}
+        </div>
+      )}
+
+      {pestana === "sugerencias" && (
+        <div className="mt-5 space-y-3">
+          {sugerencias.length === 0 && <p className="tarjeta p-5 text-sm text-tinta-suave">Todavía no hay mensajes.</p>}
+          {sugerencias.map((g) => (
+            <article key={g.id} className={`tarjeta p-4 text-sm ${g.estado === "resuelta" ? "opacity-60" : ""}`}>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="etiqueta">{TIPOS_SUG[g.tipo] ?? g.tipo}</span>
+                {g.estado === "nueva" && <span className="font-medium text-acento-fuerte">Nueva</span>}
+                {g.estado === "resuelta" && <span className="font-medium text-exito">Resuelta</span>}
+                <span className="text-tinta-suave">
+                  {fecha(g.created_at)} · {g.usuario ?? "Sin cuenta"}
+                  {g.correo && <> · {g.correo}</>}
+                  {g.pagina && <> · desde {g.pagina}</>}
+                </span>
+              </div>
+              <p className="mt-2 whitespace-pre-line">{g.mensaje}</p>
+              {g.foto && (
+                <a href={g.foto} target="_blank" rel="noreferrer" className="mt-2 inline-block text-acento-fuerte hover:underline">Ver captura</a>
+              )}
+              <div className="mt-3 flex gap-2">
+                {g.estado !== "leida" && (
+                  <button className="btn-secundario" onClick={async () => { await supabase.rpc("marcar_sugerencia", { p_id: g.id, p_estado: "leida" }); cargar(); }}>Marcar como leída</button>
+                )}
+                {g.estado !== "resuelta" && (
+                  <button className="btn-secundario" onClick={async () => { await supabase.rpc("marcar_sugerencia", { p_id: g.id, p_estado: "resuelta" }); cargar(); }}>Marcar como resuelta</button>
+                )}
+              </div>
+            </article>
           ))}
         </div>
       )}
