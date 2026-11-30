@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { BarraClave, fuerzaClave, NIVEL_MINIMO } from "@/components/FuerzaClave";
 
 /* Destino del enlace "¿Olvidaste tu contraseña?": Supabase abre la sesión desde el enlace
    y aquí se elige la contraseña nueva. */
@@ -29,6 +30,7 @@ export default function NuevaClave() {
   async function guardar(e: React.FormEvent) {
     e.preventDefault();
     setMsg(null);
+    if (fuerzaClave(clave).nivel < NIVEL_MINIMO) return setMsg({ tipo: "error", texto: "Elige una contraseña de seguridad media o fuerte." });
     if (clave !== clave2) return setMsg({ tipo: "error", texto: "Las contraseñas no coinciden." });
     setCargando(true);
     const { error } = await supabase.auth.updateUser({ password: clave });
@@ -69,6 +71,7 @@ export default function NuevaClave() {
                 {ver ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </span>
+            <BarraClave clave={clave} />
           </label>
           <label className="block text-sm">
             <span className="mb-1 block text-tinta-suave">Repite la contraseña</span>

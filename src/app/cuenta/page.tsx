@@ -7,6 +7,7 @@ import { supabase, subirImagenes, revisarContenido, mensajeError, type Perfil, t
 import { useSesion } from "@/components/useSesion";
 import { Avatar } from "@/components/Avatar";
 import { TarjetaPublicacion, fecha } from "@/components/TarjetaPublicacion";
+import { BarraClave, fuerzaClave, NIVEL_MINIMO } from "@/components/FuerzaClave";
 
 interface Progreso {
   id: number;
@@ -89,6 +90,10 @@ function Acceso() {
       await guardarEnNavegador();
       volver();
     } else {
+      if (fuerzaClave(clave).nivel < NIVEL_MINIMO) {
+        setCargando(false);
+        return setMsg({ tipo: "error", texto: "Elige una contraseña de seguridad media o fuerte." });
+      }
       const { data, error } = await supabase.auth.signUp({ email: correo, password: clave, options: { data: { nombre } } });
       setCargando(false);
       if (error) return setMsg({ tipo: "error", texto: error.message });
@@ -171,6 +176,7 @@ function Acceso() {
               {verClave ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </span>
+          {modo === "registro" && <BarraClave clave={clave} />}
         </label>
         {msg && (
           <div className={`rounded-lg p-3 text-sm ${msg.tipo === "error" ? "bg-error-suave text-error" : "bg-exito-suave text-exito"}`}>
@@ -179,7 +185,7 @@ function Acceso() {
               <button
                 type="button"
                 onClick={() => { setModo("registro"); setClave(""); setMsg(null); }}
-                className="mt-2 block font-medium text-acento-fuerte underline-offset-2 hover:underline"
+                className="btn-primario mt-3 w-full"
               >
                 Crear una cuenta con este correo
               </button>
